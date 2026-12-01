@@ -118,8 +118,10 @@ def parse_call_record(row, schema_type):
             resultado = str(row['resultado']).strip().upper()
             
             is_aten = (resultado == 'CONTESTADA')
-            is_ab = (resultado == 'ABANDONADA')
-            is_canc = (resultado == 'NO_CONTESTADA') or (not is_aten and not is_ab)
+            is_ab_raw = (resultado == 'ABANDONADA')
+            is_corta = is_ab_raw and (espera <= 10.0)
+            is_ab = is_ab_raw and not is_corta
+            is_canc = (resultado == 'NO_CONTESTADA') or (not is_aten and not is_ab_raw)
             numero = str(row.get('numero_origen', '')).strip()
             
             return {
@@ -131,6 +133,7 @@ def parse_call_record(row, schema_type):
                 'conversacion': conversacion,
                 'is_aten': is_aten,
                 'is_ab': is_ab,
+                'is_corta': is_corta,
                 'is_canc': is_canc,
                 'numero': numero
             }
@@ -162,10 +165,12 @@ def parse_call_record(row, schema_type):
             numero = str(row.get('Número', '')).strip()
             
             is_aten = (cat == 'CONTESTADA' or res == 'FINALIZADA')
-            is_ab = (cat == 'ABANDONADA' or res == 'ABANDONADA')
+            is_ab_raw = (cat == 'ABANDONADA' or res == 'ABANDONADA')
             is_canc = (cat == 'NO_CONTESTADA' or res == 'NO_CONTESTADA')
-            if not is_aten and not is_ab and not is_canc:
-                is_ab = True
+            if not is_aten and not is_ab_raw and not is_canc:
+                is_ab_raw = True
+            is_corta = is_ab_raw and (espera <= 10.0)
+            is_ab = is_ab_raw and not is_corta
             
             return {
                 'fecha': dt_start.date(),
@@ -176,6 +181,7 @@ def parse_call_record(row, schema_type):
                 'conversacion': conversacion,
                 'is_aten': is_aten,
                 'is_ab': is_ab,
+                'is_corta': is_corta,
                 'is_canc': is_canc,
                 'numero': numero
             }
@@ -250,10 +256,12 @@ def aggregate_by_interval(calls):
         total = len(c_list)
         aten_list = [c for c in c_list if c['is_aten']]
         ab_list = [c for c in c_list if c['is_ab']]
+        corta_list = [c for c in c_list if c.get('is_corta', False)]
         canc_list = [c for c in c_list if c.get('is_canc', False)]
         
         aten = len(aten_list)
         ab = len(ab_list)
+        corta = len(corta_list)
         canc = len(canc_list)
         acd = total
         fuera_hora = 0
@@ -308,7 +316,7 @@ def aggregate_by_interval(calls):
             13: 0,                                       # IVR
             14: 0,                                       # Pura IVR
             15: 0,                                       # Fuera Hora S/ IVR
-            16: 0,                                       # Corta
+            16: corta,                                   # Corta (Abandono <= 10s)
             17: 0,                                       # Larga
             18: 0,                                       # Fant.
             19: 0,                                       # Atend. C/ Agenda
