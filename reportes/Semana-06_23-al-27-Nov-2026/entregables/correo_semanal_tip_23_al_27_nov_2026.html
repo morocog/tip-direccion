@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Correo Semanal TIP México · Semana 06 (23 al 27 Nov 2026)</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 28px;
+      color: #1e293b;
+    }
+    .wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-copy {
+      background-color: #3284C6;
+      color: #ffffff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(50, 132, 198, 0.3);
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-copy:hover { background-color: #246ea8; }
+    .btn-copy:active { transform: scale(0.98); }
+    .email-container {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 32px 36px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+    .meta-box {
+      background-color: #f8fafc;
+      border-left: 4px solid #3284C6;
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .meta-row { display: flex; margin-bottom: 4px; }
+    .meta-row:last-child { margin-bottom: 0; }
+    .meta-label { width: 88px; font-weight: 700; color: #475569; shrink: 0; }
+    .meta-val { color: #0f172a; flex: 1; word-break: break-word; }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: #1e293b;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.25s, transform 0.25s;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header-bar">
+    <div>
+      <div style="font-size: 16px; font-weight: 700; color: #0f172a;">Correo Semanal · Operación TIP México (Semana 06)</div>
+      <div style="font-size: 12px; color: #64748b;">Vista previa con estilos inline lista para pegar en Gmail</div>
+    </div>
+    <button class="btn-copy" id="copyBtn" onclick="copyEmailContent()">📋 Copiar Correo con Formato</button>
+  </div>
+
+  <div class="email-container">
+    <div class="meta-box">
+      <div class="meta-row">
+        <div class="meta-label">Para:</div>
+        <div class="meta-val">laura.mercado@tipmexico.com, guillermo.llantada@tipmexico.com, mtotomocht@telat-group.com, alejandrina.sanchez@tipmexico.com</div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-label">Asunto:</div>
+        <div class="meta-val"><strong>Reporte Semana del 23 al 27 de noviembre 2026</strong></div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-label">Adjunto:</div>
+        <div class="meta-val">layout_data_repli_23_al_27_nov_2026.xlsx</div>
+      </div>
+    </div>
+
+    <div id="emailContent" style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.6; color: #1e293b; max-width: 680px;">
+      <p style="margin: 0 0 14px 0;">Hola, Laura:</p>
+
+      <p style="margin: 0 0 18px 0;">
+        Te comparto el reporte operativo correspondiente a la semana del <strong>23 al 27 de noviembre de 2026</strong> (5 días operativos completos).
+      </p>
+
+      <!-- Tarjetas KPI -->
+      <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; margin: 0 0 18px 0;">
+        <tr>
+          <td width="24%" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-top: 3px solid #3284C6; border-radius: 6px; padding: 12px; vertical-align: top;">
+            <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.4px;">Recibidas</div>
+            <div style="font-size: 22px; font-weight: 700; color: #1e293b; margin: 4px 0 2px 0;">642</div>
+            <div style="font-size: 11px; color: #475569;">604 contestadas</div>
+          </td>
+          <td width="2%"></td>
+          <td width="24%" style="background-color: #ecfdf5; border: 1px solid #a7f3d0; border-top: 3px solid #059669; border-radius: 6px; padding: 12px; vertical-align: top;">
+            <div style="font-size: 11px; font-weight: 700; color: #065f46; text-transform: uppercase; letter-spacing: 0.4px;">Atención</div>
+            <div style="font-size: 22px; font-weight: 700; color: #047857; margin: 4px 0 2px 0;">94.1%</div>
+            <div style="font-size: 11px; color: #065f46;">+2.8 pts vs. S05</div>
+          </td>
+          <td width="2%"></td>
+          <td width="24%" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-top: 3px solid #3284C6; border-radius: 6px; padding: 12px; vertical-align: top;">
+            <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.4px;">SLA (&le; 20s)</div>
+            <div style="font-size: 22px; font-weight: 700; color: #1e293b; margin: 4px 0 2px 0;">82.1%</div>
+            <div style="font-size: 11px; color: #047857; font-weight: 600;">+5.6 pts · ASA 22s</div>
+          </td>
+          <td width="2%"></td>
+          <td width="22%" style="background-color: #eff6ff; border: 1px solid #bfdbfe; border-top: 3px solid #3284C6; border-radius: 6px; padding: 12px; vertical-align: top;">
+            <div style="font-size: 11px; font-weight: 700; color: #1e40af; text-transform: uppercase; letter-spacing: 0.4px;">Salientes</div>
+            <div style="font-size: 22px; font-weight: 700; color: #1e3a8a; margin: 4px 0 2px 0;">112</div>
+            <div style="font-size: 11px; color: #1e40af;">69 contestadas</div>
+          </td>
+        </tr>
+      </table>
+
+      <p style="margin: 0 0 8px 0; font-weight: 700; color: #0f172a;">Resumen del periodo:</p>
+
+      <ul style="margin: 0 0 18px 0; padding-left: 20px; color: #334155;">
+        <li style="margin-bottom: 8px;">
+          <strong>Volumen y velocidad de respuesta:</strong> Recibimos <strong>642 llamadas entrantes</strong> con un Nivel de Servicio (SLA &le; 20s) de <strong>82.1%</strong> (+5.6 puntos vs. la semana anterior). El tiempo promedio de espera (ASA) bajó de 31s a <strong>22 segundos</strong> y la duración promedio (AHT) fue de <strong>8:18 min</strong>.
+        </li>
+        <li style="margin-bottom: 8px;">
+          <strong>Atención y abandono:</strong> Cerramos con <strong>94.1% de atención</strong> (604 llamadas contestadas, +2.8 puntos vs. la semana previa) y un abandono real de <strong>3.0%</strong> (19 llamadas, descartando 9 cuelgues inmediatos &le; 10s).
+        </li>
+        <li style="margin-bottom: 0;">
+          <strong>Llamadas salientes:</strong> Se realizaron <strong>112 llamadas salientes</strong> (69 contestadas, 137:57 min de conversación) para seguimiento de casos, siniestros y retorno a clientes que colgaron en cola.
+        </li>
+      </ul>
+
+      <!-- Tabla resumen por bloque de líneas -->
+      <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; margin: 0 0 18px 0; font-size: 12.5px; border: 1px solid #e2e8f0;">
+        <thead>
+          <tr style="background-color: #f8fafc; color: #475569; text-align: left;">
+            <th style="padding: 8px 12px; border-bottom: 1px solid #e2e8f0; font-weight: 700;">Bloque de Líneas</th>
+            <th style="padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: center; font-weight: 700;">Recibidas</th>
+            <th style="padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: center; font-weight: 700;">Atendidas</th>
+            <th style="padding: 8px 10px; border-bottom: 1px solid #e2e8f0; text-align: center; font-weight: 700;">% Atención</th>
+            <th style="padding: 8px 12px; border-bottom: 1px solid #e2e8f0; text-align: center; font-weight: 700;">SLA (&le; 20s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #0f172a;">8001 · TIP General</td>
+            <td style="padding: 8px 10px; border-bottom: 1px solid #f1f5f9; text-align: center;">461</td>
+            <td style="padding: 8px 10px; border-bottom: 1px solid #f1f5f9; text-align: center;">435</td>
+            <td style="padding: 8px 10px; border-bottom: 1px solid #f1f5f9; text-align: center; font-weight: 600; color: #047857;">94.4%</td>
+            <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9; text-align: center;">82.2%</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #0f172a;">8003 · OFS</td>
+            <td style="padding: 8px 10px; border-bottom: 1px solid #f1f5f9; text-align: center;">97</td>
+            <td style="padding: 8px 10px; border-bottom: 1px solid #f1f5f9; text-align: center;">90</td>
+            <td style="padding: 8px 10px; border-bottom: 1px solid #f1f5f9; text-align: center; font-weight: 600; color: #047857;">92.8%</td>
+            <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9; text-align: center;">77.3%</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 12px; font-weight: 600; color: #0f172a;">7 Líneas Dedicadas (Bitcar, Carnot, JAC, KIA, MG, GCO, Chirey)</td>
+            <td style="padding: 8px 10px; text-align: center;">84</td>
+            <td style="padding: 8px 10px; text-align: center;">79</td>
+            <td style="padding: 8px 10px; text-align: center; font-weight: 600; color: #047857;">94.0%</td>
+            <td style="padding: 8px 12px; text-align: center;">86.9%</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Tabla evolución histórica S01 a S06 -->
+      <p style="margin: 0 0 8px 0; font-weight: 700; color: #0f172a;">Evolución semanal acumulada (Semanas 01 a 06):</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; margin: 0 0 18px 0; font-size: 12px; border: 1px solid #e2e8f0;">
+        <thead>
+          <tr style="background-color: #f8fafc; color: #475569; text-align: left;">
+            <th style="padding: 7px 10px; border-bottom: 1px solid #e2e8f0; font-weight: 700;">Semana</th>
+            <th style="padding: 7px 8px; border-bottom: 1px solid #e2e8f0; text-align: center; font-weight: 700;">Recibidas</th>
+            <th style="padding: 7px 8px; border-bottom: 1px solid #e2e8f0; text-align: center; font-weight: 700;">Atendidas</th>
+            <th style="padding: 7px 8px; border-bottom: 1px solid #e2e8f0; text-align: center; font-weight: 700;">% Atención</th>
+            <th style="padding: 7px 8px; border-bottom: 1px solid #e2e8f0; text-align: center; font-weight: 700;">% Abandono</th>
+            <th style="padding: 7px 8px; border-bottom: 1px solid #e2e8f0; text-align: center; font-weight: 700;">ASA</th>
+            <th style="padding: 7px 10px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 700;">Hito Operativo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 6px 10px; border-bottom: 1px solid #f1f5f9; color: #334155;"><strong>S01</strong> <span style="color: #64748b;">(19–23 Oct)</span></td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center;">167</td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center;">149</td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center; color: #047857; font-weight: 600;">89.2%</td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center;">10.8%</td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center;">14s</td>
+            <td style="padding: 6px 10px; border-bottom: 1px solid #f1f5f9; text-align: right; color: #64748b;">8 líneas secundarias</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px 10px; border-bottom: 1px solid #f1f5f9; color: #334155;"><strong>S02</strong> <span style="color: #64748b;">(26–30 Oct)</span></td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center;">139</td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center;">132</td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center; color: #047857; font-weight: 600;">95.0%</td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center;">5.0%</td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center;">15s</td>
+            <td style="padding: 6px 10px; border-bottom: 1px solid #f1f5f9; text-align: right; color: #64748b;">Ajuste de pausas y marcación</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px 10px; border-bottom: 1px solid #f1f5f9; color: #334155;"><strong>S03</strong> <span style="color: #64748b;">(02–06 Nov)</span></td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center;">568</td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center;">466</td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center; color: #047857; font-weight: 600;">82.0%</td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center; color: #b45309;">18.0%</td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center;">20s</td>
+            <td style="padding: 6px 10px; border-bottom: 1px solid #f1f5f9; text-align: right; color: #64748b;">Entrada conmutador 800</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px 10px; border-bottom: 1px solid #f1f5f9; color: #334155;"><strong>S04</strong> <span style="color: #64748b;">(09–13 Nov)</span></td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center;">643</td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center;">557</td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center; color: #047857; font-weight: 600;">86.6%</td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center;">13.4%</td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center;">33s</td>
+            <td style="padding: 6px 10px; border-bottom: 1px solid #f1f5f9; text-align: right; color: #64748b;">Pico de volumen</td>
+          </tr>
+          <tr>
+            <td style="padding: 6px 10px; border-bottom: 1px solid #f1f5f9; color: #334155;"><strong>S05</strong> <span style="color: #64748b;">(16–20 Nov)</span></td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center;">595</td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center;">543</td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center; color: #047857; font-weight: 600;">91.3%</td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center; color: #047857;">4.5%</td>
+            <td style="padding: 6px 8px; border-bottom: 1px solid #f1f5f9; text-align: center;">31s</td>
+            <td style="padding: 6px 10px; border-bottom: 1px solid #f1f5f9; text-align: right; color: #64748b;">4 días hábiles (festivo lun 16)</td>
+          </tr>
+          <tr style="background-color: #ecfdf5;">
+            <td style="padding: 7px 10px; border-left: 3px solid #059669; color: #064e3b;"><strong>S06</strong> <span style="color: #047857;">(23–27 Nov)</span></td>
+            <td style="padding: 7px 8px; text-align: center; font-weight: 700; color: #0f172a;">642</td>
+            <td style="padding: 7px 8px; text-align: center; font-weight: 700; color: #047857;">604</td>
+            <td style="padding: 7px 8px; text-align: center; font-weight: 700; color: #047857;">94.1%</td>
+            <td style="padding: 7px 8px; text-align: center; font-weight: 700; color: #047857;">3.0%</td>
+            <td style="padding: 7px 8px; text-align: center; font-weight: 700; color: #0f172a;">22s</td>
+            <td style="padding: 7px 10px; text-align: right; font-weight: 700; color: #065f46;">94.1% atención y 82.1% SLA</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="margin: 0 0 12px 0;">
+        Adjunto el Excel habitual con el desglose detallado por franjas horarias y campaña.
+      </p>
+
+      <p style="margin: 0 0 16px 0;">Quedo atento a cualquier comentario en nuestra reunión semanal.</p>
+
+      <p style="margin: 0;">Saludos,</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✅ ¡Correo copiado con formato! Pégalo directo en Gmail (Ctrl+V)</div>
+
+<script>
+  async function copyEmailContent() {
+    const el = document.getElementById('emailContent');
+    const html = el.innerHTML;
+    const text = el.innerText;
+
+    try {
+      const blobHtml = new Blob([html], { type: 'text/html' });
+      const blobText = new Blob([text], { type: 'text/plain' });
+      const data = [new ClipboardItem({ 'text/html': blobHtml, 'text/plain': blobText })];
+      await navigator.clipboard.write(data);
+      showToast();
+    } catch (err) {
+      const range = document.createRange();
+      range.selectNode(el);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      document.execCommand('copy');
+      window.getSelection().removeAllRanges();
+      showToast();
+    }
+  }
+
+  function showToast() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    const btn = document.getElementById('copyBtn');
+    btn.innerHTML = '✅ ¡Copiado!';
+    btn.style.backgroundColor = '#10b981';
+    setTimeout(() => {
+      toast.classList.remove('show');
+      btn.innerHTML = '📋 Copiar Correo con Formato';
+      btn.style.backgroundColor = '#3284C6';
+    }, 2500);
+  }
+</script>
+</body>
+</html>
