@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Dossier Histórico y Ecosistema TIP México — Preparación 1:1 | Telat Group</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    color: #1e293b;
+    background: #f1f5f9;
+    margin: 0;
+    padding: 0;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #001f4c;
+    color: #ffffff;
+    padding: 10px 24px;
+    border-bottom: 3px solid #ff6b00;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .topbar .brand { font-weight: 700; font-size: 11pt; }
+  .topbar nav { display: flex; flex-wrap: wrap; gap: 8px; }
+  .topbar nav a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 8.8pt;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.1);
+  }
+  .topbar nav a:hover { background: #ff6b00; color: #ffffff; }
+  .container { max-width: 1140px; margin: 20px auto; padding: 0 20px 40px 20px; }
+  .hero {
+    background: linear-gradient(135deg, #001f4c 0%, #0b3a7d 100%);
+    color: #ffffff;
+    padding: 22px 26px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 14px rgba(0,31,76,0.15);
+  }
+  .hero .kicker { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 1.3px; color: #93c5fd; font-weight: 700; }
+  .hero h1 { margin: 4px 0 6px 0; font-size: 18pt; }
+  .hero p { margin: 0; color: #e2e8f0; font-size: 9.8pt; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid #001f4c;
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .kpi.orange { border-top-color: #ff6b00; }
+  .kpi .lbl { font-size: 7.8pt; text-transform: uppercase; color: #64748b; font-weight: 700; }
+  .kpi .val { font-size: 13pt; font-weight: 700; color: #001f4c; margin: 3px 0; }
+  .kpi .sub { font-size: 8.2pt; color: #475569; }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.04);
+  }
+  h2 {
+    margin: 0 0 12px 0;
+    font-size: 12.5pt;
+    color: #001f4c;
+    border-left: 4px solid #ff6b00;
+    padding-left: 10px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 9.2pt; }
+  th { background: #001f4c; color: #ffffff; text-align: left; padding: 8px 10px; font-size: 8.6pt; }
+  td { padding: 7px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 7.8pt; font-weight: 700; }
+  .b-ok { background: #dcfce7; color: #166534; }
+  .b-info { background: #e0f2fe; color: #075985; }
+  .b-warn { background: #fef3c7; color: #92400e; }
+  .links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 14px;
+  }
+  .link-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .link-box h3 {
+    margin: 0 0 8px 0;
+    font-size: 10pt;
+    color: #001f4c;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 4px;
+  }
+  .link-box ul { margin: 0; padding-left: 16px; }
+  .link-box li { margin-bottom: 5px; }
+  a.file-link {
+    color: #0369a1;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  a.file-link:hover { text-decoration: underline; color: #ff6b00; }
+  .tag {
+    display: inline-block;
+    font-size: 7.4pt;
+    padding: 1px 5px;
+    border-radius: 3px;
+    background: #e2e8f0;
+    color: #334155;
+    margin-left: 4px;
+    font-weight: 700;
+  }
+  .tag.pdf { background: #fee2e2; color: #991b1b; }
+  .tag.html { background: #dbeafe; color: #1e40af; }
+  .tag.md { background: #ede9fe; color: #5b21b6; }
+  .tag.mp3 { background: #fef3c7; color: #92400e; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">TELAT GROUP · Dossier Histórico TIP México (1:1 Laura Mercado · Mié 02-Dic 16:00)</div>
+  <nav>
+    <a href="#resumen">Resumen</a>
+    <a href="#timeline">Historicidad</a>
+    <a href="#ecosistema">Ecosistema</a>
+    <a href="#archivos">Archivos y Enlaces</a>
+    <a href="#pendientes">Agenda / Pendientes</a>
+  </nav>
+</div>
+
+<div class="container">
+
+  <div class="hero" id="resumen">
+    <div class="kicker">Reunión 1:1 | TELAT &amp; TIP · Miércoles 02 de Diciembre 2026 · 16:00–17:00 CST (Teams)</div>
+    <h1>Historicidad Completa y Mapa de Activos — Cuenta TIP México</h1>
+    <p>Referencia rápida para responder en vivo sobre operación, telefonía, reportes semanales, Blaster Tenencia 2027, calidad IA, tablero vivo y pendientes abiertos.</p>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="lbl">Modelo Operativo</div>
+      <div class="val">6 FTEs Dedicados</div>
+      <div class="sub">Lunes a Viernes (sábados descartados)</div>
+    </div>
+    <div class="kpi orange">
+      <div class="lbl">Telefonía en Vivo</div>
+      <div class="val">9 Líneas Migradas</div>
+      <div class="sub">8 líneas 800 + 1 CDMX (55 5093 7300) · Opción 1 IVR</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Canales en Alcance</div>
+      <div class="val">Voz + Salesforce</div>
+      <div class="sub">WhatsApp Zenvia retenido por TIP</div>
+    </div>
+    <div class="kpi orange">
+      <div class="lbl">Último Hito (01-Dic)</div>
+      <div class="val">Blaster Tenencia 2027</div>
+      <div class="sub">Audios v4 listos · Hold N2A instalado 30-Nov</div>
+    </div>
+  </div>
+
+  <div class="card" id="timeline">
+    <h2>1. Línea del Tiempo Histórica (Septiembre – Diciembre 2026)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%;">Fecha</th>
+          <th style="width:27%;">Hito</th>
+          <th style="width:58%;">Detalle y Acuerdos Clave</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Sep – 05 Oct</strong></td>
+          <td>Pliego Técnico &amp; Arranque Capacitación</td>
+          <td>Acuerdo de 6 FTEs (voz + Salesforce Service Cloud; WhatsApp excluido). Capacitación presencial impartida por Laura Mercado en Telat (7 candidatos iniciales).</td>
+        </tr>
+        <tr>
+          <td><strong>14 – 28 Oct</strong></td>
+          <td>Interconexión PBX, Audio y 2FA</td>
+          <td>Troncal SIP propia (14-oct), 9 desvíos 9001–9009 + Bria serie 2000, música institucional en espera (16-oct), formalización plantilla (20-oct) y tablet dedicada para 2FA (28-oct).</td>
+        </tr>
+        <tr>
+          <td><strong>30 Oct</strong></td>
+          <td>Migración Total (9 Líneas)</td>
+          <td>Migración del Conmutador General (800 908 6700) y las 8 líneas de marca (Bitcar, OFS, CARNOT, CHIREY, JAC, MG, KIA, GCO). Marcación interna serie 7100+.</td>
+        </tr>
+        <tr>
+          <td><strong>06 – 12 Nov</strong></td>
+          <td>Horarios &amp; Comité Memo Llantada</td>
+          <td>Confirmación oficial de operación L–V (sábados descartados). Comité ejecutivo con Memo Llantada, Laura Mercado y Alejandrina Sánchez (12-nov): entrega semanal de Excel + Slide Macro-Historia.</td>
+        </tr>
+        <tr>
+          <td><strong>19 – 25 Nov</strong></td>
+          <td>El Panóptico v4.12.9 &amp; Callback</td>
+          <td>Flujo de callback asignado y notificaciones multicanal en El Panóptico; segregación de abandonos cortos (&le;10s) en KPIs y Centro de llamadas (25-nov).</td>
+        </tr>
+        <tr>
+          <td><strong>27 – 30 Nov</strong></td>
+          <td>Base Conocimiento &amp; Hold en Vivo</td>
+          <td>Propuesta digital de reforzamiento TIP (27-nov); instalación de hold en vivo en telefonía el 30-nov (por validar en piso antes del 04-dic).</td>
+        </tr>
+        <tr>
+          <td><strong>01 Dic (Hoy)</strong></td>
+          <td>Blaster Tenencia 2027 &amp; Tablero</td>
+          <td>Tablero Contact Center actualizado a <code>contactcenter@tipmexico.com</code>. Blaster Tenencia 2027 validado (5 canales, opción 2 callback, audios v4) con correo interno de aprobación enviado a Luis/Mauricio.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" id="ecosistema">
+    <h2>2. Ecosistema de Plataformas y Repositorios TIP México</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:24%;">Sistema / Repo</th>
+          <th style="width:42%;">Función en Producción</th>
+          <th style="width:34%;">Último Estado Verificado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>tip-state-controller</strong><br><small>(El Panóptico)</small></td>
+          <td>Watchtower operativo, KPIs en vivo, callback asignado, conciliación de abandonos y Centro de Llamadas.</td>
+          <td><span class="badge b-ok">v4.12.9</span> Segregación abandonos &le;10s (25-nov).</td>
+        </tr>
+        <tr>
+          <td><strong>tip-contactcenter-tablero</strong></td>
+          <td>Tablero vivo para gestión y marcado automático de correos de <code>contactcenter@tipmexico.com</code>.</td>
+          <td><span class="badge b-ok">ACTUALIZADO</span> Cambio a <code>contactcenter@tipmexico.com</code> + modal HTML (01-dic).</td>
+        </tr>
+        <tr>
+          <td><strong>tip-direccion</strong></td>
+          <td>Reportes ejecutivos semanales, guías de calidad, audios Blaster Tenencia 2027 y documentación rectora.</td>
+          <td><span class="badge b-ok">AL DÍA</span> Audios v4 y aprobación Blaster Tenencia 2027 (01-dic).</td>
+        </tr>
+        <tr>
+          <td><strong>tip-base-conocimiento</strong></td>
+          <td>Portal de conocimiento operativo y módulos de reforzamiento para asesores TIP.</td>
+          <td><span class="badge b-info">PROPUESTA</span> Opciones digitales de reforzamiento listas (27-nov).</td>
+        </tr>
+        <tr>
+          <td><strong>tip-adherencia-wfm</strong></td>
+          <td>Control de adherencia y horarios oficiales L–V de la plantilla dedicada.</td>
+          <td><span class="badge b-ok">ESTABLE</span> Sincronizado con horarios L–V.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" id="archivos">
+    <h2>3. Enlaces Directos a Archivos, PDFs, HTML y Audios</h2>
+    <div class="links-grid">
+
+      <div class="link-box">
+        <h3>Reportes Ejecutivos y Semanales</h3>
+        <ul>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/reportes/Comite-Ejecutivo_Semanas-01-a-03/presentacion_ejecutiva_tip_semanas_01_a_03.pdf">Comité Ejecutivo Semanas 01–03</a> <span class="tag pdf">PDF</span> (<a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/reportes/Comite-Ejecutivo_Semanas-01-a-03/presentacion_ejecutiva_tip_semanas_01_a_03.html">HTML</a>)</li>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/reportes/Semana-01_19-al-23-Oct-2026/entregables/slide_semanal_tip_19_al_23_oct_2026.pdf">Semana 01 (19–23 Oct)</a> <span class="tag pdf">PDF</span> (<a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/reportes/Semana-01_19-al-23-Oct-2026/entregables/slide_semanal_tip_19_al_23_oct_2026.html">HTML</a>)</li>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/reportes/Semana-04_09-al-13-Nov-2026/entregables/slide_semanal_tip_09_al_13_nov_2026.pdf">Semana 04 (09–13 Nov)</a> <span class="tag pdf">PDF</span> (<a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/reportes/Semana-04_09-al-13-Nov-2026/entregables/slide_semanal_tip_09_al_13_nov_2026.html">HTML</a>)</li>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/reportes/Semana-05_16-al-20-Nov-2026/entregables/presentacion_ejecutiva_tip_semana_05.pdf">Semana 05 · Presentación Ejecutiva</a> <span class="tag pdf">PDF</span> (<a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/reportes/Semana-05_16-al-20-Nov-2026/entregables/presentacion_ejecutiva_tip_semana_05.html">HTML</a>)</li>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/reportes/Semana-05_16-al-20-Nov-2026/entregables/slide_semanal_tip_16_al_20_nov_2026.pdf">Semana 05 · Slide Semanal</a> <span class="tag pdf">PDF</span></li>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/reportes/Semana-06_23-al-27-Nov-2026/entregables/slide_semanal_tip_23_al_27_nov_2026.pdf">Semana 06 (23–27 Nov)</a> <span class="tag pdf">PDF</span> (<a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/reportes/Semana-06_23-al-27-Nov-2026/entregables/slide_semanal_tip_23_al_27_nov_2026.html">HTML</a>)</li>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/reportes/Seguimiento-Tickets_25-al-27-Nov-2026/presentacion_tip_27nov2026.pdf">Seguimiento Tickets 25–27 Nov</a> <span class="tag pdf">PDF</span> (<a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/reportes/Seguimiento-Tickets_25-al-27-Nov-2026/presentacion_tip_27nov2026.html">HTML</a>)</li>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/reportes/guia_calidad_gestion_tickets.html">Guía de Calidad · Gestión de Tickets</a> <span class="tag html">HTML</span></li>
+        </ul>
+      </div>
+
+      <div class="link-box">
+        <h3>Blaster Tenencia 2027 &amp; Telefonía</h3>
+        <ul>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/docs/interno/aprobacion_blaster_tenencia_2027.html">Aprobación Interna Blaster Tenencia 2027</a> <span class="tag html">HTML</span></li>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/reportes/correo_blaster_tenencia_2027_tip.html">Correo Blaster Tenencia 2027 (TIP)</a> <span class="tag html">HTML</span></li>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/assets/audio/blaster_tenencia_2027_anasofia_v4.mp3">Audio Blaster v4 (Ana Sofía)</a> <span class="tag mp3">MP3</span></li>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/assets/audio/blaster_tenencia_2027_anasofia_v4_el_v3.mp3">Audio Blaster v4 ElevenLabs v3</a> <span class="tag mp3">MP3</span></li>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/docs/interno/brief-tecnico-telefonia.html">Brief Técnico Telefonía Cloud</a> <span class="tag html">HTML</span></li>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/presentaciones-ejecutivas/01-Propuestas-Comerciales/TIP-Mexico/brief-tecnico-n2a.html">Brief Técnico N2A (Interno)</a> <span class="tag html">HTML</span></li>
+        </ul>
+      </div>
+
+      <div class="link-box">
+        <h3>IA, Dashboards y Documentación Rectora</h3>
+        <ul>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/presentaciones-ejecutivas/01-Propuestas-Comerciales/TIP-Mexico/AI-Quality-Engine/05_TIP_Mexico_AI_Quality_Engine.pdf">AI Quality Engine TIP México (ES)</a> <span class="tag pdf">PDF</span></li>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/presentaciones-ejecutivas/01-Propuestas-Comerciales/TIP-Mexico/AI-Quality-Engine/05_TIP_Mexico_AI_Quality_Engine_EN.pdf">AI Quality Engine TIP México (EN)</a> <span class="tag pdf">PDF</span></li>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/presentaciones-ejecutivas/01-Propuestas-Comerciales/TIP-Mexico/dashboard.html">Dashboard Comercial TIP México</a> <span class="tag html">HTML</span></li>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/telat-master-wiki/evaluaciones/2026-Q4/OBJ-1-TIP-Mexico-IA.md">Objetivo 1 Q4 · TIP México &amp; IA</a> <span class="tag md">MD</span></li>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/telat-master-wiki/evaluaciones/2026-Q4/obj1_tip_mexico_ia_mauricio.html">Correo Evidencia Obj 1 Q4 (Mauricio)</a> <span class="tag html">HTML</span></li>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/docs/PENDIENTES.md">Hoja de Ruta y Pendientes TIP</a> <span class="tag md">MD</span></li>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/docs/horarios_oficiales_workforce.md">Horarios Oficiales Workforce</a> <span class="tag md">MD</span></li>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/docs/diseno_watchtower_tip.md">Diseño Watchtower TIP</a> <span class="tag md">MD</span></li>
+          <li><a class="file-link" href="file:///c:/Users/SDVP/Documents/GitHub/tip-direccion/index.html">Portal Principal tip-direccion</a> <span class="tag html">HTML</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card" id="pendientes">
+    <h2>4. Temas Abiertos / Puntos de Control para la 1:1</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:28%;">Tema</th>
+          <th style="width:18%;">Estatus</th>
+          <th style="width:54%;">Posición / Siguiente Paso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Blaster Tenencia 2027</strong></td>
+          <td><span class="badge b-warn">POR APROBAR</span></td>
+          <td>Validado con telefonía (09:00–17:30, 5 canales, opción 2 callback, audios v4 listos). En espera de aprobación interna (Luis/Mauricio) para presentar a TIP.</td>
+        </tr>
+        <tr>
+          <td><strong>Hold en Vivo + Auditoría Abandonos</strong></td>
+          <td><span class="badge b-warn">POR VALIDAR (04-DIC)</span></td>
+          <td>Instalado el 30-nov; validar en piso y cruzar contra abandonos en El Panóptico (segregación &le;10s ya activa en v4.12.9).</td>
+        </tr>
+        <tr>
+          <td><strong>Acceso Miriam Totomoch (Sanciones)</strong></td>
+          <td><span class="badge b-info">ESPERANDO TERCERO</span></td>
+          <td>Escalado a Natacha Álvarez (Programación); fecha objetivo 02-dic.</td>
+        </tr>
+        <tr>
+          <td><strong>Entregables Diarios &amp; QA Engine</strong></td>
+          <td><span class="badge b-ok">EN EJECUCIÓN</span></td>
+          <td>Métricas de uso AI Quality Engine solicitadas a Andre Arenas (01-dic) para cierre de Obj 1 Q4 (entrega Mauricio 03-dic / límite 08-dic).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>
