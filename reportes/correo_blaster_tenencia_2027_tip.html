@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuesta Blaster Tenencia 2027 · TIP México</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: #f1f5f9;
+      margin: 0;
+      padding: 28px;
+      color: #1e293b;
+    }
+    .wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-copy {
+      background-color: #3284C6;
+      color: #ffffff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(50, 132, 198, 0.3);
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-copy:hover { background-color: #246ea8; }
+    .btn-copy:active { transform: scale(0.98); }
+    .email-container {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 32px 36px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+    .meta-box {
+      background-color: #f8fafc;
+      border-left: 4px solid #3284C6;
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .meta-row { display: flex; margin-bottom: 4px; }
+    .meta-row:last-child { margin-bottom: 0; }
+    .meta-label { width: 88px; font-weight: 700; color: #475569; flex-shrink: 0; }
+    .meta-val { color: #0f172a; flex: 1; word-break: break-word; }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: #1e293b;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.25s, transform 0.25s;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header-bar">
+    <div>
+      <div style="font-size: 16px; font-weight: 700; color: #0f172a;">Propuesta Blaster Tenencia 2027 · TIP México</div>
+      <div style="font-size: 12px; color: #64748b;">Vista previa con formato Telat lista para pegar en Gmail (Opción C · $7,200 + $0.35/min)</div>
+    </div>
+    <button class="btn-copy" id="copyBtn" onclick="copyEmailContent()">📋 Copiar Correo con Formato</button>
+  </div>
+
+  <div class="email-container">
+    <div class="meta-box">
+      <div class="meta-row">
+        <div class="meta-label">Para:</div>
+        <div class="meta-val">laura.mercado@tipmexico.com</div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-label">CC:</div>
+        <div class="meta-val">mtotomocht@telat-group.com, alejandrina.sanchez@tipmexico.com</div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-label">Asunto:</div>
+        <div class="meta-val"><strong>Re: Gestión de base Tenencia 2027 mediante Blaster | Costos y estrategia de ejecución</strong></div>
+      </div>
+    </div>
+
+    <div id="emailContent" style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.6; color: #1e293b; max-width: 680px;">
+      <p style="margin: 0 0 14px 0;">Hola, Laura:</p>
+
+      <p style="margin: 0 0 18px 0;">
+        Con gusto te comparto la propuesta económica, el esquema de cobro, los tiempos de implementación y la estrategia recomendada de ejecución para la campaña de avisos automáticos (<strong>Blaster · Tenencia / Refrendo 2027</strong>) sobre la base recibida (~4,760 contactos únicos).
+      </p>
+
+      <!-- Tarjetas Resumen Ejecutivo -->
+      <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; margin: 0 0 20px 0;">
+        <tr>
+          <td width="24%" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-top: 3px solid #3284C6; border-radius: 6px; padding: 12px; vertical-align: top;">
+            <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.4px;">Cargo Fijo (30d)</div>
+            <div style="font-size: 20px; font-weight: 700; color: #0f172a; margin: 4px 0 2px 0;">$7,200</div>
+            <div style="font-size: 11px; color: #475569;">Módulo + 5 canales</div>
+          </td>
+          <td width="2%"></td>
+          <td width="24%" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-top: 3px solid #3284C6; border-radius: 6px; padding: 12px; vertical-align: top;">
+            <div style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.4px;">Minuto / Fracción</div>
+            <div style="font-size: 20px; font-weight: 700; color: #0f172a; margin: 4px 0 2px 0;">$0.35</div>
+            <div style="font-size: 11px; color: #475569;">Solo contestadas</div>
+          </td>
+          <td width="2%"></td>
+          <td width="24%" style="background-color: #ecfdf5; border: 1px solid #a7f3d0; border-top: 3px solid #059669; border-radius: 6px; padding: 12px; vertical-align: top;">
+            <div style="font-size: 11px; font-weight: 700; color: #065f46; text-transform: uppercase; letter-spacing: 0.4px;">Total Estimado</div>
+            <div style="font-size: 20px; font-weight: 700; color: #047857; margin: 4px 0 2px 0;">$8,832.75</div>
+            <div style="font-size: 11px; color: #065f46;">MXN + IVA (~70% cont.)</div>
+          </td>
+          <td width="2%"></td>
+          <td width="22%" style="background-color: #eff6ff; border: 1px solid #bfdbfe; border-top: 3px solid #3284C6; border-radius: 6px; padding: 12px; vertical-align: top;">
+            <div style="font-size: 11px; font-weight: 700; color: #1e40af; text-transform: uppercase; letter-spacing: 0.4px;">Arranque</div>
+            <div style="font-size: 20px; font-weight: 700; color: #1e3a8a; margin: 4px 0 2px 0;">7 días</div>
+            <div style="font-size: 11px; color: #1e40af;">Hábiles tras VoBo</div>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Sección 1: Costos y Esquema de Cobro -->
+      <p style="margin: 0 0 8px 0; font-weight: 700; color: #0f172a; font-size: 14.5px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px;">
+        1. Costo de la campaña y esquema de cobro (MXN más IVA)
+      </p>
+
+      <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; margin: 10px 0 14px 0; font-size: 12.5px; border: 1px solid #e2e8f0;">
+        <thead>
+          <tr style="background-color: #f8fafc; color: #475569; text-align: left;">
+            <th style="padding: 8px 12px; border-bottom: 1px solid #e2e8f0; font-weight: 700;">Concepto</th>
+            <th style="padding: 8px 10px; border-bottom: 1px solid #e2e8f0; font-weight: 700;">Criterio de cobro</th>
+            <th style="padding: 8px 12px; border-bottom: 1px solid #e2e8f0; text-align: right; font-weight: 700;">Importe (+ IVA)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #0f172a;">Renta fija (ciclo 30 días)</td>
+            <td style="padding: 8px 10px; border-bottom: 1px solid #f1f5f9; color: #334155;">Habilitación de módulo + 5 canales simultáneos</td>
+            <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9; text-align: right; font-weight: 600; color: #0f172a;">$7,200.00</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9; font-weight: 600; color: #0f172a;">Consumo por minuto</td>
+            <td style="padding: 8px 10px; border-bottom: 1px solid #f1f5f9; color: #334155;">$0.35 por minuto o fracción (~4,665 min est. al 70% de contacto)</td>
+            <td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9; text-align: right; font-weight: 600; color: #0f172a;">~$1,632.75</td>
+          </tr>
+          <tr style="background-color: #f8fafc;">
+            <td style="padding: 9px 12px; font-weight: 700; color: #0f172a;">Total estimado de campaña</td>
+            <td style="padding: 9px 10px; color: #475569;">Fijo + variable estimado (el consumo final depende de llamadas contestadas)</td>
+            <td style="padding: 9px 12px; text-align: right; font-weight: 700; color: #047857; font-size: 13.5px;">$8,832.75</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ul style="margin: 0 0 18px 0; padding-left: 20px; color: #334155; font-size: 13.5px;">
+        <li style="margin-bottom: 6px;">
+          <strong>Cómo aplica el minuto o fracción:</strong> Se contabiliza únicamente en <strong>llamadas contestadas</strong> desde el segundo 1 (incluye el audio grabado de ~27 seg). Si el contacto escucha el aviso y cuelga o solicita devolución, cuenta como 1 minuto ($0.35). Si presiona 1 y pasa con un asesor, se cobra el tiempo total (audio + conversación).
+        </li>
+        <li style="margin-bottom: 6px;">
+          <strong>Sin costo por intentos fallidos:</strong> Las llamadas no contestadas, ocupadas o a números inválidos <strong>no tienen costo</strong>.
+        </li>
+        <li style="margin-bottom: 0;">
+          <strong>Vigencia del ciclo fijo:</strong> Cubre un periodo de 30 días naturales. Con 5 canales estimamos concluir la base en 10 a 12 días hábiles; si por ajuste o solicitud la campaña se extendiera más de 30 días, se renovaría la mensualidad fija.
+        </li>
+      </ul>
+
+      <!-- Sección 2: Tiempos de Configuración y Arranque -->
+      <p style="margin: 0 0 8px 0; font-weight: 700; color: #0f172a; font-size: 14.5px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px;">
+        2. Tiempos de configuración y fecha más próxima de arranque
+      </p>
+      <p style="margin: 8px 0 18px 0; color: #334155;">
+        Una vez que nos autoricen la propuesta, la configuración técnica, carga de audio y pruebas toman <strong>7 días hábiles</strong>. Si contamos con su aprobación esta semana, podríamos iniciar el marcaje la <strong>próxima semana</strong>.
+      </p>
+
+      <!-- Sección 3: Estrategia de Ejecución -->
+      <p style="margin: 0 0 8px 0; font-weight: 700; color: #0f172a; font-size: 14.5px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px;">
+        3. Estrategia recomendada de ejecución (sin afectar la atención normal)
+      </p>
+      <p style="margin: 8px 0 10px 0; color: #334155;">
+        Revisando nuestro tráfico histórico (donde el pico se concentra de 09:00 a 13:59 hrs y la franja más tranquila es de 15:00 a 16:30 hrs), te proponemos una forma todavía más práctica que un bloque corto fijo:
+      </p>
+      <ul style="margin: 0 0 18px 0; padding-left: 20px; color: #334155; font-size: 13.5px;">
+        <li style="margin-bottom: 6px;">
+          <strong>Marcación en horario abierto (09:00 a 17:30 hrs) según disponibilidad:</strong> El sistema solo marca cuando ve asesores libres en piso (por ejemplo, al menos 2 disponibles) y se pausa en automático cuando entra tráfico normal. Las llamadas entrantes de TIP siempre entran primero.
+        </li>
+        <li style="margin-bottom: 6px;">
+          <strong>Cola separada y control de espera:</strong> Las transferencias llegan a una cola aparte para no mover los indicadores ni el tiempo de espera de la línea principal.
+        </li>
+        <li style="margin-bottom: 0;">
+          <strong>Doble opción en el audio (recomendación):</strong> Además de presionar <strong>1</strong> para hablar en vivo con un asesor, podemos dar la opción <strong>2</strong> para que nos pidan que les devolvamos la llamada más tarde; esos contactos quedan en un listado para que los asesores les marquen en sus ratos libres sin saturar la cola.
+        </li>
+      </ul>
+
+      <!-- Sección 4: Confirmaciones para arrancar -->
+      <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #3284C6; border-radius: 6px; padding: 14px 16px; margin: 0 0 18px 0;">
+        <div style="font-weight: 700; color: #0f172a; margin-bottom: 6px;">Para dejar todo listo tras su visto bueno, solo ayúdanos a confirmar:</div>
+        <ol style="margin: 0; padding-left: 18px; color: #334155; font-size: 13.5px;">
+          <li style="margin-bottom: 4px;">Si deseas incorporar la <strong>opción 2</strong> (devolución de llamada) en el mensaje.</li>
+          <li style="margin-bottom: 0;">Si en la base adjunta marcamos solo al teléfono principal (<em>Contacto</em>) o si en caso de no contestar intentamos también con <em>Contacto 2</em> y <em>Contacto 3</em>, y cuántos reintentos deseas activar.</li>
+        </ol>
+      </div>
+
+      <p style="margin: 0 0 14px 0;">Quedo atento a tus comentarios o confirmación para programar el arranque.</p>
+
+      <p style="margin: 0;">Saludos,</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✅ ¡Correo copiado con formato! Pégalo directo en Gmail (Ctrl+V)</div>
+
+<script>
+  async function copyEmailContent() {
+    const el = document.getElementById('emailContent');
+    const html = el.innerHTML;
+    const text = el.innerText;
+
+    try {
+      const blobHtml = new Blob([html], { type: 'text/html' });
+      const blobText = new Blob([text], { type: 'text/plain' });
+      const data = [new ClipboardItem({ 'text/html': blobHtml, 'text/plain': blobText })];
+      await navigator.clipboard.write(data);
+      showToast();
+    } catch (err) {
+      const range = document.createRange();
+      range.selectNode(el);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      document.execCommand('copy');
+      window.getSelection().removeAllRanges();
+      showToast();
+    }
+  }
+
+  function showToast() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    const btn = document.getElementById('copyBtn');
+    btn.innerHTML = '✅ ¡Copiado!';
+    btn.style.backgroundColor = '#10b981';
+    setTimeout(() => {
+      toast.classList.remove('show');
+      btn.innerHTML = '📋 Copiar Correo con Formato';
+      btn.style.backgroundColor = '#3284C6';
+    }, 2500);
+  }
+</script>
+</body>
+</html>

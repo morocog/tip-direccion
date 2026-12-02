@@ -185,6 +185,11 @@ Este documento mantiene el estado de verificación, roadmap, acuerdos y deuda t�
   - **Origen:** Mencionado por Javier Jaime (N2A) en correo del 13-Nov-2026 (*«ver en el tablero cuándo una llamada está en espera y cuánto tiempo lleva»*) al habilitar el registro de *holds* en base de datos; retomado el 26-Nov-2026 por consulta operativa de supervisión (André Arenas).
   - **Alcance:** Mostrar en tiempo real en el tablero de supervisión (`contact.n2a.mx/supervisor`) cuando una llamada/agente se encuentra en *hold* y el contador en segundos de duración transcurrida (complementando el reporte histórico ya liberado en «Hold y transferencias»).
   - **Estatus (2026-11-26):** Correo de seguimiento enviado a Javier Jaime y Rosario Sacramento (N2A) para confirmar fecha estimada de liberación o formalización en roadmap.
+- [ ] **Requerimiento 21: Campaña Blaster Tenencia / Refrendo 2027 (VoiceCast N2A, ~4,760 contactos únicos):**
+  - **Base y Audio:** Base `Base tenencias_pendiente de respuesta.xlsx` (4,759 filas / 8,782 unidades / 4,768 teléfonos únicos a 10 dígitos). Audio definitivo grabado con ElevenLabs (`eleven_v3`, voz Ana Sofía) en `assets/audio/blaster_tenencia_2027_anasofia_v3.mp3`.
+  - **Aprobación Comercial (Opción C):** Aprobado con Luis Cortina: `$7,200.00` fijo 30 días (módulo + 5 canales) + `$0.35/min` o fracción contestado (total estimado `$8,832.75 + IVA`; costo N2A `$5,250 + $0.215/min`, est. `$6,253 + IVA`).
+  - **Estrategia Operativa:** Horario abierto condicionado (`09:00–17:30 hrs`) solo cuando haya asesores libres, cola separada con prioridad al inbound, opción `1` transferencia en vivo y opción `2` callback, arranque en `7 días hábiles` tras VoBo, sin retorno a Caller ID.
+  - **Estatus (2026-12-01):** Propuesta formal HTML (`reportes/correo_blaster_tenencia_2027_tip.html`) enviada a Laura Mercado (TIP México). En espera de su VoBo y confirmación de opción `2` y uso de `Contacto 2/3` para liberar orden a N2A.
 - [x] **Directorio y Gobernanza de Canales Oficiales, TI & TIP México:**
   - **Gerente de TI, Enlace y Comunicaciones Telat:** Ricardo Morales (`rmorales@telat-group.com`).
   - **Subdirector de Operaciones Telat:** Ricardo García (`rgarcia@telat-group.com`).
