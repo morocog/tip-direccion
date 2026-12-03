@@ -186,10 +186,35 @@ Este documento mantiene el estado de verificación, roadmap, acuerdos y deuda t�
   - **Alcance:** Mostrar en tiempo real en el tablero de supervisión (`contact.n2a.mx/supervisor`) cuando una llamada/agente se encuentra en *hold* y el contador en segundos de duración transcurrida (complementando el reporte histórico ya liberado en «Hold y transferencias»).
   - **Estatus (2026-11-26):** Correo de seguimiento enviado a Javier Jaime y Rosario Sacramento (N2A) para confirmar fecha estimada de liberación o formalización en roadmap.
 - [ ] **Requerimiento 21: Campaña Blaster Tenencia / Refrendo 2027 (VoiceCast N2A, ~4,760 contactos únicos):**
-  - **Base y Audio:** Base `Base tenencias_pendiente de respuesta.xlsx` (4,759 filas / 8,782 unidades / 4,768 teléfonos únicos a 10 dígitos). Audio definitivo grabado con ElevenLabs (`eleven_v3`, voz Ana Sofía) en `assets/audio/blaster_tenencia_2027_anasofia_v3.mp3`.
+  - **Base y Audio:** Base `Base tenencias_pendiente de respuesta.xlsx` (4,759 filas / 8,782 unidades / 4,768 teléfonos únicos a 10 dígitos). Audio previo en `assets/audio/blaster_tenencia_2027_anasofia_v3.mp3` (por actualizar cierre con menú de 3 opciones DTMF).
   - **Aprobación Comercial (Opción C):** Aprobado con Luis Cortina: `$7,200.00` fijo 30 días (módulo + 5 canales) + `$0.35/min` o fracción contestado (total estimado `$8,832.75 + IVA`; costo N2A `$5,250 + $0.215/min`, est. `$6,253 + IVA`).
-  - **Estrategia Operativa:** Horario abierto condicionado (`09:00–17:30 hrs`) solo cuando haya asesores libres, cola separada con prioridad al inbound, opción `1` transferencia en vivo y opción `2` callback, arranque en `7 días hábiles` tras VoBo, sin retorno a Caller ID.
-  - **Estatus (2026-12-01):** Propuesta formal HTML (`reportes/correo_blaster_tenencia_2027_tip.html`) enviada a Laura Mercado (TIP México). En espera de su VoBo y confirmación de opción `2` y uso de `Contacto 2/3` para liberar orden a N2A.
+  - **Estrategia Operativa y Alcance Actualizado (1:1 Laura Mercado, 02-Dic-2026):** Horario abierto condicionado (`09:00–17:30 hrs`) solo cuando haya asesores libres, cola separada con prioridad al inbound, arranque en `7 días hábiles` tras VoBo, sin retorno a Caller ID, y **menú de 3 opciones DTMF**:
+    1. **Opción 1:** Cliente confirma que realizará el pago directamente (registro automático y cierre).
+    2. **Opción 2:** Cliente confirma que desea que TIP México gestione el pago (registro automático y cierre).
+    3. **Opción 3:** Dudas o hablar con un asesor (transferencia en vivo a cola de asesores).
+  - **Estatus (2026-12-02 17:55 CST):** **¡VoBo formal recibido de Laura Mercado!** (*"Vo.Bo. para la propuesta. Como lo platicamos, se estará modificando el mensaje."*). Próximos pasos inmediatos: (1) generar audio v5 con las 3 opciones DTMF (≤40s) y enviarlo a Laura para validación final; (2) confirmar con N2A (Javier Jaime) soporte de 3 opciones DTMF en VoiceCast (2 de registro + 1 transferencia) y liberar orden de arranque (5–7 días hábiles); (3) confirmar con TIP uso de `Contacto 2/3` y reintentos.
+- [ ] **Requerimiento 22: Posición Adicional (7mo FTE) — Rebalanceo a Casos/Tickets (Acuerdo 1:1 02-Dic-2026):**
+  - **Contexto:** Discutido en la 1:1 del 02-dic-2026 con Laura Mercado: tomar a **uno de los 6 agentes actuales con mayor experiencia en tickets** para dedicarlo 100% a seguimiento de Casos/SLAs, e incorporar al **7mo FTE nuevo como operador de línea** dentro de los 6 de voz (si Roxana cumple su plan de acción, el 7mo FTE se mantiene permanente; si no, cubre la transición).
+  - **Próximo Paso:** Alinear propuesta económica formal con Mauricio Cruz (mismo esquema de los 6 FTEs actuales) para presentar a TIP México y detonar reclutamiento/capacitación tras VoBo.
+- [ ] **Requerimiento 23: Plan de Acción y Seguimiento con Roxana Licona (Corte Lun 07-Dic-2026):**
+  - **Contexto:** Plan de acción arrancado el **lunes 30-Nov-2026**; se aclaró a Laura que el **corte oficial es el lunes 07-Dic-2026** para evaluar avance junto con **Miriam** y determinar si continúa o procede su remoción.
+  - **Próximo Paso:** Seguimiento directo con Miriam previo y en el corte del lunes 07-dic.
+- [ ] **Requerimiento 24: Seguimiento a Miriam Totomoch — Involucramiento en Piso + CSAT Interno (Google Form Anónimo):**
+  - **Contexto:** Compromiso con Laura para que Miriam se involucre más en piso (ayuda, conocimiento de producto, AHT y auditorías).
+  - **Google Form Anónimo CSAT Creado (02-Dic-2026):**
+    - Link para los 6 agentes: `https://docs.google.com/forms/d/e/1FAIpQLSev2GaeySo-PHapl-YWYxXX1AQqwSsJHqzeblGvOU7wUb8NLQ/viewform`
+    - Link de resultados (analytics): `https://docs.google.com/forms/d/19F-1OYEV3n_LUH_zfEzBeQB8X1S0sl7h_vOMbTQe4i0/viewanalytics`
+    - Link de edición: `https://docs.google.com/forms/d/19F-1OYEV3n_LUH_zfEzBeQB8X1S0sl7h_vOMbTQe4i0/edit`
+  - **Próximo Paso:** Compartir el enlace con los 6 agentes mañana (Jue 03-Dic) y revisar resultados en el corte del lunes 07-dic.
+- [ ] **Compromisos de Laura Mercado (TIP México) en 1:1 del 02-Dic-2026:**
+  1. [ ] **Pausa de tickets en ausencias:** Cuando un agente no esté disponible, poner sus tickets/asignación en pausa.
+  2. [x] **Recordatorio Salesforce (solo lectura):** Enviado el **02-Dic 17:10 CST** en el hilo `1a20ae91496287c3` dando seguimiento a Yanely Ramírez y Hugo López.
+  3. [x] **VoBo Blaster Tenencia 2027:** Recibido el **02-Dic 17:55 CST** en el hilo `1a22ece3de677dfc` (pendiente validar nuevo audio con 3 opciones DTMF).
+  4. [x] **Respuesta correo ROCKA y Criterio Oficial de Cierre (`1a23956b0a9ed7b9`, 02-Dic 18:38 CST):** Laura confirmó que el caso ROCKA ocurrió durante una incidencia de duplicidad de casos en plataforma y dejó por escrito la **regla canónica de cierre**:
+     - Ningún caso debe cerrarse hasta que la solicitud inicial del cliente quede **completamente atendida con resolución confirmada**.
+     - Si un área resolutora da seguimiento directo al cliente, **el ticket permanece abierto** y se debe mantener copiado a Atención a Clientes (`contactcenter@tipmexico.com`) en el mismo hilo.
+     - Si algún área de TIP muestra resistencia o deja fuera de copia a Atención a Clientes, reportarlo a Laura para refuerzo interno.
+- [ ] **Pendiente Jue 03-Dic — Bloqueo de Edición en Salesforce (Nombres, Teléfonos, Correos):** Estatus sí es editable en piso, pero nombres, teléfonos y correos están bloqueados (no se alcanzó a tocar en la 1:1 del 02-dic). Preparar correo mañana para definir permiso o enlace ágil sin escalar a TI/Partner. *(Nota: Sobre SLAs en Salesforce, no están cuadrados y se envían de forma manual; no requiere acción por ahora).*
 - [x] **Directorio y Gobernanza de Canales Oficiales, TI & TIP México:**
   - **Gerente de TI, Enlace y Comunicaciones Telat:** Ricardo Morales (`rmorales@telat-group.com`).
   - **Subdirector de Operaciones Telat:** Ricardo García (`rgarcia@telat-group.com`).

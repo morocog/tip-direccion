@@ -91,6 +91,73 @@
   .b-ok { background: #dcfce7; color: #166534; }
   .b-info { background: #e0f2fe; color: #075985; }
   .b-warn { background: #fef3c7; color: #92400e; }
+  .b-danger { background: #fee2e2; color: #991b1b; }
+  .topbar nav button.tab-btn {
+    color: #e2e8f0;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 8.8pt;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.12);
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .topbar nav button.tab-btn:hover { background: rgba(255,107,0,0.75); color: #ffffff; }
+  .topbar nav button.tab-btn.active { background: #ff6b00; color: #ffffff; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .topic-card {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-left: 5px solid #001f4c;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 4px rgba(15,23,42,0.04);
+  }
+  .topic-card.urgent { border-left-color: #ff6b00; }
+  .topic-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 8px;
+  }
+  .topic-head h3 { margin: 0; font-size: 11.2pt; color: #001f4c; }
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  .topic-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .topic-box h4 {
+    margin: 0 0 6px 0;
+    font-size: 8.4pt;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #475569;
+  }
+  .topic-box ul { margin: 0; padding-left: 16px; }
+  .topic-box li { margin-bottom: 4px; }
+  .quote-box {
+    background: #eff6ff;
+    border-left: 3px solid #0369a1;
+    padding: 9px 12px;
+    border-radius: 0 6px 6px 0;
+    margin-top: 10px;
+    font-size: 9.2pt;
+    color: #0f172a;
+  }
   .links-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -138,16 +205,16 @@
 <div class="topbar">
   <div class="brand">TELAT GROUP · Dossier Histórico TIP México (1:1 Laura Mercado · Mié 02-Dic 16:00)</div>
   <nav>
-    <a href="#resumen">Resumen</a>
-    <a href="#timeline">Historicidad</a>
-    <a href="#ecosistema">Ecosistema</a>
-    <a href="#archivos">Archivos y Enlaces</a>
-    <a href="#pendientes">Agenda / Pendientes</a>
+    <button type="button" class="tab-btn active" data-tab="tab-discusion">Temas a Discusión (Hoy)</button>
+    <button type="button" class="tab-btn" data-tab="tab-pendientes">Agenda &amp; Pendientes</button>
+    <button type="button" class="tab-btn" data-tab="tab-resumen">Resumen &amp; Historicidad</button>
+    <button type="button" class="tab-btn" data-tab="tab-ecosistema">Ecosistema &amp; Enlaces</button>
   </nav>
 </div>
 
 <div class="container">
 
+  <div class="tab-panel" id="tab-resumen">
   <div class="hero" id="resumen">
     <div class="kicker">Reunión 1:1 | TELAT &amp; TIP · Miércoles 02 de Diciembre 2026 · 16:00–17:00 CST (Teams)</div>
     <h1>Historicidad Completa y Mapa de Activos — Cuenta TIP México</h1>
@@ -219,14 +286,16 @@
           <td>Propuesta digital de reforzamiento TIP (27-nov); instalación de hold en vivo en telefonía el 30-nov (por validar en piso antes del 04-dic).</td>
         </tr>
         <tr>
-          <td><strong>01 Dic (Hoy)</strong></td>
+          <td><strong>01 Dic</strong></td>
           <td>Blaster Tenencia 2027 &amp; Tablero</td>
-          <td>Tablero Contact Center actualizado a <code>contactcenter@tipmexico.com</code>. Blaster Tenencia 2027 validado (5 canales, opción 2 callback, audios v4) con correo interno de aprobación enviado a Luis/Mauricio.</td>
+          <td>Tablero Contact Center actualizado a <code>contactcenter@tipmexico.com</code> (@8). Blaster Tenencia 2027: Opción C aprobada internamente por Luis Cortina (<code>$7,200</code> fijo 30d + <code>$0.35/min</code>, est. <code>$8,832.75 + IVA</code>) y propuesta HTML enviada a Laura Mercado en espera de VoBo.</td>
         </tr>
       </tbody>
     </table>
   </div>
+  </div><!-- /tab-resumen -->
 
+  <div class="tab-panel" id="tab-ecosistema">
   <div class="card" id="ecosistema">
     <h2>2. Ecosistema de Plataformas y Repositorios TIP México</h2>
     <table>
@@ -314,7 +383,9 @@
 
     </div>
   </div>
+  </div><!-- /tab-ecosistema -->
 
+  <div class="tab-panel" id="tab-pendientes">
   <div class="card" id="pendientes">
     <h2>4. Temas Abiertos / Puntos de Control para la 1:1</h2>
     <table>
@@ -328,8 +399,28 @@
       <tbody>
         <tr>
           <td><strong>Blaster Tenencia 2027</strong></td>
-          <td><span class="badge b-warn">POR APROBAR</span></td>
-          <td>Validado con telefonía (09:00–17:30, 5 canales, opción 2 callback, audios v4 listos). En espera de aprobación interna (Luis/Mauricio) para presentar a TIP.</td>
+          <td><span class="badge b-warn">ESPERANDO VOBO TIP</span></td>
+          <td>Opción C aprobada internamente (<code>$7,200</code> fijo 30d + <code>$0.35/min</code>, est. <code>$8,832.75 + IVA</code>) y propuesta enviada a Laura el 01-dic. Confirmar VoBo, opción 2 (callback) y uso de Contacto 2/3.</td>
+        </tr>
+        <tr>
+          <td><strong>Acceso Lectura Salesforce</strong></td>
+          <td><span class="badge b-danger">SIN RESPUESTA (8 DÍAS)</span></td>
+          <td>Solicitado el 23-nov; escalado por Memo el 24-nov a Hugo López y Yanely Ramírez. Sin respuesta ni accesos al 02-dic.</td>
+        </tr>
+        <tr>
+          <td><strong>Criterio de Cierre de Tickets</strong></td>
+          <td><span class="badge b-warn">ALINEACIÓN EN 1:1</span></td>
+          <td>Instrucción aplicada en piso desde el lunes 30-nov. Correo ROCKA del 27-nov sin respuesta; formalizar regla de confirmación escrita.</td>
+        </tr>
+        <tr>
+          <td><strong>Edición SF + Tabla de SLAs</strong></td>
+          <td><span class="badge b-warn">POR DEFINIR HOY</span></td>
+          <td>Estatus sí editable; nombres/teléfonos/correos bloqueados. Solicitar tabla oficial de SLAs (tiempos, horario de cómputo y pausas).</td>
+        </tr>
+        <tr>
+          <td><strong>Ausencias y Balanceo de Casos</strong></td>
+          <td><span class="badge b-info">PROPUESTA PROACTIVA</span></td>
+          <td>Protocolo para vacaciones, faltas y permisos especiales: excluir de cola de asignación y reasignar backlog abierto.</td>
         </tr>
         <tr>
           <td><strong>Hold en Vivo + Auditoría Abandonos</strong></td>
@@ -339,7 +430,7 @@
         <tr>
           <td><strong>Acceso Miriam Totomoch (Sanciones)</strong></td>
           <td><span class="badge b-info">ESPERANDO TERCERO</span></td>
-          <td>Escalado a Natacha Álvarez (Programación); fecha objetivo 02-dic.</td>
+          <td>Escalado a Natacha Álvarez (Programación); bloque de seguimiento hoy 02-dic 15:00 CST.</td>
         </tr>
         <tr>
           <td><strong>Entregables Diarios &amp; QA Engine</strong></td>
@@ -349,7 +440,166 @@
       </tbody>
     </table>
   </div>
+  </div><!-- /tab-pendientes -->
+
+  <div class="tab-panel active" id="tab-discusion">
+    <div class="card">
+      <h2>5. Frentes y Temas a Discusión — 1:1 Hoy (Mié 02-Dic 16:00 CST)</h2>
+      <p style="margin:0 0 12px 0; color:#475569;">Guía ejecutiva con postura proactiva, fechas verificadas en correo y acuerdos concretos a cerrar con Laura Mercado.</p>
+
+      <div class="topic-card urgent">
+        <div class="topic-head">
+          <h3>1. Criterio de Cierre de Tickets &amp; Confirmación de Instrucciones por Correo</h3>
+          <span class="badge b-danger">PRIORIDAD ALTA · WHATSAPP 01-DIC + CORREO 27-NOV</span>
+        </div>
+        <div class="topic-grid">
+          <div class="topic-box">
+            <h4>Antecedentes y Evidencia Exacta</h4>
+            <ul>
+              <li><strong>Hace ~3 semanas (vacaciones de Laura):</strong> En sesiones en vivo en piso, personal de TIP (incluyendo Alejandrina) indicó directamente que, si un área resolutora ya atendía el caso de inmediato, podía darse por cerrado.</li>
+              <li><strong>Vie 27-Nov (15:52 CST):</strong> Correo enviado a Laura y Alejandrina (<em>"Seguimiento caso ROCKA (CMA/T-37060-11) y criterio de cierre de tickets"</em>, CC Miriam) pidiendo procedimiento oficial por escrito. <strong>Sin respuesta.</strong></li>
+              <li><strong>Lun 30-Nov:</strong> Telat bajó instrucción firme en piso y dejó de cerrar casos por ese motivo.</li>
+              <li><strong>Mar 01-Dic (WhatsApp):</strong> Memo preguntó y Laura señaló que el criterio venía desde capacitación y pidió reporte de los casos cerrados así.</li>
+            </ul>
+          </div>
+          <div class="topic-box">
+            <h4>Postura y Acuerdo a Cerrar</h4>
+            <ul>
+              <li>Validar el objetivo común (consistencia) y confirmar que desde el lunes los agentes ya no cierran esos tickets.</li>
+              <li>Exponer sin fricción el vacío entre instrucciones verbales en piso (durante su ausencia) y la falta de respuesta a correos formales.</li>
+              <li><strong>Regla hacia adelante:</strong> Todo cambio o confirmación de criterio operativo debe quedar <strong>respondido por correo</strong> para que el equipo tenga respaldo oficial de ambos lados.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="quote-box">
+          <strong>Frase clave:</strong> <em>"Cuando las instrucciones quedan solo por voz en piso y no nos contestan el correo donde pedimos confirmación (como el del viernes 27 sobre ROCKA), si después otro criterio aparece en el grupo nos dejan en una posición vulnerable. Si nos confirman por correo, mi equipo se ciñe al 100%."</em>
+        </div>
+      </div>
+
+      <div class="topic-card urgent">
+        <div class="topic-head">
+          <h3>2. Accesos a Salesforce (Solo Lectura + Reporte Imposible + Edición de Contacto)</h3>
+          <span class="badge b-danger">SIN RESPUESTA 8 DÍAS · SOLICITADO 23-NOV</span>
+        </div>
+        <div class="topic-grid">
+          <div class="topic-box">
+            <h4>A. Imposibilidad de Reporte &amp; Acceso Solo Lectura</h4>
+            <ul>
+              <li><strong>Realidad técnica:</strong> Ricardo no tiene cuenta de Salesforce; Miriam tiene vista operativa, pero ni ella ni el tablero <code>Casos</code> ven conversaciones directas entre áreas resolutoras y clientes que no pasan por <code>contactcenter@tipmexico.com</code>.</li>
+              <li><strong>Respaldo histórico:</strong> El <strong>Lun 23-Nov (18:27 CST)</strong> se envió el correo <em>"Solicitud de acceso técnico (solo lectura) a Salesforce para seguimiento de casos Telat"</em> (CC Laura, Alejandrina, Miriam).</li>
+              <li>El <strong>Mar 24-Nov (10:22 CST)</strong> Memo lo escaló a <strong>Hugo López</strong> y <strong>Yanely Ramírez</strong>; al <strong>02-Dic</strong> sigue sin respuesta.</li>
+            </ul>
+          </div>
+          <div class="topic-box">
+            <h4>B. Bloqueo de Edición (Nombres, Teléfonos, Correos)</h4>
+            <ul>
+              <li><strong>Qué sí funciona:</strong> Los agentes <strong>sí pueden editar Estatus</strong> en Salesforce.</li>
+              <li><strong>Qué está bloqueado:</strong> <strong>Nombres, teléfonos y correos</strong>.</li>
+              <li><strong>Impacto:</strong> Ante un error humano o dato desactualizado del cliente, hoy habría que contactar a TI o al Partner de Salesforce, generando una vuelta innecesaria y retraso.</li>
+              <li><strong>Propuesta:</strong> Habilitar edición de teléfono/correo en piso o designar un enlace ágil dentro de TIP (sin ticket a TI/Partner).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="quote-box">
+          <strong>Sobre el reporte pedido ayer:</strong> <em>"Con transparencia: no podemos entregar ese reporte porque no tengo acceso a Salesforce y auditar caso por caso si otra área habló directo con el cliente es materialmente imposible sin la conexión de solo lectura que pedimos desde el 23 de noviembre."</em>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-head">
+          <h3>3. Solicitud de Tabla Oficial de SLAs (Control Interno)</h3>
+          <span class="badge b-warn">CONTROL PREVENTIVO</span>
+        </div>
+        <div class="topic-grid">
+          <div class="topic-box">
+            <h4>Situación Actual</h4>
+            <ul>
+              <li>Tenemos casos asignados el mismo día de hoy que <strong>ya marcan fuera de tiempo</strong> en Salesforce.</li>
+              <li>Sin la tabla exacta, no podemos configurar alertas tempranas en nuestros sistemas internos.</li>
+            </ul>
+          </div>
+          <div class="topic-box">
+            <h4>Qué Pedirle a Laura Hoy</h4>
+            <ul>
+              <li><strong>Tabla oficial de SLAs</strong> por tipo/prioridad de caso (primera respuesta vs. cierre).</li>
+              <li><strong>Ventana de cómputo:</strong> Si el reloj corre en horario hábil (L–V) o 24/7.</li>
+              <li><strong>Reglas de pausa:</strong> Qué estatus detienen el reloj (ej. <em>Pendiente Cliente</em>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-head">
+          <h3>4. Protocolo Proactivo de Ausencias, Permisos y Balanceo de Casos</h3>
+          <span class="badge b-info">CERO RETRABAJO</span>
+        </div>
+        <div class="topic-grid">
+          <div class="topic-box">
+            <h4>Regla de Oro: Agente No Disponible = Fuera de Cola</h4>
+            <ul>
+              <li><strong>Programadas</strong> (vacaciones, matrimonio, nacimiento, permiso sin goce): aviso con <strong>48–72 h</strong> (o corte semanal) para excluirlo de la asignación en Salesforce y reasignar su cartera abierta antes de salir.</li>
+              <li><strong>Imprevistas</strong> (fallecimiento, incapacidad, falta): aviso temprano al arranque (<strong>08:30–09:00 AM</strong>) para frenar asignación nueva ese día y repartir entre activos; si dura 2+ días, reasignar backlog abierto.</li>
+            </ul>
+          </div>
+          <div class="topic-box">
+            <h4>Acuerdos a Definir con Laura</h4>
+            <ul>
+              <li><strong>Canal único y responsable</strong> en TIP que recibe el aviso y pausa la asignación en Salesforce de inmediato.</li>
+              <li><strong>Mecanismo de reasignación</strong> de casos ya abiertos (si lo ejecuta supervisión Telat o equipo TIP).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="topic-card">
+        <div class="topic-head">
+          <h3>5. Blaster Tenencia 2027 (Alcance Actualizado: 3 Opciones DTMF)</h3>
+          <span class="badge b-warn">ENVIADO 01-DIC · AJUSTE 02-DIC</span>
+        </div>
+        <div class="topic-grid">
+          <div class="topic-box">
+            <h4>Estatus y Alcance Actualizado</h4>
+            <ul>
+              <li>Propuesta Opción C (<code>$7,200</code> fijo 30d + <code>$0.35/min</code> contestado, est. <code>$8,832.75 + IVA</code>; arranque <strong>7 días hábiles</strong> tras VoBo; horario abierto condicionado <code>09:00–17:30</code>).</li>
+              <li><strong>Nuevo menú de 3 opciones (ajuste 1:1 02-dic):</strong> <code>1</code> = Yo cliente voy a pagar (registro automático); <code>2</code> = Que pague TIP (registro automático); <code>3</code> = Dudas / hablar con asesor (transferencia en vivo).</li>
+            </ul>
+          </div>
+          <div class="topic-box">
+            <h4>Próximos Pasos</h4>
+            <ul>
+              <li>Reutilizar base del audio actualizando únicamente el cierre con las <strong>3 opciones</strong>.</li>
+              <li>Confirmar VoBo formal de TIP y si marcamos solo a <em>Contacto</em> o también a <em>Contacto 2/3</em>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /tab-discusion -->
 
 </div>
+
+<script>
+(function () {
+  var buttons = document.querySelectorAll('.tab-btn');
+  var panels = document.querySelectorAll('.tab-panel');
+  function activate(tabId) {
+    for (var i = 0; i < buttons.length; i++) {
+      var isTarget = buttons[i].getAttribute('data-tab') === tabId;
+      buttons[i].classList.toggle('active', isTarget);
+    }
+    for (var j = 0; j < panels.length; j++) {
+      panels[j].classList.toggle('active', panels[j].id === tabId);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  for (var k = 0; k < buttons.length; k++) {
+    buttons[k].addEventListener('click', function () {
+      activate(this.getAttribute('data-tab'));
+    });
+  }
+})();
+</script>
 </body>
 </html>
