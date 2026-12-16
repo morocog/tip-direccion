@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Visual de Configuración · VoiceCast TIP México</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background-color: #f1f5f9;
+      font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .header {
+      background: #001f4c;
+      color: #ffffff;
+      padding: 20px 26px;
+      border-radius: 10px 10px 0 0;
+      border-bottom: 4px solid #3284C6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .header-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #93c5fd;
+    }
+    .header-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .badge-ok {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .badge-fix {
+      display: inline-block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .badge-warn {
+      display: inline-block;
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .main-body {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #001f4c;
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ui-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .ui-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .ui-row.highlight-fix {
+      border: 2px solid #16a34a;
+      background: #f0fdf4;
+    }
+    .ui-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #475569;
+      min-width: 42px;
+    }
+    .ui-select {
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .ui-select.green {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+    }
+    .ui-input {
+      background: #ffffff;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 13px;
+      color: #0f172a;
+      min-width: 210px;
+      flex: 1;
+    }
+    .ui-input.green {
+      border-color: #16a34a;
+      font-weight: 700;
+      color: #14532d;
+    }
+    .old-strike {
+      font-size: 12px;
+      color: #b91c1c;
+      text-decoration: line-through;
+      background: #fee2e2;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .days-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .day-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #64748b;
+    }
+    .day-pill.checked {
+      background: #dbeafe;
+      border-color: #3284C6;
+      color: #001f4c;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      background: #001f4c;
+      color: #ffffff;
+      text-align: left;
+      padding: 9px 12px;
+      font-weight: 600;
+    }
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    code {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: Consolas, monospace;
+    }
+    .note-box {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #78350f;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <div class="header-kicker">Net2Alliance · VoiceCast · TIP México</div>
+        <div class="header-title">Configuración Correcta: Blaster Tenencia / Refrendo 2027</div>
+      </div>
+      <span class="badge-ok">Cola 8999 · 3 Opciones DTMF · Sin retorno Caller ID</span>
+    </div>
+
+    <div class="main-body">
+      <!-- SECCION 1: TECLAS DTMF -->
+      <div class="section-title">
+        <span>1. Configuración de Teclas (Menú DTMF)</span>
+        <span class="badge-fix">Cambio requerido en Tecla 2</span>
+      </div>
+
+      <div class="ui-box">
+        <!-- Tecla 1 -->
+        <div class="ui-row">
+          <span class="ui-label">Tecla</span>
+          <span class="ui-select">1 ▾</span>
+          <span class="ui-select">Registrar la respuesta ▾</span>
+          <span class="ui-input">Cliente pagara directamente</span>
+          <span class="badge-ok">Correcto</span>
+        </div>
+
+        <!-- Tecla 2 (Corregida) -->
+        <div class="ui-row highlight-fix">
+          <span class="ui-label">Tecla</span>
+          <span class="ui-select">2 ▾</span>
+          <span class="old-strike">Solicitar llamada de un asesor</span>
+          <span style="font-weight:700;color:#16a34a;">→</span>
+          <span class="ui-select green">Registrar la respuesta ▾</span>
+          <span class="ui-input green">Solicita que TIP gestione el pago</span>
+          <span class="badge-ok">Corregir así</span>
+        </div>
+
+        <!-- Tecla 3 -->
+        <div class="ui-row">
+          <span class="ui-label">Tecla</span>
+          <span class="ui-select">3 ▾</span>
+          <span class="ui-select">Pasar con un asesor ▾</span>
+          <span style="font-size:12.5px;color:#475569;flex:1;">Transfiere en vivo a <strong>Cola 8999</strong> (6 asesores). Si no contestan, reproduce audio de espera agotada.</span>
+          <span class="badge-ok">Correcto</span>
+        </div>
+
+        <div style="display:flex;gap:24px;flex-wrap:wrap;margin-top:12px;font-size:13px;align-items:center;">
+          <div>
+            <strong>Segundos para marcar después del aviso:</strong>
+            <span class="ui-select" style="margin-left:6px;">3</span>
+            <span style="color:#64748b;font-size:12px;">(o 5 seg para dar más margen)</span>
+          </div>
+          <div>
+            <strong>[✓] Repetir el menú una vez si no marca nada</strong>
+            <span class="badge-ok" style="margin-left:6px;">Mantener marcado</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <strong>¿Por qué estas etiquetas exactas?</strong>
+        <ul style="margin:6px 0 0 0;padding-left:18px;">
+          <li><strong>Cero ambigüedad en el CSV:</strong> El texto que se escribe aquí es el valor literal que aparecerá en el reporte descargable de Excel/CSV para TIP México. <code>Cliente pagara directamente</code> y <code>Solicita que TIP gestione el pago</code> se entienden solas sin depender de memoria o catálogos aparte.</li>
+          <li><strong>Sin acentos a propósito:</strong> Evita errores de codificación (caracteres raros como <code>Ã¡</code>) cuando el cliente abra el CSV en Excel.</li>
+          <li><strong>Acción correcta en Tecla 2:</strong> Al usar <em>"Registrar la respuesta"</em> en lugar de <em>"Solicitar llamada de un asesor"</em>, solo registra la intención y cierra la llamada sin mezclarla con la devolución de llamadas de la Tecla 3.</li>
+        </ul>
+      </div>
+
+      <!-- SECCION 2: CALENDARIO -->
+      <div class="section-title" style="margin-top:24px;">
+        <span>2. Calendario y Horarios de Marcación</span>
+        <span class="badge-fix">Falta marcar días y horas</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="ui-box" style="margin-bottom:0;border-color:#93c5fd;background:#eff6ff;">
+          <div style="font-size:13px;font-weight:700;color:#001f4c;margin-bottom:8px;">Para la prueba de HOY (Martes 15/12/2026)</div>
+          <div style="font-size:12.5px;color:#334155;margin-bottom:6px;">
+            <strong>Desde:</strong> <code>15/12/2026</code> &nbsp;|&nbsp; <strong>Hasta:</strong> <code>15/12/2026</code>
+          </div>
+          <div class="days-row">
+            <span class="day-pill">L</span>
+            <span class="day-pill checked">✓ M</span>
+            <span class="day-pill">Mi</span>
+            <span class="day-pill">J</span>
+            <span class="day-pill">V</span>
+            <span class="day-pill">S</span>
+            <span class="day-pill">D</span>
+          </div>
+          <div style="margin-top:10px;font-size:13px;">
+            <strong>Horario:</strong> <code>17:00</code> a <code>18:00</code> <span style="font-size:11.5px;color:#475569;">(para probar ahorita)</span>
+          </div>
+        </div>
+
+        <div class="ui-box" style="margin-bottom:0;border-color:#86efac;background:#f0fdf4;">
+          <div style="font-size:13px;font-weight:700;color:#14532d;margin-bottom:8px;">Para arranque en Producción</div>
+          <div style="font-size:12.5px;color:#334155;margin-bottom:6px;">
+            <strong>Desde / Hasta:</strong> Fechas oficiales de campaña
+          </div>
+          <div class="days-row">
+            <span class="day-pill checked">✓ L</span>
+            <span class="day-pill checked">✓ M</span>
+            <span class="day-pill checked">✓ Mi</span>
+            <span class="day-pill checked">✓ J</span>
+            <span class="day-pill checked">✓ V</span>
+            <span class="day-pill">S</span>
+            <span class="day-pill">D</span>
+          </div>
+          <div style="margin-top:10px;font-size:13px;">
+            <strong>Horario:</strong> <code>09:00</code> a <code>17:30</code> <span style="font-size:11.5px;color:#166534;">(solo con asesores libres)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECCION 3: MAPEO DE AUDIOS -->
+      <div class="section-title" style="margin-top:24px;">
+        <span>3. Mapa de Audios vs Acción en Plataforma</span>
+        <span class="badge-warn">Validar soporte de audio por tecla</span>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%;">Momento / Opción</th>
+            <th style="width:28%;">Acción en VoiceCast</th>
+            <th style="width:50%;">Audio a reproducir (archivos enviados)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Inicio de llamada</strong></td>
+            <td>Aviso principal</td>
+            <td>Audio principal de Tenencia / Refrendo 2027 (invita a marcar 1, 2 o 3)</td>
+          </tr>
+          <tr>
+            <td><strong>Tecla 1</strong></td>
+            <td><code>Registrar la respuesta</code><br /><small>CSV: <code>Cliente pagara directamente</code></small></td>
+            <td><code>blaster_tenencia_2027_audio2_tecla1_pago_v4.mp3</code><br /><small><em>"Gracias. Registramos que realizará su pago directamente..."</em></small></td>
+          </tr>
+          <tr>
+            <td><strong>Tecla 2</strong></td>
+            <td><code>Registrar la respuesta</code><br /><small>CSV: <code>Solicita que TIP gestione el pago</code></small></td>
+            <td><code>blaster_tenencia_2027_audio2_tecla2_apoyo_v4.mp3</code><br /><small><em>"Gracias. Registramos su solicitud de apoyo con su trámite..."</em></small></td>
+          </tr>
+          <tr>
+            <td><strong>Tecla 3</strong></td>
+            <td><code>Pasar con un asesor</code></td>
+            <td>Transfiere a <strong>Cola 8999</strong>. Si están ocupados: <code>blaster_tenencia_2027_audio4_espera_agotada_v4.mp3</code></td>
+          </tr>
+          <tr>
+            <td><strong>Sin marcación (Timeout)</strong></td>
+            <td>Repetir menú 1 vez</td>
+            <td><code>blaster_tenencia_2027_audio3_repeticion_menu_v4.mp3</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note-box" style="background:#f8fafc;border-left-color:#3284C6;color:#1e293b;">
+        <strong>Respaldo técnico:</strong> Si VoiceCast solo permite asignar <strong>un único audio</strong> para la acción <em>"Registrar la respuesta"</em> (en lugar de uno distinto para Tecla 1 y Tecla 2), utilizar el archivo comodín que también se entregó: <code>blaster_tenencia_2027_audio2_confirmacion_general_v4.mp3</code>.
+      </div>
+    </div>
+  </div>
+</body>
+</html>
