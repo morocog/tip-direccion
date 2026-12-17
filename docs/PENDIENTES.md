@@ -81,11 +81,10 @@ Este documento mantiene el estado de verificación, roadmap, acuerdos y deuda t�
 ## 🔵 4. Siguientes Pasos de Telecomunicaciones & Conmutador Cloud
 - [x] **Mapeo de 9 Líneas Integrado:** Cabeceras y DIDs listos para aprovisionamiento de troncal SIP con preservación de DNIS.
 - [ ] **Aprovisionamiento Final de Troncal y DIDs:** Ejecutar la configuración de softphones adicionales una vez formalizada la firma del contrato con TIP.
-- [ ] **Requerimiento 1: Blaster Interactivo de Llamadas Salientes (Ticket Abierto, En Espera de Base TIP):**
-  - **Estatus:** Ticket técnico abierto en soporte del conmutador cloud.
-  - **Bloqueante / Próximo Paso:** En espera de que Laura Mercado (TIP Corporativo) proporcione la base de datos de clientes e información de la campaña de trámites de tenencias.
-  - **Mecanismo:** El blaster ejecutará las llamadas automáticas con un mensaje informativo pregrabado y opción DTMF ("Presione 1") para transferir en caliente a la cola de agentes de Telat.
-  - **Objetivo Operativo:** Filtrar la base para evitar que los agentes en piso desgasten su jornada en llamadas infructuosas (buzones, tonos ocupados o números no contestados).
+- [x] **Requerimiento 1: Blaster Interactivo de Llamadas Salientes (En Producción desde 16-Dic-2026):**
+  - **Estatus:** Activo en producción en VoiceCast (`contact.n2a.mx/voicecast/#/campana/3`, campaña `BASE TENENCIAS 2027`, 3,903 contactos válidos).
+  - **Mecanismo:** El blaster ejecuta llamadas automáticas con mensaje informativo y menú DTMF (Tecla 1 pago directo, Tecla 2 gestión TIP, Tecla 3 transferencia en caliente a Cola 8999), más detección automática de buzón de voz agregada el 17-Dic-2026.
+  - **Reportería:** Automatizada mediante `scripts/telat_voicecast.js` y `scripts/generar_excel_tenencias.py`.
 - [ ] **Requerimiento 2: Exploración de Monitoreo en Vivo de Llamadas:**
   - **Objetivo:** Consultar la factibilidad técnica y operativa para habilitar monitoreo en tiempo real sobre conmutador cloud (escucha silenciosa / *silent monitoring*, susurro / *whisper* para coaching en vivo, o intervención / *barge-in* para supervisores y calidad).
 - [x] **Requerimiento 3: Habilitación y Reporte CDR de Marcación Saliente Manual a 10 Dígitos (Outbound):**
