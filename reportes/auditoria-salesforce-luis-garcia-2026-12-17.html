@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auditoría Salesforce · Luis Gerardo García | Telat Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --telat-celeste: #3284C6;
+      --telat-naranja: #EB5B27;
+      --telat-amarillo: #FECA66;
+      --telat-oscuro: #222221;
+      --telat-claro: #FBFBFD;
+      --borde: #E5E7EB;
+      --texto-sec: #525866;
+      --rojo-suave: #FEF2F2;
+      --rojo-texto: #B91C1C;
+      --ambar-suave: #FFFBEB;
+      --ambar-texto: #B45309;
+      --azul-suave: #EFF6FF;
+      --azul-texto: #1D4ED8;
+      --verde-suave: #ECFDF5;
+      --verde-texto: #047857;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--telat-claro);
+      color: var(--telat-oscuro);
+      line-height: 1.45;
+    }
+    h1, h2, h3, .font-subheadings {
+      font-family: 'DM Sans', sans-serif;
+      margin: 0;
+    }
+    .font-momo {
+      font-family: Impact, 'Arial Black', sans-serif;
+      font-weight: normal !important;
+      letter-spacing: -0.01em;
+    }
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--telat-oscuro);
+      color: #fff;
+      border-bottom: 3px solid var(--telat-celeste);
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { height: 32px; width: auto; display: block; }
+    .brand-title { font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 700; }
+    .brand-sub { font-size: 12px; color: #9CA3AF; }
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      background: rgba(255,255,255,0.08);
+      color: #E5E7EB;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: rgba(255,255,255,0.16); }
+    .tab-btn.active { background: var(--telat-celeste); color: #fff; border-color: var(--telat-celeste); }
+    .container { max-width: 1360px; margin: 0 auto; padding: 20px 24px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 16px 18px;
+      border-top: 4px solid var(--telat-celeste);
+    }
+    .kpi-card.naranja { border-top-color: var(--telat-naranja); }
+    .kpi-card.amarillo { border-top-color: var(--telat-amarillo); }
+    .kpi-card.oscuro { border-top-color: var(--telat-oscuro); }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--texto-sec); margin-bottom: 4px; }
+    .kpi-val { font-size: 32px; line-height: 1.1; color: var(--telat-oscuro); margin-bottom: 4px; }
+    .kpi-meta { font-size: 12px; color: var(--texto-sec); }
+    .panel {
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .panel-title { font-size: 17px; font-weight: 700; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+    .search-input, .filter-select {
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 13px;
+      background: #fff;
+      color: var(--telat-oscuro);
+    }
+    .search-input { min-width: 240px; flex: 1; max-width: 380px; }
+    .btn-export, .btn-primary, .btn-detail {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-export { background: var(--telat-oscuro); color: #fff; }
+    .btn-primary { background: var(--telat-celeste); color: #fff; }
+    .btn-detail { background: #F3F4F6; color: var(--telat-oscuro); border: 1px solid var(--borde); }
+    .btn-detail:hover { background: var(--telat-celeste); color: #fff; border-color: var(--telat-celeste); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--borde); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    th {
+      background: #F8FAFC;
+      color: var(--texto-sec);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--borde);
+      white-space: nowrap;
+    }
+    td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--borde);
+      vertical-align: middle;
+    }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover td { background: #F3F6FA; }
+    .truncate-cell {
+      max-width: 320px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .case-link { color: var(--telat-celeste); font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .case-link:hover { text-decoration: underline; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-red { background: var(--rojo-suave); color: var(--rojo-texto); }
+    .badge-amber { background: var(--ambar-suave); color: var(--ambar-texto); }
+    .badge-blue { background: var(--azul-suave); color: var(--azul-texto); }
+    .badge-green { background: var(--verde-suave); color: var(--verde-texto); }
+    .badge-gray { background: #F3F4F6; color: #374151; }
+    .section-view { display: none; }
+    .section-view.active { display: block; }
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--borde);
+      font-size: 13px;
+    }
+    .stat-row:last-child { border-bottom: none; }
+
+    /* Acciones cards */
+    .action-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+    .action-card {
+      background: #fff;
+      border: 1px solid var(--borde);
+      border-left: 5px solid var(--telat-naranja);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .action-card.celeste { border-left-color: var(--telat-celeste); }
+    .action-card.amarillo { border-left-color: var(--telat-amarillo); }
+    .action-title { font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .action-desc { font-size: 13px; color: var(--texto-sec); margin-bottom: 12px; }
+    .chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .case-chip {
+      background: #F3F4F6;
+      border: 1px solid var(--borde);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--telat-celeste);
+      cursor: pointer;
+    }
+    .case-chip:hover { background: var(--telat-celeste); color: #fff; border-color: var(--telat-celeste); }
+
+    /* Modal seguro */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.28);
+      overflow: hidden;
+    }
+    .modal-head {
+      background: var(--telat-oscuro);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 3px solid var(--telat-celeste);
+    }
+    .modal-close {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .modal-body { padding: 18px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .detail-box { background: #F8FAFC; border: 1px solid var(--borde); border-radius: 8px; padding: 10px 12px; }
+    .detail-label { font-size: 11px; font-weight: 700; color: var(--texto-sec); text-transform: uppercase; margin-bottom: 3px; }
+    .detail-val { font-size: 13px; word-break: break-word; }
+    .mail-body-box {
+      background: #F9FAFB;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+    .modal-foot {
+      padding: 12px 20px;
+      background: #F8FAFC;
+      border-top: 1px solid var(--borde);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <img src="https://telat.mx/assets/img/logo.png" alt="Telat Group">
+      <div>
+        <div class="brand-title">Auditoría Salesforce · Luis Gerardo García</div>
+        <div class="brand-sub" id="metaSubtitle">Cargando metadatos en vivo...</div>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="resumen">Resumen</button>
+      <button class="tab-btn" data-tab="acciones">Acciones (Miriam)</button>
+      <button class="tab-btn" data-tab="rep1">1. Copias a clientes</button>
+      <button class="tab-btn" data-tab="rep2">2. Cierres sin resolución</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="tab-resumen" class="section-view active">
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="summary-grid">
+        <div class="panel">
+          <div class="panel-header"><h2 class="panel-title">Desglose de cierres anticipados (últimos 14 días)</h2></div>
+          <div id="breakdownMotivos"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><h2 class="panel-title">Hallazgos operativos clave</h2></div>
+          <div id="keyFindings"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-acciones" class="section-view">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Plan de acciones y feedback para Miriam</h2>
+            <div class="brand-sub" style="color:var(--texto-sec)">Puntos concretos listos para sesión 1-a-1 con Luis Gerardo. Haz clic en cualquier folio para abrir su detalle visual.</div>
+          </div>
+          <button class="btn-primary" id="copyFeedbackBtn">Copiar guion 1-a-1</button>
+        </div>
+        <div class="action-grid" id="actionsGrid"></div>
+      </div>
+    </section>
+
+    <section id="tab-rep1" class="section-view">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Reporte 1 · Clientes en copia al escribir a áreas internas</h2>
+            <div class="brand-sub" style="color:var(--texto-sec)">Haz clic en cualquier fila para abrir el modal con todos los destinatarios y el texto completo.</div>
+          </div>
+          <button class="btn-export" id="exportRep1">Exportar CSV</button>
+        </div>
+        <div class="toolbar">
+          <input type="search" class="search-input" id="searchRep1" placeholder="Buscar caso, asunto, correo...">
+          <select class="filter-select" id="filterRep1Origin">
+            <option value="">Origen de copia (todos)</option>
+            <option value="Iniciado / agregado por Luis">Solo agregado por Luis (10)</option>
+            <option value="Heredado de correo previo (Reply All)">Solo heredado Reply All (25)</option>
+          </select>
+          <select class="filter-select" id="filterRep1Pos">
+            <option value="">Cliente en To o CC</option>
+            <option value="cc">Solo en CC</option>
+            <option value="to">Solo en To</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Caso</th>
+                <th>Origen copia</th>
+                <th>Fecha (CDMX)</th>
+                <th>Asunto del correo</th>
+                <th>Resumen destinatarios</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tbodyRep1"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-rep2" class="section-view">
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Reporte 2 · Casos cerrados o cancelados sin resolución</h2>
+            <div class="brand-sub" style="color:var(--texto-sec)">Haz clic en cualquier fila para ver el detalle completo en modal (Esc para cerrar).</div>
+          </div>
+          <button class="btn-export" id="exportRep2">Exportar CSV</button>
+        </div>
+        <div class="toolbar">
+          <input type="search" class="search-input" id="searchRep2" placeholder="Buscar caso, asunto, cuenta, área...">
+          <select class="filter-select" id="filterRep2Cat">
+            <option value="">Todas las categorías (60)</option>
+            <option value="Operativo">Solo Operativos (35)</option>
+            <option value="Tenencias / Refrendo">Solo Tenencias / Refrendo (25)</option>
+          </select>
+          <select class="filter-select" id="filterRep2Status">
+            <option value="">Cerrado + Cancelado</option>
+            <option value="Cerrado">Solo Cerrado</option>
+            <option value="Cancelado">Solo Cancelado</option>
+          </select>
+          <select class="filter-select" id="filterRep2Motivo">
+            <option value="">Todos los motivos</option>
+            <option value="Último correo enviado a área interna sin respuesta antes del cierre">Sin respuesta de área interna</option>
+            <option value="Último correo recibido de área interna sin aviso/resolución al cliente">Sin aviso/resolución al cliente</option>
+            <option value="Último correo fue del cliente (sin respuesta tras gestión interna)">Cliente sin respuesta</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Caso</th>
+                <th>Categoría</th>
+                <th>Estado</th>
+                <th>Cierre (CDMX)</th>
+                <th>Motivo detectado</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="tbodyRep2"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <div id="modalTitle" style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:16px;">Detalle del caso</div>
+          <div id="modalSubtitle" class="brand-sub"></div>
+        </div>
+        <button class="modal-close" id="modalCloseBtn" title="Cerrar (Esc)">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot">
+        <span class="brand-sub" style="color:var(--texto-sec)">Pulsa Esc o haz clic fuera para cerrar</span>
+        <div style="display:flex;gap:8px;">
+          <a id="modalSfLink" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Abrir en Salesforce</a>
+          <button class="btn-detail" id="modalCloseFootBtn">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {"summary":{"fetchedAt":"2026-12-17T17:28:03.376Z","liveOpenCases":4954,"recentCasesCount":288,"closedCasesCount":234,"rep1TotalEmails":35,"rep1DistinctCases":22,"rep1LuisAgrego":10,"rep1Heredado":25,"rep1LuisAgregoCases":10,"rep2TotalCases":60,"rep2Operativos":35,"rep2Tenencias":25,"excludedHandledByInternal":13,"rep2ByStatus":{"Cerrado":54,"Cancelado":6},"rep2ByMotivo":{"Último correo fue del cliente (sin respuesta tras gestión interna)":8,"Último correo enviado a área interna sin respuesta antes del cierre":36,"Último correo recibido de área interna sin aviso/resolución al cliente":16},"rep2OperativosByMotivo":{"Último correo fue del cliente (sin respuesta tras gestión interna)":7,"Último correo enviado a área interna sin respuesta antes del cierre":27,"Último correo recibido de área interna sin aviso/resolución al cliente":1}},"rep1":[{"caseId":"500UZ00000vFBNMYA4","caseNumber":"00065849","caseSubject":"SEGUIMIENTO CITA TK 84726 / MTTO","status":"Cerrado","area":"MANTENIMIENTO","account":"","suppliedEmail":"martin.mallares@tipmexico.com","messageId":"02sUZ00000sApa2YAC","messageDate":"2026-12-03T17:04:05.000+0000","from":"luis.garcia@tipmexico.com","to":["malzas@mx.clinique.com"],"cc":["mantenimiento.vehicular@tipmexico.com","yadira.salayes@tipmexico.com","martin.mallares@tipmexico.com"],"internals":["mantenimiento.vehicular@tipmexico.com","yadira.salayes@tipmexico.com","martin.mallares@tipmexico.com"],"externalsInTo":["malzas@mx.clinique.com"],"externalsInCc":[],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"RE: SEGUIMIENTO CITA TK 83726 / MTTO [ thread::HkKKhudNeuel1htWJrHTwz8:: ]","snippet":"Estimada Mariana Alzás, Buen día. Dando seguimiento a su solicitud de mantenimiento, le agradeceremos nos confirme si podemos mantener la cita programada para el próximo 16 de diciembre de 2026 a las 09:40 hrs., con el fin de gestionar y asegurar la atención de la unidad en la ag"},{"caseId":"500UZ00000vFBNMYA4","caseNumber":"00065849","caseSubject":"SEGUIMIENTO CITA TK 84726 / MTTO","status":"Cerrado","area":"MANTENIMIENTO","account":"","suppliedEmail":"martin.mallares@tipmexico.com","messageId":"02sUZ00000sCg4XYAS","messageDate":"2026-12-04T20:15:28.000+0000","from":"contactcenter@tipmexico.com","to":["malzas@mx.clinique.com"],"cc":["mantenimiento.vehicular@tipmexico.com","yadira.salayes@tipmexico.com","martin.mallares@tipmexico.com"],"internals":["mantenimiento.vehicular@tipmexico.com","yadira.salayes@tipmexico.com","martin.mallares@tipmexico.com"],"externalsInTo":["malzas@mx.clinique.com"],"externalsInCc":[],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"RE: SEGUIMIENTO CITA TK 83726 / MTTO [ thread::HkKKhudNeuel1htWJrHTwz8:: ]","snippet":"Estimada Mariana Alzás, Buen día. Dando seguimiento a su solicitud de mantenimiento, le agradeceremos nos confirme si podemos mantener la cita programada para el próximo 16 de diciembre de 2026 a las 09:40 hrs., con el fin de gestionar y asegurar la atención de la unidad en la ag"},{"caseId":"500UZ00000vZ375YAC","caseNumber":"00067356","caseSubject":"Último pago 36/36 y entrega de unidad A376000","status":"Cancelado","area":"TERMINACIONES","account":"","suppliedEmail":"pedro@orcom.mx","messageId":"02sUZ00000sHJiPYAW","messageDate":"2026-12-08T19:41:12.000+0000","from":"contactcenter@tipmexico.com","to":["monserrat.ortega@tipmexico.com"],"cc":["barbara.corchado@tipmexico.com","cobranza@tipmexico.com","hugo.zuppa@tipmexico.com","jessica.vincent@tipmexico.com","jorge.guerra@tipmexico.com","jacqueline.reyes@tipmexico.com","daniel.paz@tipmexico.com","pedro@orcom.mx","andrea@orcom.mx"],"internals":["monserrat.ortega@tipmexico.com","barbara.corchado@tipmexico.com","cobranza@tipmexico.com","hugo.zuppa@tipmexico.com","jessica.vincent@tipmexico.com","jorge.guerra@tipmexico.com","jacqueline.reyes@tipmexico.com","daniel.paz@tipmexico.com"],"externalsInTo":[],"externalsInCc":["pedro@orcom.mx","andrea@orcom.mx"],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"RE: Último pago 36/36 y entrega de unidad A376000 [ thread::qVjTX_-_dn-LUN1U2_y3mD8:: ]","snippet":"Buena tarde Monserrat, Esperando te encuentres bien, ¿hay algo adicional que se deba hacer con el cliente? De lo contrario para concluir el ticket. Agradezco tu apoyo, Saludos. --------------- Mensaje original --------------- De: Monserrat Ortega Lopez [monserrat.ortega@tipmexico"},{"caseId":"500UZ00000vcBrKYAU","caseNumber":"00067528","caseSubject":null,"status":"Cerrado","area":"MANTENIMIENTO","account":"SMC CORPORATION MEXICO, S.A. DE C.V.","suppliedEmail":"fitz.hideyo@smc.com","messageId":"02sUZ00000sCSB8YAO","messageDate":"2026-12-04T18:00:07.000+0000","from":"contactcenter@tipmexico.com","to":["martin.mallares@tipmexico.com"],"cc":["mantenimiento.vehicular@tipmexico.com","fitz.hideyo@smc.com"],"internals":["martin.mallares@tipmexico.com","mantenimiento.vehicular@tipmexico.com"],"externalsInTo":[],"externalsInCc":["fitz.hideyo@smc.com"],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"RE: Ticket #00067528 Nuevo seguimiento: Modificación cita de mantenimiento [ thread::yfHadptYfO2AmORBQAYTwz8:: ]","snippet":"Buenos días Marjorie, Esperando te encuentres bien, en seguimiento a tu cita de mantenimiento. Quedamos al pendiente de la confirmación de la fecha antes mencionada o solicitar alguna fecha distinta. Saludos. --------------- Mensaje original --------------- De: Martin Mallares Ma"},{"caseId":"500UZ00000vlZ6LYAU","caseNumber":"00068000","caseSubject":null,"status":"Cerrado","area":"SEGUROS","account":"MARISSA LEON POZO","suppliedEmail":"jandressg.70@gmail.com","messageId":"02sUZ00000sJSOBYA4","messageDate":"2026-12-09T23:49:19.000+0000","from":"contactcenter@tipmexico.com","to":["jandressg.70@gmail.com"],"cc":["supervisor.cc@tipmexico.com"],"internals":["supervisor.cc@tipmexico.com"],"externalsInTo":["jandressg.70@gmail.com"],"externalsInCc":[],"origenCopia":"Iniciado / agregado por Luis","emailSubject":"RE: [ thread::hGzdo45AcnO-3AUdMgTw0T8:: ]","snippet":"Estimado Juan: Espero que te encuentres bien. Por este medio te comparto adjunta la póliza completa de tu unidad, así como el documento de Responsabilidad Civil para Estados Unidos (RC USA), el cual podrás presentar en caso de requerirlo durante tu viaje. Quedo al pendiente de cu"},{"caseId":"500UZ00000vnW7aYAE","caseNumber":"00068213","caseSubject":"TENENCIA  MINI COOPER CLASSIC /PLACAS #XDP926D","status":"Cerrado","area":"TRÁMITES GESTORIAS","account":"","suppliedEmail":"contabilidad@wheelcenter.mx","messageId":"02sUZ00000sJPZvYAO","messageDate":"2026-12-09T21:28:22.000+0000","from":"contactcenter@tipmexico.com","to":["valeria.mondragon@tipmexico.com"],"cc":["carmen@wheelcenter.mx","contabilidad@wheelcenter.mx"],"internals":["valeria.mondragon@tipmexico.com"],"externalsInTo":[],"externalsInCc":["carmen@wheelcenter.mx","contabilidad@wheelcenter.mx"],"origenCopia":"Iniciado / agregado por Luis","emailSubject":"RE: TENENCIA  MINI COOPER CLASSIC /PLACAS #XDP926D [ thread::OpeBvbmxcs69VA3070uiDT8:: ]","snippet":"Hola Valeria, Solicito de tu apoyo para agregar al concretado al cliente WHEEL CENTER TAMPICO, S.A. DE C.V., ya que realizaran la gestion del pago de tenencia por su cuenta. Datos de la unidad; MINI MINI 3 DOOR COOPER CLASSIC AUTOMATICO 2024 WMW31DH09R2V48146 A378387 Agradezco de"},{"caseId":"500UZ00000vd6xyYAA","caseNumber":"00067609","caseSubject":null,"status":"Cerrado","area":"POST VENTA","account":"A. MENARINI MEXICO, S.A. DE C.V.","suppliedEmail":"kmoran@menarini.com.mx","messageId":"02sUZ00000sCfhpYAC","messageDate":"2026-12-04T17:42:27.000+0000","from":"contactcenter@tipmexico.com","to":["kmoran@menarini.com.mx"],"cc":["carlos.guadarrama@tipmexico.com"],"internals":["carlos.guadarrama@tipmexico.com"],"externalsInTo":["kmoran@menarini.com.mx"],"externalsInCc":[],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"RE: A400922RE: Ticket #00067609 Nuevo seguimiento: Reposición de tarjeta de circulación [ thread::DWimTUMfcm6iME_md5wBEj8:: ]","snippet":"Estimada Karen, buenos días. Esperando se encuentre bien, en seguimiento a su solicitud. Quedamos al pendiente de la información solicitada y confirmación del costo por la reposición de la tarjeta de circulación para gestionar el trámite. Saludos. --------------- Mensaje original"},{"caseId":"500UZ00000vd6xyYAA","caseNumber":"00067609","caseSubject":null,"status":"Cerrado","area":"POST VENTA","account":"A. MENARINI MEXICO, S.A. DE C.V.","suppliedEmail":"kmoran@menarini.com.mx","messageId":"02sUZ00000sKr2gYAC","messageDate":"2026-12-10T19:49:43.000+0000","from":"contactcenter@tipmexico.com","to":["carlos.guadarrama@tipmexico.com"],"cc":["kmoran@menarini.com.mx"],"internals":["carlos.guadarrama@tipmexico.com"],"externalsInTo":[],"externalsInCc":["kmoran@menarini.com.mx"],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"RE: A400922RE: Ticket #00067609 Nuevo seguimiento: Reposición de tarjeta de circulación [ thread::DWimTUMfcm6iME_md5wBEj8:: ]","snippet":"Estimada Karen, Le informamos que su solicitud ha sido atendida de manera satisfactoria. Esperamos que la atención brindada haya sido de utilidad. Con base en lo revisado, daremos por concluido el caso, quedando atentos a cualquier necesidad adicional que pueda surgir. Si requier"},{"caseId":"500UZ00000vnXrfYAE","caseNumber":"00068232","caseSubject":null,"status":"Cerrado","area":"ATC - INTERNO","account":"Publico General","suppliedEmail":"lauragarciagonzalez584@gmail.com","messageId":"02sUZ00000sJ5zNYAS","messageDate":"2026-12-09T18:10:07.000+0000","from":"contactcenter@tipmexico.com","to":["luis.careaga@tipmexico.com","man_careaga@hotmail.com"],"cc":[],"internals":["luis.careaga@tipmexico.com"],"externalsInTo":["man_careaga@hotmail.com"],"externalsInCc":[],"origenCopia":"Iniciado / agregado por Luis","emailSubject":"RE: Prospecto [ thread::JBT3Kg43eSWkQtVy9iewTD8:: ]","snippet":"Estimado Luis, Espero que te encuentres muy bien. Te comparto los datos de un cliente prospecto para el seguimiento: Laura Garcia Gonzalez 7227648619 lauragarciagonzalez584@gmail.com Estado de Mexico Toyota y Susuki Estandar Te agradeceré mucho tu apoyo con la atención y seguimie"},{"caseId":"500UZ00000vnXrfYAE","caseNumber":"00068232","caseSubject":null,"status":"Cerrado","area":"ATC - INTERNO","account":"Publico General","suppliedEmail":"lauragarciagonzalez584@gmail.com","messageId":"02sUZ00000sKTwTYAW","messageDate":"2026-12-10T16:56:12.000+0000","from":"contactcenter@tipmexico.com","to":["man_careaga@hotmail.com","luis.careaga@tipmexico.com"],"cc":[],"internals":["luis.careaga@tipmexico.com"],"externalsInTo":["man_careaga@hotmail.com"],"externalsInCc":[],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"RE: Prospecto [ thread::JBT3Kg43eSWkQtVy9iewTD8:: ]","snippet":"Buen día Luis, En seguimiento a la solicitud del usuario. ¿Puedo tomar como atendida la solicitud? Quedo al pendiente, Saludos --------------- Mensaje original --------------- De: CasosDeContactcenter [contactcenter@tipmexico.com] Enviado: 9/12/2026 12:10 PM Para: luis.careaga@ti"},{"caseId":"500UZ00000vnXrfYAE","caseNumber":"00068232","caseSubject":null,"status":"Cerrado","area":"ATC - INTERNO","account":"Publico General","suppliedEmail":"lauragarciagonzalez584@gmail.com","messageId":"02sUZ00000sKkXUYA0","messageDate":"2026-12-10T21:16:55.000+0000","from":"contactcenter@tipmexico.com","to":["luis.careaga@tipmexico.com"],"cc":["man_careaga@hotmail.com"],"internals":["luis.careaga@tipmexico.com"],"externalsInTo":[],"externalsInCc":["man_careaga@hotmail.com"],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"RE: Prospecto [ thread::JBT3Kg43eSWkQtVy9iewTD8:: ]","snippet":"Te lo agradezco mucho Luis, Saludos --------------- Mensaje original --------------- De: Luis Careaga [luis.careaga@tipmexico.com] Enviado: 10/12/2026 11:19 AM Para: man_careaga@hotmail.com; contactcenter@tipmexico.com Asunto: RE: Prospecto [ thread::JBT3Kg43eSWkQtVy9iewTD8:: ] B"},{"caseId":"500UZ00000vnXrfYAE","caseNumber":"00068232","caseSubject":null,"status":"Cerrado","area":"ATC - INTERNO","account":"Publico General","suppliedEmail":"lauragarciagonzalez584@gmail.com","messageId":"02sUZ00000sKmUTYA0","messageDate":"2026-12-10T21:17:54.000+0000","from":"contactcenter@tipmexico.com","to":["luis.careaga@tipmexico.com"],"cc":["man_careaga@hotmail.com"],"internals":["luis.careaga@tipmexico.com"],"externalsInTo":[],"externalsInCc":["man_careaga@hotmail.com"],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"RE: Prospecto [ thread::JBT3Kg43eSWkQtVy9iewTD8:: ]","snippet":"Buenas tardes, Te confirmamos que tu solicitud de cambio de cuenta domiciliada ya fue atendida correctamente y el ajuste quedó aplicado conforme a lo solicitado. A partir de este momento, los cargos se realizarán con la información actualizada. Con esto, damos por cerrado el caso"},{"caseId":"500UZ00000vnUSQYA2","caseNumber":"00068222","caseSubject":"Consulta sobre el pago de tenencia 2027 – Devolución de unidad","status":"Cerrado","area":"TRÁMITES GESTORIAS","account":"","suppliedEmail":"mariochp@gmail.com","messageId":"02sUZ00000sJPDKYA4","messageDate":"2026-12-09T21:24:46.000+0000","from":"contactcenter@tipmexico.com","to":["mariochp@gmail.com"],"cc":["isis.venegas@tipmexico.com"],"internals":["isis.venegas@tipmexico.com"],"externalsInTo":["mariochp@gmail.com"],"externalsInCc":[],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"RE: Consulta sobre el pago de tenencia 2027 – Devolución de unidad [ thread::SfUeFu1UdEGX41bcJjac1T8:: ]","snippet":"Buen día, Mario: Agradecemos que nos compartas tu situación respecto al pago de la tenencia vehicular correspondiente al ejercicio 2027. Entendemos tu inquietud, considerando que tienes contemplada la devolución de tu unidad a finales de enero y que posteriormente adquirirás otro"},{"caseId":"500UZ00000vnUSQYA2","caseNumber":"00068222","caseSubject":"Consulta sobre el pago de tenencia 2027 – Devolución de unidad","status":"Cerrado","area":"TRÁMITES GESTORIAS","account":"","suppliedEmail":"mariochp@gmail.com","messageId":"02sUZ00000sKKl7YAG","messageDate":"2026-12-10T16:58:32.000+0000","from":"contactcenter@tipmexico.com","to":["mariochp@gmail.com"],"cc":["isis.venegas@tipmexico.com"],"internals":["isis.venegas@tipmexico.com"],"externalsInTo":["mariochp@gmail.com"],"externalsInCc":[],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"RE: Consulta sobre el pago de tenencia 2027 – Devolución de unidad [ thread::SfUeFu1UdEGX41bcJjac1T8:: ]","snippet":"Buen día, Mario: Agradecemos que nos compartas tu situación respecto al pago de la tenencia vehicular correspondiente al ejercicio 2027. Entendemos tu inquietud, considerando que tienes contemplada la devolución de tu unidad a finales de enero y que posteriormente adquirirás otro"},{"caseId":"500UZ00000uawoRYAQ","caseNumber":"00064082","caseSubject":"Re: REVISIÓN URGENTE GPS,SUZUKI ERTIGA XL7 CLIENTE UNIVERSIDAD   LATINOAMERICANA S.C.","status":"Escalado","area":"MANTENIMIENTO","account":"","suppliedEmail":"flor.sanchez@tipmexico.com","messageId":"02sUZ00000sMUhvYAG","messageDate":"2026-12-11T20:35:31.000+0000","from":"contactcenter@tipmexico.com","to":["marisol.gonzalezb@lottuseducation.com"],"cc":["rastreo.satelital@tipmexico.com","alejandrina.sanchez@tipmexico.com","bryan.sanchez@numaris.com","flor.sanchez@tipmexico.com","virginia.hernandez@lottuseducation.com","estefany.ortiz@tcvsat.com","patricia.silva@tipmexico.com","letder.osorio@tipmexico.com","cesar.lopez@tipmexico.com","laura.valencia@tipmexico.com","gabriela.arroyo@numaris.com","jose.jimenez@lottuseducation.com"],"internals":["rastreo.satelital@tipmexico.com","alejandrina.sanchez@tipmexico.com","flor.sanchez@tipmexico.com","patricia.silva@tipmexico.com","letder.osorio@tipmexico.com","cesar.lopez@tipmexico.com","laura.valencia@tipmexico.com"],"externalsInTo":["marisol.gonzalezb@lottuseducation.com"],"externalsInCc":["bryan.sanchez@numaris.com","virginia.hernandez@lottuseducation.com","estefany.ortiz@tcvsat.com","gabriela.arroyo@numaris.com","jose.jimenez@lottuseducation.com"],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"RE: REVISIÓN URGENTE GPS,serie MHYNC32S3SJ108571 SUZUKI ERTIGA XL7 CLIENTE UNIVERSIDAD LATINOAMERICANA S.C. [ thread::HVQaBTJJc32aqepFWvOSBD8:: ]","snippet":"Buenas tardes, estimada Marisol: Espero te encuentres muy bien. En seguimiento a tu solicitud, te informamos que se ha generado el ticket 86033 para la atención de tu unidad. Compartimos los datos correspondientes: Datos de la unidad: Cliente: Universidad Latinoamericana S.C. Uni"},{"caseId":"500UZ00000vevpzYAA","caseNumber":"00067721","caseSubject":null,"status":"Escalado","area":"ATC - INTERNO","account":"Publico General","suppliedEmail":"asesorservicio03@mg-dorada.com.mx","messageId":"02sUZ00000sBPP4YAO","messageDate":"2026-12-03T22:56:11.000+0000","from":"contactcenter@tipmexico.com","to":["martin.mallares@tipmexico.com","citas1@tipmexico.com","citas2@tipmexico.com","omar.cardenas@tipmexico.com","mariana.hernandez@tipmexico.com","irene.tello@tipmexico.com"],"cc":["alejandra.sanchez@ascopi.com.mx"],"internals":["martin.mallares@tipmexico.com","citas1@tipmexico.com","citas2@tipmexico.com","omar.cardenas@tipmexico.com","mariana.hernandez@tipmexico.com","irene.tello@tipmexico.com"],"externalsInTo":[],"externalsInCc":["alejandra.sanchez@ascopi.com.mx"],"origenCopia":"Iniciado / agregado por Luis","emailSubject":"RE: Ticket #00067721 - Queja critica - MG [ thread::TvA0UDS9cRux-Jc-kB3ddD8:: ]","snippet":"La unidad fue ingresada inicialmente a agencia para una revisión mecánica; sin embargo, durante el proceso se identificó que el vehículo quedó inmovilizado por falta de pago, por lo que actualmente no ha sido posible retirarlo de las instalaciones del distribuidor. La unidad se e"},{"caseId":"500UZ00000vagOCYAY","caseNumber":"00067448","caseSubject":null,"status":"Cerrado","area":"TERMINACIONES","account":"PROYECTOS CHANKAN, S.A. DE C.V.","suppliedEmail":"gmurilloc90@outlook.es","messageId":"02sUZ00000sBDSfYAO","messageDate":"2026-12-03T19:58:16.000+0000","from":"contactcenter@tipmexico.com","to":["gmurilloc90@outlook.es"],"cc":["selene.torres@tipmexico.com"],"internals":["selene.torres@tipmexico.com"],"externalsInTo":["gmurilloc90@outlook.es"],"externalsInCc":[],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"Re: Ticket #00067448 Nuevo seguimiento: Opciones de terminación de contrato [ thread::nb0cdl0kcA2TatYHoKEhkD8:: ]","snippet":"Estimado cliente, un gusto saludarle. Por este medio le hago llegar el detalle de término de su contrato CMA/T-85773-2-ECO_1, cuyo vencimiento es en Enero 2027. Las opciones que tiene con la unidad son las siguientes: * Compra de contado: * Misma razón social: Para iniciar proces"},{"caseId":"500UZ00000vTe1FYAS","caseNumber":"00066924","caseSubject":null,"status":"Cerrado","area":"TERMINACIONES","account":"Publico General","suppliedEmail":"transportemeeka@hotmail.com","messageId":"02sUZ00000sAX27YAG","messageDate":"2026-12-03T15:14:09.000+0000","from":"contactcenter@tipmexico.com","to":["transportemeeka@hotmail.com"],"cc":["alejandra.escorcia@tipmexico.com","daniela.uscanga@tipmexico.com"],"internals":["alejandra.escorcia@tipmexico.com","daniela.uscanga@tipmexico.com"],"externalsInTo":["transportemeeka@hotmail.com"],"externalsInCc":[],"origenCopia":"Iniciado / agregado por Luis","emailSubject":"RE: Ticket #00066924 Nuevo seguimiento: Terminación de contrato [ thread::QJdlDdiHeQuGSHQM8DN0Jj8:: ]","snippet":"Hola Buen Día, Comparto el cálculo de terminación anticipada al mes de diciembre con penalización. CONTRATO FECHA DE INICIO FECHA DE TERMINO PLAZO Meses Facturados Meses por Facturar Unidades Producto Saldo Insoluto sin IVA por unidad Saldo Insoluto TOTAL sin IVA Renta por Unidad"},{"caseId":"500UZ00000vpLssYAE","caseNumber":"00068380","caseSubject":"Arrendamiento","status":"Cerrado","area":"ATC - EXTERNO","account":"","suppliedEmail":"yenny.gonzalez@merik.com","messageId":"02sUZ00000sMk3VYAS","messageDate":"2026-12-11T23:25:37.000+0000","from":"contactcenter@tipmexico.com","to":["kenneth.vilchis@merik.com"],"cc":["yenny.gonzalez@merik.com","supervisor.cc@tipmexico.com"],"internals":["supervisor.cc@tipmexico.com"],"externalsInTo":["kenneth.vilchis@merik.com"],"externalsInCc":["yenny.gonzalez@merik.com"],"origenCopia":"Iniciado / agregado por Luis","emailSubject":"RE: Arrendamiento [ thread::Lu4yhlgaeIqmteYZ2SkaZz8:: ]","snippet":"Buen día, Kenneth: Agradecemos tu confirmación. Nos complace saber que el inconveniente relacionado con la visualización de las unidades arrendadas en la plataforma ha quedado solucionado. Esperamos que la atención brindada haya sido de utilidad. Con base en tu confirmación, proc"},{"caseId":"500UZ00000vnZjlYAE","caseNumber":"00068212","caseSubject":null,"status":"Cerrado","area":"MANTENIMIENTO","account":"REPS ASIA MEXICO, S.A. DE C.V.","suppliedEmail":"clau_ibarra@yahoo.com","messageId":"02sUZ00000sMTPGYA4","messageDate":"2026-12-11T21:23:36.000+0000","from":"contactcenter@tipmexico.com","to":["clau_ibarra@yahoo.com"],"cc":["mantenimiento.vehicular@tipmexico.com","yadira.salayes@tipmexico.com","clau_ibarra@yahoo.com","martin.mallares@tipmexico.com"],"internals":["mantenimiento.vehicular@tipmexico.com","yadira.salayes@tipmexico.com","martin.mallares@tipmexico.com"],"externalsInTo":["clau_ibarra@yahoo.com"],"externalsInCc":["clau_ibarra@yahoo.com"],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"RE: RV: Cita [ thread::IZazQCvbcPqVtXMas5aNwT8:: ]","snippet":"Buen día Srta. Claudia. Le mando un cordial saludos y como se le comento vía telefónica, los días sábados no contamos con área de finanzas, por lo que no podemos realizar pagos ni gestionar autorizaciones en fin de semana. Agradeceré me apoye indicándome que día entre semana esta"},{"caseId":"500UZ00000varHtYAI","caseNumber":"00067451","caseSubject":null,"status":"Escalado","area":"RIESGO","account":"MARIANO PADILLA GONZALEZ","suppliedEmail":"mariano@alfredoshoes.com","messageId":"02sUZ00000sBH1kYAG","messageDate":"2026-12-03T21:48:20.000+0000","from":"contactcenter@tipmexico.com","to":["lourdes.ferrer@tipmexico.com"],"cc":["auxiliarventas@alfredoshoes.com","mariana.hernandez@tipmexico.com","irene.tello@tipmexico.com"],"internals":["lourdes.ferrer@tipmexico.com","mariana.hernandez@tipmexico.com","irene.tello@tipmexico.com"],"externalsInTo":[],"externalsInCc":["auxiliarventas@alfredoshoes.com"],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"RE: Ticket #00067451 Nuevo seguimiento: Actualización de cuenta domiciliada[ thread::NMp4aif-c2OnVQ-cH-DOUT8:: ]","snippet":"Buenas tardes Lourdes, Esperando te encuentres bien, en seguimiento a la solicitud del cliente. ¿Me podrías apoyar a confirmar si el cliente ya obtuvo la información y proceso para la actualización de la cuenta domiciliada, por favor? Agradezco mucho de tu apoyo, Saludos. -------"},{"caseId":"500UZ00000varHtYAI","caseNumber":"00067451","caseSubject":null,"status":"Escalado","area":"RIESGO","account":"MARIANO PADILLA GONZALEZ","suppliedEmail":"mariano@alfredoshoes.com","messageId":"02sUZ00000sPHQ0YAO","messageDate":"2026-12-14T20:03:12.000+0000","from":"contactcenter@tipmexico.com","to":["jorge.ortiz@tipmexico.com"],"cc":["edward.nunez@tipmexico.com","mariano@alfredoshoes.com","lourdes.ferrer@tipmexico.com"],"internals":["jorge.ortiz@tipmexico.com","edward.nunez@tipmexico.com","lourdes.ferrer@tipmexico.com"],"externalsInTo":[],"externalsInCc":["mariano@alfredoshoes.com"],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"RE: Ticket #00067451 Nuevo seguimiento: Actualización de cuenta domiciliada[ thread::NMp4aif-c2OnVQ-cH-DOUT8:: ]","snippet":"Buenos días equipo, Esperando se encuentren bien. ¿Me podrían apoyar a confirmar si le brindaron la información para que el cliente pueda realizar el pago de esta mensualidad de manera correcta? Agradezco de su apoyo, Saludos --------------- Mensaje original --------------- De: M"},{"caseId":"500UZ00000vk4W1YAI","caseNumber":"00067912","caseSubject":"RE: Polizas de seguro de ONGUARDIAS Y ESTRATEGIAS, S.A. DE C.V.","status":"Cerrado","area":"SEGUROS","account":"","suppliedEmail":"karen.lechuga@tipmexico.com","messageId":"02sUZ00000sPAA2YAO","messageDate":"2026-12-14T18:50:36.000+0000","from":"contactcenter@tipmexico.com","to":["auxiliar.inventarios@onpmexico.com"],"cc":["karen.lechuga@tipmexico.com","ricardo.cruz@tipmexico.com","atencion.seguros@tipmexico.com","gisell.trujillo@tipmexico.com","laura.mercado@tipmexico.com","alexis.acosta@tipmexico.com","alejandrina.sanchez@tipmexico.com","ruben.rodriguez@tipmexico.com"],"internals":["karen.lechuga@tipmexico.com","ricardo.cruz@tipmexico.com","atencion.seguros@tipmexico.com","gisell.trujillo@tipmexico.com","laura.mercado@tipmexico.com","alexis.acosta@tipmexico.com","alejandrina.sanchez@tipmexico.com","ruben.rodriguez@tipmexico.com"],"externalsInTo":["auxiliar.inventarios@onpmexico.com"],"externalsInCc":[],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"RE: Polizas de seguro de ONGUARDIAS Y ESTRATEGIAS, S.A. DE C.V. [ thread::DXTT7X8feDSOmVowODcu7z8:: ]","snippet":"Buenas tardes, Fernando, Esperando te encuentres bien, por este medio te comparto en un archivo adjunto las pólizas activas de todas las unidades a nombre ONGUARDIAS Y ESTRATEGIAS, S.A. DE C.V. Quedamos al pendiente ante cualquier duda o comentario, Saludos --------------- Mensaj"},{"caseId":"500UZ00000vk4W1YAI","caseNumber":"00067912","caseSubject":"RE: Polizas de seguro de ONGUARDIAS Y ESTRATEGIAS, S.A. DE C.V.","status":"Cerrado","area":"SEGUROS","account":"","suppliedEmail":"karen.lechuga@tipmexico.com","messageId":"02sUZ00000sPVj7YAG","messageDate":"2026-12-14T23:03:44.000+0000","from":"contactcenter@tipmexico.com","to":["auxiliar.inventarios@onpmexico.com"],"cc":["karen.lechuga@tipmexico.com","ricardo.cruz@tipmexico.com","atencion.seguros@tipmexico.com","gisell.trujillo@tipmexico.com","laura.mercado@tipmexico.com","alexis.acosta@tipmexico.com","alejandrina.sanchez@tipmexico.com","ruben.rodriguez@tipmexico.com","supervisor.cc@tipmexico.com"],"internals":["karen.lechuga@tipmexico.com","ricardo.cruz@tipmexico.com","atencion.seguros@tipmexico.com","gisell.trujillo@tipmexico.com","laura.mercado@tipmexico.com","alexis.acosta@tipmexico.com","alejandrina.sanchez@tipmexico.com","ruben.rodriguez@tipmexico.com","supervisor.cc@tipmexico.com"],"externalsInTo":["auxiliar.inventarios@onpmexico.com"],"externalsInCc":[],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"RE: Polizas de seguro de ONGUARDIAS Y ESTRATEGIAS, S.A. DE C.V. [ thread::DXTT7X8feDSOmVowODcu7z8:: ]","snippet":"Buenas tardes, Fernando: Agradecemos su confirmación y nos complace saber que la información proporcionada fue de utilidad. Derivado de que las pólizas de seguro vigentes ya fueron compartidas, procederemos con el cierre de su caso. Si requieres apoyo nuevamente, con gusto podrem"},{"caseId":"500UZ00000vpRWsYAM","caseNumber":"00068392","caseSubject":"Seguro adriana duarte cliente #44272342","status":"Cerrado","area":"ATENCIÓN A CLIENTES","account":"","suppliedEmail":"adrianaduarte00@gmail.com","messageId":"02sUZ00000sQypcYAC","messageDate":"2026-12-15T21:19:15.000+0000","from":"contactcenter@tipmexico.com","to":["adrianaduarte00@gmail.com"],"cc":["facturacion@tipmexico.com","cristopher.zamora@tipmexico.com","ricardo.cruz@tipmexico.com","atencion.seguros@tipmexico.com"],"internals":["facturacion@tipmexico.com","cristopher.zamora@tipmexico.com","ricardo.cruz@tipmexico.com","atencion.seguros@tipmexico.com"],"externalsInTo":["adrianaduarte00@gmail.com"],"externalsInCc":[],"origenCopia":"Iniciado / agregado por Luis","emailSubject":"RE: Seguro adriana duarte cliente #44272342 [ thread::4tzNLMuvdAykSPs7rHWm8D8:: ]","snippet":"Buenas tardes, Adriana: En seguimiento a su solicitud de aclaración sobre el cargo de $246.44 más IVA, le informamos que hemos realizado las validaciones correspondientes con nuestra área de Seguros. Derivado de esta revisión, confirmamos que el cargo corresponde al Seguro Person"},{"caseId":"500UZ00000vnhUwYAI","caseNumber":"00068272","caseSubject":"Solicita se aplique garantia de vehículo","status":"Pendiente de respuesta del cliente","area":"MANTENIMIENTO","account":"JOSE DAVID CASTILLO BARTOLO","suppliedEmail":"josdavicho291283@gmail.com","messageId":"02sUZ00000sQmWXYA0","messageDate":"2026-12-15T17:20:46.000+0000","from":"contactcenter@tipmexico.com","to":["josdavicho291283@gmail.com"],"cc":["atencion.seguros@tipmexico.com","ricardo.cruz@tipmexico.com","siniestros.auto@tipmexico.com","rodrigo.vidana@tipmexico.com","alejandrina.sanchez@tipmexico.com","yadira.salayes@tipmexico.com"],"internals":["atencion.seguros@tipmexico.com","ricardo.cruz@tipmexico.com","siniestros.auto@tipmexico.com","rodrigo.vidana@tipmexico.com","alejandrina.sanchez@tipmexico.com","yadira.salayes@tipmexico.com"],"externalsInTo":["josdavicho291283@gmail.com"],"externalsInCc":[],"origenCopia":"Iniciado / agregado por Luis","emailSubject":"Re: Solicita se aplique garantia de vehículo [ thread::oY9Z_bOpc82SyhyGo7yQkD8:: ]","snippet":"Buenas tardes, José David: En seguimiento a su solicitud relacionada con las fallas reportadas en la batería y el sistema de embrague de su vehículo MG3 2025, con número económico A397880, le informamos que hemos realizado las validaciones correspondientes con nuestras áreas inte"},{"caseId":"500UZ00000vnhUwYAI","caseNumber":"00068272","caseSubject":"Solicita se aplique garantia de vehículo","status":"Pendiente de respuesta del cliente","area":"MANTENIMIENTO","account":"JOSE DAVID CASTILLO BARTOLO","suppliedEmail":"josdavicho291283@gmail.com","messageId":"02sUZ00000sR3IrYAK","messageDate":"2026-12-15T20:17:51.000+0000","from":"contactcenter@tipmexico.com","to":["josdavicho291283@gmail.com"],"cc":["atencion.seguros@tipmexico.com","ricardo.cruz@tipmexico.com","yadira.salayes@tipmexico.com","siniestros.auto@tipmexico.com","rodrigo.vidana@tipmexico.com","alejandrina.sanchez@tipmexico.com"],"internals":["atencion.seguros@tipmexico.com","ricardo.cruz@tipmexico.com","yadira.salayes@tipmexico.com","siniestros.auto@tipmexico.com","rodrigo.vidana@tipmexico.com","alejandrina.sanchez@tipmexico.com"],"externalsInTo":["josdavicho291283@gmail.com"],"externalsInCc":[],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"RE: Se remite Documentación [ thread::oY9Z_bOpc82SyhyGo7yQkD8:: ]","snippet":"Buenas tardes Jose, Agradecemos la información compartida, nos encontramos validando las posibles opciones para gestionar tu caso. Quedamos al pendiente ante cualquier duda o comentario, Saludos. --------------- Mensaje original --------------- De: JOSE DAVID CASTILLO BARTOLO [jo"},{"caseId":"500UZ00000vVAtoYAG","caseNumber":"00067141","caseSubject":null,"status":"Escalado","area":"RIESGO","account":"OPERACION GMC MEXICO, S.A. DE C.V.","suppliedEmail":"tesoreria@operaciongmc.com","messageId":"02sUZ00000sPLOyYAO","messageDate":"2026-12-14T21:19:01.000+0000","from":"contactcenter@tipmexico.com","to":["tesoreria@operaciongmc.com"],"cc":["laura.mercado@tipmexico.com","gabriela.rodriguez@tipmexico.com","mariadelosangeles.maldonado@tipmexico.com"],"internals":["laura.mercado@tipmexico.com","gabriela.rodriguez@tipmexico.com","mariadelosangeles.maldonado@tipmexico.com"],"externalsInTo":["tesoreria@operaciongmc.com"],"externalsInCc":[],"origenCopia":"Iniciado / agregado por Luis","emailSubject":"RE: Cambio de cuenta a domiciliar Operación GMC México [ thread::sZ5rF3sGfbiMcJGAGTavdz8:: ]","snippet":"Estimado cliente, buen día: En seguimiento a su solicitud de cambio de cuenta bancaria para domiciliación, le informamos que, de acuerdo con las indicaciones de nuestra área de Riesgo, es necesario compartir la siguiente documentación para su revisión: Estados de cuenta bancarios"},{"caseId":"500UZ00000vVAtoYAG","caseNumber":"00067141","caseSubject":null,"status":"Escalado","area":"RIESGO","account":"OPERACION GMC MEXICO, S.A. DE C.V.","suppliedEmail":"tesoreria@operaciongmc.com","messageId":"02sUZ00000sQir9YAC","messageDate":"2026-12-15T16:57:59.000+0000","from":"contactcenter@tipmexico.com","to":["mariadelosangeles.maldonado@tipmexico.com"],"cc":["laura.mercado@tipmexico.com","jorge.garcia@operaciongmc.com","gabriela.rodriguez@tipmexico.com"],"internals":["mariadelosangeles.maldonado@tipmexico.com","laura.mercado@tipmexico.com","gabriela.rodriguez@tipmexico.com"],"externalsInTo":[],"externalsInCc":["jorge.garcia@operaciongmc.com"],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"Re: Cambio de cuenta a domiciliar Operación GMC México [ thread::sZ5rF3sGfbiMcJGAGTavdz8:: ]","snippet":"Buenos días Maria, Te comento que el cliente ha realizado él envió de la documentación solicitada, la cual se encuentra adjunta. Quedo al pendiente ante cualquier duda o comentario, Saludos. --------------- Mensaje original --------------- De: Carlos Elizalde [tesoreria@operacion"},{"caseId":"500UZ00000vnnV0YAI","caseNumber":"00068269","caseSubject":null,"status":"Cerrado","area":"MANTENIMIENTO","account":"EDITORIAL SANTILLANA, S.A. DE C.V.","suppliedEmail":"agarzon@santillana.com","messageId":"02sUZ00000sMBqeYAG","messageDate":"2026-12-11T18:00:44.000+0000","from":"contactcenter@tipmexico.com","to":["agarzon@santillana.com"],"cc":["mantenimiento.vehicular@tipmexico.com","cherrerap@santillana.com","yadira.salayes@tipmexico.com","mariadelcarmen.ramirez@tipmexico.com","martin.mallares@tipmexico.com","aparedesr@santillana.com"],"internals":["mantenimiento.vehicular@tipmexico.com","yadira.salayes@tipmexico.com","mariadelcarmen.ramirez@tipmexico.com","martin.mallares@tipmexico.com"],"externalsInTo":["agarzon@santillana.com"],"externalsInCc":["cherrerap@santillana.com","aparedesr@santillana.com"],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"RE: Cambio de fecha para cita de mantenimiento [ thread::wGaKu5k5fpOqlV4zx669pj8:: ]","snippet":"Buenos días Alondra, Te confirmo el nuevo ticket: 86025, con el cual se te estará brindando el seguimiento. Por el momento es necesario esperar a que el equipo de citas pueda confirmar la fecha y hora de tu cita con fecha tentativa al día 14/12/2026. Quedamos al pendiente ante cu"},{"caseId":"500UZ00000vnnV0YAI","caseNumber":"00068269","caseSubject":null,"status":"Cerrado","area":"MANTENIMIENTO","account":"EDITORIAL SANTILLANA, S.A. DE C.V.","suppliedEmail":"agarzon@santillana.com","messageId":"02sUZ00000sM6UIYA0","messageDate":"2026-12-11T18:02:50.000+0000","from":"contactcenter@tipmexico.com","to":["martin.mallares@tipmexico.com"],"cc":["mantenimiento.vehicular@tipmexico.com","cherrerap@santillana.com","yadira.salayes@tipmexico.com","mariadelcarmen.ramirez@tipmexico.com","aparedesr@santillana.com"],"internals":["martin.mallares@tipmexico.com","mantenimiento.vehicular@tipmexico.com","yadira.salayes@tipmexico.com","mariadelcarmen.ramirez@tipmexico.com"],"externalsInTo":[],"externalsInCc":["cherrerap@santillana.com","aparedesr@santillana.com"],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"RE: Cambio de fecha para cita de mantenimiento [ thread::wGaKu5k5fpOqlV4zx669pj8:: ]","snippet":"Buen día Martin, Solicito de tu apoyo para brindar el seguimiento con el ticket asignado: 86025 Agradezco mucho de tu apoyo, Saludos --------------- Mensaje original --------------- De: CasosDeContactcenter [contactcenter@tipmexico.com] Enviado: 11/12/2026 12:00 PM Para: agarzon@"},{"caseId":"500UZ00000vnnV0YAI","caseNumber":"00068269","caseSubject":null,"status":"Cerrado","area":"MANTENIMIENTO","account":"EDITORIAL SANTILLANA, S.A. DE C.V.","suppliedEmail":"agarzon@santillana.com","messageId":"02sUZ00000sPBUIYA4","messageDate":"2026-12-14T19:37:18.000+0000","from":"contactcenter@tipmexico.com","to":["martin.mallares@tipmexico.com"],"cc":["mantenimiento.vehicular@tipmexico.com","cherrerap@santillana.com","yadira.salayes@tipmexico.com","mariadelcarmen.ramirez@tipmexico.com","citas1@tipmexico.com","citas2@tipmexico.com","omar.cardenas@tipmexico.com","aparedesr@santillana.com"],"internals":["martin.mallares@tipmexico.com","mantenimiento.vehicular@tipmexico.com","yadira.salayes@tipmexico.com","mariadelcarmen.ramirez@tipmexico.com","citas1@tipmexico.com","citas2@tipmexico.com","omar.cardenas@tipmexico.com"],"externalsInTo":[],"externalsInCc":["cherrerap@santillana.com","aparedesr@santillana.com"],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"RE: Cambio de fecha para cita de mantenimiento [ thread::wGaKu5k5fpOqlV4zx669pj8:: ]","snippet":"Buenas tardes equipo, Esperando te encuentres bien, solicito de su apoyo para la gestión del ticket: 86025 KIA SORENTO EX PACK 2025 5XYRH4JCXSG351236 A391044 Agradezco de su apoyo, Saludos. --------------- Mensaje original --------------- De: Paredes Ramírez, Andrea Berenice [apa"},{"caseId":"500UZ00000vpz3vYAA","caseNumber":"00068419","caseSubject":"RE: Recordatorio: elige cómo gestionar el pago de tu Tenencia/Refrendo 2027 | INGENIO CONSTANCIA, S.A. DE C.V.","status":"Cerrado","area":"TRÁMITES GESTORIAS","account":"","suppliedEmail":"gloriar@bsm.com.mx","messageId":"02sUZ00000sMDPPYA4","messageDate":"2026-12-11T17:44:03.000+0000","from":"contactcenter@tipmexico.com","to":["gloriar@bsm.com.mx"],"cc":["mabeli.macias@tipmexico.com"],"internals":["mabeli.macias@tipmexico.com"],"externalsInTo":["gloriar@bsm.com.mx"],"externalsInCc":[],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"RE: Recordatorio: elige cómo gestionar el pago de tu Tenencia/Refrendo 2027 | INGENIO CONSTANCIA, S.A. DE C.V. [ thread::x3te4r1wfo6N1UKl1guh7D8:: ]","snippet":"Buenas tardes, Gloria: Espero te encuentres muy bien. En relación con tu consulta, te comentamos que los correos recibidos son recordatorios para confirmar la modalidad en la que desean gestionar el pago de la Tenencia/Refrendo 2027. Es necesario seleccionar una de las siguientes"},{"caseId":"500UZ00000vv1BSYAY","caseNumber":"00068620","caseSubject":null,"status":"Pendiente de respuesta del cliente","area":"POST VENTA","account":"EDUARDO SANCHEZ HERNANDEZ Y ASOCIADOS, S.C.","suppliedEmail":"lhernandez@mvs.com","messageId":"02sUZ00000sQwcMYAS","messageDate":"2026-12-15T19:28:42.000+0000","from":"contactcenter@tipmexico.com","to":["lhernandez@mvs.com"],"cc":["jocelyn.vazquez@tipmexico.com","salma.resendiz@tipmexico.com"],"internals":["jocelyn.vazquez@tipmexico.com","salma.resendiz@tipmexico.com"],"externalsInTo":["lhernandez@mvs.com"],"externalsInCc":[],"origenCopia":"Iniciado / agregado por Luis","emailSubject":"Re: Ticket #00068620 - Renovación de tarjeta de circulación [ thread::2OSjE5kQeGSTnJQsMvPIuj8:: ]","snippet":"Buen día: Esperamos que se encuentre muy bien. En atención a su solicitud, con gusto compartimos la cotización aproximada para realizar el trámite de Renovación de Tarjeta de Circulación Digital en la Ciudad de México (CDMX). 🚗 Datos de la unidad Número económico: A377158 Número"},{"caseId":"500UZ00000vv1BSYAY","caseNumber":"00068620","caseSubject":null,"status":"Pendiente de respuesta del cliente","area":"POST VENTA","account":"EDUARDO SANCHEZ HERNANDEZ Y ASOCIADOS, S.C.","suppliedEmail":"lhernandez@mvs.com","messageId":"02sUZ00000sQmBjYAK","messageDate":"2026-12-15T19:44:38.000+0000","from":"contactcenter@tipmexico.com","to":["lhernandez@mvs.com"],"cc":["salma.resendiz@tipmexico.com","jocelyn.vazquez@tipmexico.com"],"internals":["salma.resendiz@tipmexico.com","jocelyn.vazquez@tipmexico.com"],"externalsInTo":["lhernandez@mvs.com"],"externalsInCc":[],"origenCopia":"Heredado de correo previo (Reply All)","emailSubject":"Re: Ticket #00068620 - Renovación de tarjeta de circulación [ thread::2OSjE5kQeGSTnJQsMvPIuj8:: ]","snippet":"Hola, En caso de realizar el trámite por su cuenta, por este mismo medio puede notificar adjunta una foto de la nueva tarjeta de circulación, por favor. Quedamos al pendiente de tus comentarios, Saludos. --------------- Mensaje original --------------- De: Lourdes Hernández Vázqu"}],"rep2":[{"caseId":"500UZ00000vOImcYAG","caseNumber":"00066525","subject":"RE: Seguimiento a solicitud de tarjetas de circulación – Unidades rentadas - Tr3z Electromecanicos","status":"Cerrado","area":"POST VENTA","tema":"X50","account":"","suppliedEmail":"adriana.martinez@tipmexico.com","createdDate":"2026-11-23T17:53:02.000+0000","closedDate":"2026-12-03T21:50:21.000+0000","totalEmails":9,"internalEmailsCount":9,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo fue del cliente (sin respuesta tras gestión interna)","lastEmailDate":"2026-12-02T21:39:23.000+0000","lastEmailFrom":"gabriela.erives@tr3z.mx","lastEmailTo":"contactcenter@tipmexico.com","lastEmailCc":"tramites.postventa@tipmexico.com; carlos.guadarrama@tipmexico.com","lastEmailSnippet":"Buenas tardes: Esperando que se encuentre muy bien… Le agradezco mucho su atención y la información proporcionada. Si llego a tener alguna otra duda, me comunicaré nuevamente con usted. ¡Muchas gracias! [cid:image001.png@01DD8273.18577E60] De: CasosDeContactcenter <contactcenter@"},{"caseId":"500UZ00000vSGyhYAG","caseNumber":"00066870","subject":null,"status":"Cancelado","area":"MANTENIMIENTO","tema":"X6","account":"CORPORATIVO ADUANAL DEL NORTE RODEA Y ASOCIADOS, S.C.","suppliedEmail":"leorodea@gmail.com","createdDate":"2026-11-25T20:30:20.000+0000","closedDate":"2026-12-04T03:40:23.000+0000","totalEmails":6,"internalEmailsCount":3,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-02T21:28:40.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"leorodea@gmail.com","lastEmailCc":"mantenimientovehiculos@tipmexico.com; huge.rodea@gmail.com; martin.mallares@tipmexico.com; omar.cardenas@tipmexico.com","lastEmailSnippet":"Estimado Leonardo, buenas tardes, Esperando te encuentres bien, te confirmo la recepción de la documentación adjunta, la cual ya fue compartida a su analista de mantenimiento. A la brevedad posible se realizará el seguimiento a la gestion de la verificación de la unidad. Quedamos"},{"caseId":"500UZ00000vclGTYAY","caseNumber":"00067570","subject":null,"status":"Cerrado","area":"MANTENIMIENTO","tema":"X99","account":"PANALAB MEXICO, S.A. DE C.V.","suppliedEmail":"bcazarin@carnot.com","createdDate":"2026-12-02T19:38:33.000+0000","closedDate":"2026-12-04T17:49:15.000+0000","totalEmails":4,"internalEmailsCount":3,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo fue del cliente (sin respuesta tras gestión interna)","lastEmailDate":"2026-12-03T02:14:55.000+0000","lastEmailFrom":"bcazarin@carnot.com","lastEmailTo":"martin.mallares@tipmexico.com","lastEmailCc":"ricardo.guzman@tipmexico.com; contactcenter@tipmexico.com; mantenimiento.vehicular@tipmexico.com; francisco.reyes@tipmexico.com","lastEmailSnippet":"Hola si puedo el 17 de diciembre a las 10 am disculpe me puede por favor confirmar la ubicación de la agencia Muchas gracias Obtener Outlook para iOS<https://aka.ms/o0ukef> ________________________________ De: Martin Mallares Martinez (TIP) <martin.mallares@tipmexico.com> Enviado"},{"caseId":"500UZ00000vajsDYAQ","caseNumber":"00067436","subject":null,"status":"Cerrado","area":"MANTENIMIENTO","tema":"X99","account":"LABORATORIO DEL GRUPO MICROANALISIS, S.A. DE C.V.","suppliedEmail":"viaticos_mm@grupo-microanalisis.com","createdDate":"2026-12-01T18:53:50.000+0000","closedDate":"2026-12-04T18:35:39.000+0000","totalEmails":3,"internalEmailsCount":2,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-01T22:20:21.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"citas1@tipmexico.com; citas2@tipmexico.com; martin.mallares@tipmexico.com; jorge.gonzalez@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola Alberto, Espero que te encuentres bien. Te comparto la información de una solicitud de cambio de cita por parte del cliente para tu apoyo y seguimiento: Ticket: 84848 Datos de la unidad: Toyota Corolla LE HEV 2026 Serie: JTDBCRFE8T3126360 Económico: A398730 Cliente: Laborato"},{"caseId":"500UZ00000vSD9eYAG","caseNumber":"00066852","subject":null,"status":"Cerrado","area":"TERMINACIONES","tema":"X38","account":"MIGUEL AQUINO CARMONA","suppliedEmail":"hi.miguelaquino@gmail.com","createdDate":"2026-11-25T19:10:54.000+0000","closedDate":"2026-12-04T19:23:23.000+0000","totalEmails":5,"internalEmailsCount":4,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo recibido de área interna sin aviso/resolución al cliente","lastEmailDate":"2026-12-03T23:50:39.000+0000","lastEmailFrom":"ana.ramirez@tipmexico.com","lastEmailTo":"barbara.corchado@tipmexico.com; contactcenter@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Buena tarde compañeros Comparto correo con información de término Saludos Ana Ramírez Finanzas Terminaciones [cid:8eff276f-5858-4646-a5b0-4db40d490a2e]<https://tipmexico.com/> T: 55 5093 7200 ext. 7470 C: 55 4523 1513 ana.ramirez@tipmexico.com<mailto:ana.ramirez@tipmexico.com> ww"},{"caseId":"500UZ00000vS0XNYA0","caseNumber":"00066820","subject":null,"status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X123","account":"GRUPO SAENZ MARTINEZ, S.A. DE C.V.","suppliedEmail":"administracion@gruposm.la","createdDate":"2026-11-25T17:37:59.000+0000","closedDate":"2026-12-04T20:31:33.000+0000","totalEmails":2,"internalEmailsCount":1,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-11-25T17:40:36.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"valeria.mondragon@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola Vale, Esperando te encuentres bien, el cliente solicita que el pago de Tenencia sea realizado a través de TIP. GRUPO SAENZ MARTINEZ, S.A. DE C.V. JAC FRISON T9 PICKUP 4X4 2025 3GALD2557SM001270 A390827 Agradezco mucho de tu apoyo. Saludos --------------- Mensaje original ---"},{"caseId":"500UZ00000vS0nWYAS","caseNumber":"00066832","subject":"Re: Recordatorio: elige cómo gestionar el pago de tu Tenencia/Refrendo 2027 | GILBERTO ASIS LOZANO TORRES","status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X123","account":"","suppliedEmail":"glozanot@masquecarne.com.mx","createdDate":"2026-11-25T18:22:32.000+0000","closedDate":"2026-12-04T20:32:39.000+0000","totalEmails":4,"internalEmailsCount":2,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-03T16:59:52.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"valeria.mondragon@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola Vale, Espero estes bien, ¿me podrías apoyar con la actualización de este caso, por favor? Para poder proceder con el cierre. Quedo al pendiente, Saludos. --------------- Mensaje original --------------- De: CasosDeContactcenter [contactcenter@tipmexico.com] Enviado: 26/11/20"},{"caseId":"500UZ00000vUwSQYA0","caseNumber":"00067059","subject":null,"status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X123","account":"CELENA DEL ROSARIO MIJANGOS GONZALEZ","suppliedEmail":"celenamijangos@hotmail.com","createdDate":"2026-11-27T16:09:47.000+0000","closedDate":"2026-12-04T20:51:30.000+0000","totalEmails":3,"internalEmailsCount":2,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-02T20:23:31.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"valeria.mondragon@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola Vale, Esperando te encuentres bien, el cliente solicita el pago de Refrendo 2027 gestionado por parte de TIP. Datos de la unidad; MG MOTOR MG 5 1.5L EXCITE MT 2024 LSJA36E99RZ035603 A377089 Cliente: CELENA DEL ROSARIO MIJANGOS GONZALEZ Muchas gracias, Saludos ---------------"},{"caseId":"500UZ00000vciOzYAI","caseNumber":"00067557","subject":null,"status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X123","account":"Publico General","suppliedEmail":"jorgepaezrosas@gmail.com","createdDate":"2026-12-02T18:42:11.000+0000","closedDate":"2026-12-05T01:20:09.000+0000","totalEmails":3,"internalEmailsCount":1,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-02T18:45:38.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"valeria.mondragon@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola Vale, Solicito de tu ayuda para que se gestione el pago de tenencia 2027 a través de TIP. Datos; JORGE ARTURO PAEZ ROSAS MG MOTOR MG ONE 1.5L STYLE CVT 2024 LSJW94U96RN062842 A396752 Agradezco tu apoyo. --------------- Mensaje original --------------- De: CasosDeContactcente"},{"caseId":"500UZ00000ve6HCYAY","caseNumber":"00067653","subject":null,"status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X123","account":"KUDO Y NIÑO DE RIVERA ABOGADOS, S.C.","suppliedEmail":"info@knr.mx","createdDate":"2026-12-03T16:46:15.000+0000","closedDate":"2026-12-05T01:22:59.000+0000","totalEmails":3,"internalEmailsCount":1,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-03T16:48:38.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"valeria.mondragon@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola Vale, Solicito de tu ayuda para agregar a las gestiones el pago de tenencia / refrendo de estas unidades, por favor; Eco: A379684 Modelo: BMW X4 SAC XDRIVE30I 2024 VIN: WBA31DT04R9V46237 Fecha de inicio: 01/06/2024 Fecha de termino: 31/05/2028 Eco: A388289 Modelo: BMW SERIE "},{"caseId":"500UZ00000vZ375YAC","caseNumber":"00067356","subject":"Último pago 36/36 y entrega de unidad A376000","status":"Cancelado","area":"TERMINACIONES","tema":"X64","account":"","suppliedEmail":"pedro@orcom.mx","createdDate":"2026-11-30T22:44:18.000+0000","closedDate":"2026-12-05T02:30:33.000+0000","totalEmails":7,"internalEmailsCount":7,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-08T19:41:12.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"monserrat.ortega@tipmexico.com","lastEmailCc":"barbara.corchado@tipmexico.com; cobranza@tipmexico.com; hugo.zuppa@tipmexico.com; jessica.vincent@tipmexico.com; jorge.guerra@tipmexico.com; jacqueline.reyes@tipmexico.com; daniel.paz@tipmexico.com; pedro@orcom.mx; andrea@orcom.mx","lastEmailSnippet":"Buena tarde Monserrat, Esperando te encuentres bien, ¿hay algo adicional que se deba hacer con el cliente? De lo contrario para concluir el ticket. Agradezco tu apoyo, Saludos. --------------- Mensaje original --------------- De: Monserrat Ortega Lopez [monserrat.ortega@tipmexico"},{"caseId":"500UZ00000vaqc1YAA","caseNumber":"00067464","subject":null,"status":"Cerrado","area":"MANTENIMIENTO","tema":"X99","account":"INDUSTRIAL RUBBER, S.A. DE C.V.","suppliedEmail":"yemontiel@carnot.com","createdDate":"2026-12-01T21:10:54.000+0000","closedDate":"2026-12-05T02:40:30.000+0000","totalEmails":2,"internalEmailsCount":1,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-01T21:23:30.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"ricardo.guzman@tipmexico.com; mantenimientovehiculos@tipmexico.com; martin.mallares@tipmexico.com; citas1@tipmexico.com; citas2@tipmexico.com; omar.cardenas@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola equipo de Citas y Mantenimiento, Buenas tardes equipo. Solicito de su apoyo para revisar la posibilidad de agendar la atención correspondiente al ticket 85280 de la siguiente unidad: Cliente: INDUSTRIAL RUBBER, S.A. DE C.V. Unidad: TOYOTA TACOMA TRD OFF ROAD 4X4 2026 VIN: 3T"},{"caseId":"500UZ00000vglXxYAI","caseNumber":"00067819","subject":"POLIZA DE SEGURO CARLOS ALBERTO BORJA CONSTANTINO","status":"Cerrado","area":"SEGUROS","tema":"X44","account":"","suppliedEmail":"elizabeth.banuelos@tipmexico.com","createdDate":"2026-12-04T23:24:39.000+0000","closedDate":"2026-12-08T16:11:40.000+0000","totalEmails":2,"internalEmailsCount":2,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-08T16:10:46.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"elizabeth.banuelos@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola Elizabet, buenos días. Te comparto la póliza del cliente. CARLOS ALBERTO BORJA CONSTANTINO RAM RAM 1500 1500 LIMITED 4X4 2025 CCS389983 Saludos. --------------- Mensaje original --------------- De: Elizabeth Bañuelos Figueroa [elizabeth.banuelos@tipmexico.com] Enviado: 4/12/"},{"caseId":"500UZ00000vFBNMYA4","caseNumber":"00065849","subject":"SEGUIMIENTO CITA TK 84726 / MTTO","status":"Cerrado","area":"MANTENIMIENTO","tema":"X56","account":"","suppliedEmail":"martin.mallares@tipmexico.com","createdDate":"2026-11-18T15:27:22.000+0000","closedDate":"2026-12-08T16:49:48.000+0000","totalEmails":12,"internalEmailsCount":12,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo fue del cliente (sin respuesta tras gestión interna)","lastEmailDate":"2026-12-04T20:24:57.000+0000","lastEmailFrom":"malzas@mx.clinique.com","lastEmailTo":"contactcenter@tipmexico.com","lastEmailCc":"martin.mallares@tipmexico.com; mantenimiento.vehicular@tipmexico.com; yadira.salayes@tipmexico.com","lastEmailSnippet":"Confirmo Saludos Mariana Alzas 5543601679 ________________________________ De: CasosDeContactcenter <contactcenter@tipmexico.com> Enviado: Friday, 04 December 2026 14:15:29 Para: Alzás, Mariana <malzas@mx.clinique.com> Cc: mantenimiento.vehicular@tipmexico.com <mantenimiento.vehi"},{"caseId":"500UZ00000vgd5oYAA","caseNumber":"00067811","subject":null,"status":"Cerrado","area":"COMERCIAL","tema":"X137","account":"Publico General","suppliedEmail":"pablorozcodiaz@gmail.com","createdDate":"2026-12-04T22:00:32.000+0000","closedDate":"2026-12-09T00:17:02.000+0000","totalEmails":2,"internalEmailsCount":1,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-08T17:54:25.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"luis.careaga@tipmexico.com; jacqueline.canales@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"--------------- Mensaje original --------------- De: Mail Delivery System [mailer-daemon@mailerdaemon.mta.salesforce.com] Enviado: 4/12/2026 04:05 PM Para: contactcenter@tipmexico.com Asunto: Undeliverable: [ thread::VCVy-ShNcmm_69mYwBEw2T8:: ] This message was created automatica"},{"caseId":"500UZ00000vcBrKYAU","caseNumber":"00067528","subject":null,"status":"Cerrado","area":"MANTENIMIENTO","tema":"X99","account":"SMC CORPORATION MEXICO, S.A. DE C.V.","suppliedEmail":"fitz.hideyo@smc.com","createdDate":"2026-12-02T15:52:51.000+0000","closedDate":"2026-12-09T02:42:23.000+0000","totalEmails":5,"internalEmailsCount":4,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo fue del cliente (sin respuesta tras gestión interna)","lastEmailDate":"2026-12-04T23:24:17.000+0000","lastEmailFrom":"fitz.hideyo@smc.com","lastEmailTo":"martin.mallares@tipmexico.com; contactcenter@tipmexico.com","lastEmailCc":"qro.admon@smc.com; mantenimiento.vehicular@tipmexico.com","lastEmailSnippet":"Buena tarde. Se confirma la cita. Saludos. [cid:image001.gif@01DD8414.48422650]<https://smc.com.mx/> [Título: Facebook - Descripción: Icono de Facebook]<https://www.facebook.com/SMCMex> [Título: instagram - Descripción: icono de instagram] <https://www.instagram.com/smcmexico/> ["},{"caseId":"500UZ00000vnPviYAE","caseNumber":"00068205","subject":null,"status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X122","account":"CENTRO DE ALTA ESPECIALIDAD JUVENTUD, S.A. DE C.V.","suppliedEmail":"cimaejuventud@gmail.com","createdDate":"2026-12-09T16:35:52.000+0000","closedDate":"2026-12-10T17:38:37.000+0000","totalEmails":2,"internalEmailsCount":2,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo recibido de área interna sin aviso/resolución al cliente","lastEmailDate":"2026-12-10T15:45:28.000+0000","lastEmailFrom":"valeria.mondragon@tipmexico.com","lastEmailTo":"contactcenter@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola, buen día equipo. Les informo que la respuesta del cliente ya fue debidamente registrada en nuestro sistema. Agradezco su apoyo y quedo atenta a cualquier comentario o seguimiento que se requiera. Saludos cordiales, [A red and white logo Description automatically generated] "},{"caseId":"500UZ00000vm1sEYAQ","caseNumber":"00068093","subject":null,"status":"Cerrado","area":"ATC - INTERNO","tema":"X36","account":"Publico General","suppliedEmail":"agustin.gomez@lordlogistic.com","createdDate":"2026-12-08T21:03:23.000+0000","closedDate":"2026-12-10T18:00:37.000+0000","totalEmails":2,"internalEmailsCount":2,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-09T17:57:24.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"luis.careaga@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Buenos días Luis, Esperando te encuentres bien, ¿podemos confirmar que ya se le brindo la atención al usuario y proceder con el cierre de nuestro ticket? Quedo al pendiente de tu respuesta, Saludos. --------------- Mensaje original --------------- De: CasosDeContactcenter [contac"},{"caseId":"500UZ00000vlZ6LYAU","caseNumber":"00068000","subject":null,"status":"Cerrado","area":"SEGUROS","tema":"X44","account":"MARISSA LEON POZO","suppliedEmail":"jandressg.70@gmail.com","createdDate":"2026-12-08T16:02:23.000+0000","closedDate":"2026-12-10T18:38:44.000+0000","totalEmails":8,"internalEmailsCount":7,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-09T23:50:42.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"carlos.gomez@tipmexico.com","lastEmailCc":"supervisor.cc@tipmexico.com","lastEmailSnippet":"Buen día, Carlos: Muchas gracias por tu apoyo. Te informo que la información ya fue compartida con el cliente y se dio atención a la solicitud. Saludos cordiales, Supervisora de Atención a Clientes | TIP México 📧 contactcenter@tipmexico.com 📞 800 908 6700 📱 WhatsApp: 55 4169 6"},{"caseId":"500UZ00000vd6xyYAA","caseNumber":"00067609","subject":null,"status":"Cerrado","area":"POST VENTA","tema":"X54","account":"A. MENARINI MEXICO, S.A. DE C.V.","suppliedEmail":"kmoran@menarini.com.mx","createdDate":"2026-12-02T23:00:29.000+0000","closedDate":"2026-12-10T19:50:00.000+0000","totalEmails":9,"internalEmailsCount":7,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo fue del cliente (sin respuesta tras gestión interna)","lastEmailDate":"2026-12-11T14:01:38.000+0000","lastEmailFrom":"kmoran@menarini.com.mx","lastEmailTo":"contactcenter@tipmexico.com","lastEmailCc":"jsamano@menarini.com.mx; carlos.guadarrama@tipmexico.com","lastEmailSnippet":"Buen día! Para reportar que he recibido en mi domicilio y en físico la reposición tarjeta de circulación. Agradezco mucho su apoyo y seguimiento! Adjunto fotografía El El jue, 10 de dic de 2026 a la(s) 1:49 pm, CasosDeContactcenter < contactcenter@tipmexico.com> escribió: > Estim"},{"caseId":"500UZ00000vaak7YAA","caseNumber":"00067425","subject":null,"status":"Cerrado","area":"MANTENIMIENTO","tema":"X6","account":"NATURA DISTRIBUIDORA DE MEXICO, S.A. DE C.V.","suppliedEmail":"leticia.carranza@natura.net","createdDate":"2026-12-01T18:23:17.000+0000","closedDate":"2026-12-10T19:51:17.000+0000","totalEmails":3,"internalEmailsCount":1,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-09T00:36:09.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"sarahi.sanchez@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola Luisa, Sobre este ticket ya subimos las imagenes en sisflot, ¿nos ayudas por favor con la cita? Gracias! --------------- Mensaje original --------------- De: Luis Garcia [luis.garcia@tipmexico.com] Enviado: 2/12/2026 12:08 PM Para: leticia.carranza@natura.net Asunto: RE: Tic"},{"caseId":"500UZ00000vd8zbYAA","caseNumber":"00067606","subject":null,"status":"Cerrado","area":"ATC - INTERNO","tema":"X36","account":"Publico General","suppliedEmail":"lavanderia.mali@outlook.com","createdDate":"2026-12-02T22:41:45.000+0000","closedDate":"2026-12-10T20:07:32.000+0000","totalEmails":3,"internalEmailsCount":2,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-02T22:45:35.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"luis.careaga@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"--------------- Mensaje original --------------- De: CasosDeContactcenter [contactcenter@tipmexico.com] Enviado: 2/12/2026 04:44 PM Para: luis.careaga@tipmexico.com Asunto: RE: Ticket #00067606 Nuevo seguimiento: Información general sobre arrendamiento [ thread::w0vp-zgcetGOfYYlH"},{"caseId":"500UZ00000vd72PYAQ","caseNumber":"00067599","subject":null,"status":"Cerrado","area":"ATC - INTERNO","tema":"X36","account":"Publico General","suppliedEmail":"ysjoseph04@gmail.com","createdDate":"2026-12-02T22:04:04.000+0000","closedDate":"2026-12-10T20:10:11.000+0000","totalEmails":2,"internalEmailsCount":1,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-02T22:06:54.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"luis.careaga@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Estimado Luis, Espero que te encuentres muy bien. Te comparto los datos de un cliente prospecto para el seguimiento: Nombre: Yanchi Develba y Yolesantana Joseph Teléfono: 5526830400 Estado: CDMX Trasmisión: Automático Modelos de interés: Ford territory 2026 / Volkswagen Sedan Jet"},{"caseId":"500UZ00000vctQtYAI","caseNumber":"00067582","subject":"Re: TIP AUTO | SEGUIMIENTO VERIFICACION KIA SORENTO SERIE 5XYRH4LC3PG188840","status":"Cerrado","area":"MANTENIMIENTO","tema":"X67","account":"","suppliedEmail":"yadira.salayes@tipmexico.com","createdDate":"2026-12-02T21:01:03.000+0000","closedDate":"2026-12-10T20:12:22.000+0000","totalEmails":5,"internalEmailsCount":5,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo fue del cliente (sin respuesta tras gestión interna)","lastEmailDate":"2026-12-14T20:34:19.000+0000","lastEmailFrom":"adamian@atarfil.com","lastEmailTo":"contactcenter@tipmexico.com","lastEmailCc":"mantenimiento.vehicular@tipmexico.com; yadira.salayes@tipmexico.com","lastEmailSnippet":"Buen día. Quiero agendar servicio preventivo para la unidad con serie 5XYRH4LC3PG188840, por favor. [cid:f32cf3d8-5d3f-4423-9ef3-412e9ff01fbe]<https://www.atarfil.com/en/> Alcides Damián S. Branch Office Manager T.: +52 56 3469 9253 adamian@atarfil.com<mailto:adamian@atarfil.com>"},{"caseId":"500UZ00000vbB3hYAE","caseNumber":"00067501","subject":"FW: ¡Bienvenido a BitCar! Tu viaje comienza aquí","status":"Cerrado","area":"ATC - EXTERNO","tema":"X22","account":"","suppliedEmail":"paola.perez@tipmexico.com","createdDate":"2026-12-01T23:08:25.000+0000","closedDate":"2026-12-10T20:16:57.000+0000","totalEmails":4,"internalEmailsCount":2,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-07T01:07:51.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"supervisor.cc@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola Miriam, Me ayudas a que le llamen a este cliente por favor. Gracias! LM --------------- Mensaje reenviado --------------- De: CasosDeContactcenter [contactcenter@tipmexico.com] Enviado: 4/12/2026 12:15 PM Para: lcastr42@ford.com Asunto: RE: FW: ¡Bienvenido a BitCar! Tu viaje"},{"caseId":"500UZ00000vawuKYAQ","caseNumber":"00067468","subject":null,"status":"Cerrado","area":"ATC - INTERNO","tema":"X58","account":"INNOVATIVE SOLUTIONS FOR POWER SYSTEMS, S.A. DE C.V.","suppliedEmail":"auxiliar.direccion@ispsenergy.com","createdDate":"2026-12-01T21:33:34.000+0000","closedDate":"2026-12-10T20:18:05.000+0000","totalEmails":3,"internalEmailsCount":2,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-03T16:29:03.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"jessica.vincent@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Estimada Jessica, Buen día. Espero te encuentres muy bien. Nos permitimos dar seguimiento al caso relacionado con los cargos domiciliados de la siguiente unidad: Cliente: INNOVATIVE SOLUTIONS FOR POWER SYSTEMS, S.A. DE C.V. Unidad: JEEP RENEGADE LATITUDE 1.3L TURBO 6AT 2026 VIN: "},{"caseId":"500UZ00000vjVlIYAU","caseNumber":"00067853","subject":"REFRENDO 2027 / 44365861 GLORIA MARIANA LOPEZ VALENZUELA","status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X122","account":"","suppliedEmail":"gloria@cocolegal.com.mx","createdDate":"2026-12-07T15:29:49.000+0000","closedDate":"2026-12-10T22:31:30.000+0000","totalEmails":6,"internalEmailsCount":2,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo recibido de área interna sin aviso/resolución al cliente","lastEmailDate":"2026-12-10T21:50:35.000+0000","lastEmailFrom":"valeria.mondragon@tipmexico.com","lastEmailTo":"contactcenter@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola, buen día equipo. Les informo que la respuesta del cliente ya fue debidamente registrada en nuestro sistema. Agradezco su apoyo y quedo atenta a cualquier comentario o seguimiento que se requiera. Saludos cordiales, [A red and white logo Description automatically generated] "},{"caseId":"500UZ00000vnlwwYAA","caseNumber":"00068278","subject":"RE: Recordatorio: elige cómo gestionar el pago de tu Tenencia/Refrendo 2027 | LABORATORIOS RUSSEK, S. de R.L. DE C.V.","status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X122","account":"","suppliedEmail":"vanessa.velez@tipmexico.com","createdDate":"2026-12-09T19:50:20.000+0000","closedDate":"2026-12-10T22:37:27.000+0000","totalEmails":3,"internalEmailsCount":3,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo recibido de área interna sin aviso/resolución al cliente","lastEmailDate":"2026-12-10T21:58:53.000+0000","lastEmailFrom":"valeria.mondragon@tipmexico.com","lastEmailTo":"contactcenter@tipmexico.com","lastEmailCc":"vanessa.velez@tipmexico.com","lastEmailSnippet":"Hola, buen día equipo. Les informo que la respuesta del cliente ya fue debidamente registrada en nuestro sistema. Agradezco su apoyo y quedo atenta a cualquier comentario o seguimiento que se requiera. Saludos cordiales, [A red and white logo Description automatically generated] "},{"caseId":"500UZ00000vnrCLYAY","caseNumber":"00068286","subject":"Re: Recordatorio: elige cómo gestionar el pago de tu Tenencia/Refrendo 2027 | JOSE MANUEL SOMOHANO MORENO","status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X123","account":"JOSE MANUEL SOMOHANO MORENO","suppliedEmail":"tyj24@hotmail.com","createdDate":"2026-12-09T20:25:37.000+0000","closedDate":"2026-12-10T22:38:02.000+0000","totalEmails":3,"internalEmailsCount":2,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo recibido de área interna sin aviso/resolución al cliente","lastEmailDate":"2026-12-10T22:02:24.000+0000","lastEmailFrom":"valeria.mondragon@tipmexico.com","lastEmailTo":"contactcenter@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola, buen día equipo. Les informo que la respuesta del cliente ya fue debidamente registrada en nuestro sistema. Agradezco su apoyo y quedo atenta a cualquier comentario o seguimiento que se requiera. Saludos cordiales, [A red and white logo Description automatically generated] "},{"caseId":"500UZ00000vo6SoYAI","caseNumber":"00068306","subject":"RE: Recordatorio: elige cómo gestionar el pago de tu Tenencia/Refrendo 2027 | JUANA JAZMIN ALVAREZ MARTINEZ","status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X123","account":"","suppliedEmail":"jazmin.alvarez@tipmexico.com","createdDate":"2026-12-09T22:17:46.000+0000","closedDate":"2026-12-10T22:38:43.000+0000","totalEmails":4,"internalEmailsCount":4,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo recibido de área interna sin aviso/resolución al cliente","lastEmailDate":"2026-12-10T23:16:48.000+0000","lastEmailFrom":"jazmin.alvarez@tipmexico.com","lastEmailTo":"valeria.mondragon@tipmexico.com; contactcenter@tipmexico.com","lastEmailCc":"arturo.binzha@tipmexico.com","lastEmailSnippet":"Gracias Jazmin Alvarez. Remarketing TIP Trailer & Auto. Coordinador. [cid:image001.png@01DD88CA.39EB5BC0]<https://tipmexico.com/> T: 55 5093 7200 ext. 7354 C: 55 8075 8360 jazmin.alvarez@tipmexico.com<mailto:jazmin.alvarez@tipmexico.com> www.tipmexico.com<https://www.tipmexico.co"},{"caseId":"500UZ00000vnW7aYAE","caseNumber":"00068213","subject":"TENENCIA  MINI COOPER CLASSIC /PLACAS #XDP926D","status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X122","account":"","suppliedEmail":"contabilidad@wheelcenter.mx","createdDate":"2026-12-09T17:09:34.000+0000","closedDate":"2026-12-10T22:39:25.000+0000","totalEmails":4,"internalEmailsCount":3,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo fue del cliente (sin respuesta tras gestión interna)","lastEmailDate":"2026-12-10T22:11:32.000+0000","lastEmailFrom":"contabilidad@wheelcenter.mx","lastEmailTo":"valeria.mondragon@tipmexico.com; contactcenter@tipmexico.com","lastEmailCc":"carmen@wheelcenter.mx","lastEmailSnippet":"Muchas Gracias . De: Valeria Mondragon Hernandez (TIP) <valeria.mondragon@tipmexico.com> Enviado el: jueves, 10 de diciembre de 2026 04:08 p. m. Para: Contact Center <contactcenter@tipmexico.com> CC: carmen@wheelcenter.mx; contabilidad@wheelcenter.mx Asunto: Re: TENENCIA MINI COO"},{"caseId":"500UZ00000vo1JVYAY","caseNumber":"00068313","subject":null,"status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X122","account":"ALEJANDRO DIAZ ACUÑA","suppliedEmail":"ad13usa@outlook.com","createdDate":"2026-12-09T22:39:59.000+0000","closedDate":"2026-12-10T22:40:12.000+0000","totalEmails":2,"internalEmailsCount":2,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo recibido de área interna sin aviso/resolución al cliente","lastEmailDate":"2026-12-10T22:15:02.000+0000","lastEmailFrom":"valeria.mondragon@tipmexico.com","lastEmailTo":"contactcenter@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola, buen día equipo. Les informo que la respuesta del cliente ya fue debidamente registrada en nuestro sistema. Agradezco su apoyo y quedo atenta a cualquier comentario o seguimiento que se requiera. Saludos cordiales, [A red and white logo Description automatically generated] "},{"caseId":"500UZ00000vnyGwYAI","caseNumber":"00068288","subject":null,"status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X123","account":"SOCIEDAD DE ARQUITECTOS E INMOBILIARIA SARMIENTO, S.A. DE C.V.","suppliedEmail":"constructorasarmiento@yahoo.com.mx","createdDate":"2026-12-09T20:52:52.000+0000","closedDate":"2026-12-10T22:58:56.000+0000","totalEmails":5,"internalEmailsCount":3,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo recibido de área interna sin aviso/resolución al cliente","lastEmailDate":"2026-12-10T22:31:57.000+0000","lastEmailFrom":"valeria.mondragon@tipmexico.com","lastEmailTo":"contactcenter@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola, buen día equipo. Les informo que la respuesta del cliente ya fue debidamente registrada en nuestro sistema. Agradezco su apoyo y quedo atenta a cualquier comentario o seguimiento que se requiera. Saludos cordiales, [A red and white logo Description automatically generated] "},{"caseId":"500UZ00000vnSu0YAE","caseNumber":"00068262","subject":"RE: Recordatorio: elige cómo gestionar el pago de tu Tenencia/Refrendo 2027 | SERVICIO SONDEX, S.A. DE C.V.","status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X122","account":"SERVICIO SONDEX, S.A. DE C.V.","suppliedEmail":"g.admon@sondex.com.mx","createdDate":"2026-12-09T19:00:32.000+0000","closedDate":"2026-12-10T22:59:14.000+0000","totalEmails":5,"internalEmailsCount":2,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo recibido de área interna sin aviso/resolución al cliente","lastEmailDate":"2026-12-10T22:33:31.000+0000","lastEmailFrom":"valeria.mondragon@tipmexico.com","lastEmailTo":"contactcenter@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola, buen día equipo. Les informo que la respuesta del cliente ya fue debidamente registrada en nuestro sistema. Agradezco su apoyo y quedo atenta a cualquier comentario o seguimiento que se requiera. Saludos cordiales, [A red and white logo Description automatically generated] "},{"caseId":"500UZ00000vg4kmYAA","caseNumber":"00067746","subject":null,"status":"Cerrado","area":"MANTENIMIENTO","tema":"X67","account":"SERVICIOS PROMOCIONALES TECHSPHERE, S. DE R.L. DE C.V.","suppliedEmail":"anmendez@carnot.com","createdDate":"2026-12-04T16:52:30.000+0000","closedDate":"2026-12-10T23:45:39.000+0000","totalEmails":1,"internalEmailsCount":1,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-04T22:34:19.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"martin.mallares@tipmexico.com; yadira.salayes@tipmexico.com; omar.cardenas@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"uenas tardes, equipo: Espero que se encuentren bien. Solicito de su apoyo para revisar el ticket 8522, ya que la cliente nos informa que solicitó que su cita de verificación fuera programada en el verificentro de Agrícola Oriental; sin embargo, recibió una confirmación para acudi"},{"caseId":"500UZ00000vDCXHYA4","caseNumber":"00065759","subject":"Fw: Queja formal y solicitud de resolución inmediata \"Económico A386329\"","status":"Cancelado","area":"MANTENIMIENTO","tema":"X56","account":"","suppliedEmail":"sergio.remus@tipmexico.com","createdDate":"2026-11-17T18:31:30.000+0000","closedDate":"2026-12-11T00:14:36.000+0000","totalEmails":3,"internalEmailsCount":3,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-11T00:00:15.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"alejandrina.sanchez@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"--------------- Mensaje original --------------- De: CasosDeContactcenter [contactcenter@tipmexico.com] Enviado: 4/12/2026 02:21 PM Para: sergio.remus@tipmexico.com Asunto: RE: Fw: Queja formal y solicitud de resolución inmediata \"Económico A386329\" [ thread::NcYnbyxPe6GDhXl0YaqO"},{"caseId":"500UZ00000vevl7YAA","caseNumber":"00067714","subject":null,"status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X122","account":"CRI REPRODUCCION ANIMAL MEXICO, S.A. DE C.V.","suppliedEmail":"carlos@reproduccionanimal.com.mx","createdDate":"2026-12-03T22:17:06.000+0000","closedDate":"2026-12-11T06:00:45.000+0000","totalEmails":3,"internalEmailsCount":2,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo recibido de área interna sin aviso/resolución al cliente","lastEmailDate":"2026-12-07T17:37:50.000+0000","lastEmailFrom":"valeria.mondragon@tipmexico.com","lastEmailTo":"contactcenter@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola, buen día equipo: Espero que se encuentren muy bien. Les confirmo que la elección del cliente respecto al pago de la tenencia quedó debidamente registrada en el sistema. Quedo atento(a) a cualquier comentario o requerimiento adicional. Saludos. [A red and white logo Descript"},{"caseId":"500UZ00000veYGwYAM","caseNumber":"00067672","subject":null,"status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X123","account":"LUIS ROMERO FRAGA","suppliedEmail":"lromerofraga@gmail.com","createdDate":"2026-12-03T18:36:45.000+0000","closedDate":"2026-12-11T06:33:28.000+0000","totalEmails":2,"internalEmailsCount":1,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-03T18:38:49.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"valeria.mondragon@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola Vale, Solicito de tu apoyo para que que gestione el pago de tenencia por parte de TIP. Datos; KIA SORENTO SXL 2.5T AT 2026 5XYRK4JF0TG455702 A407972 Cliente: LUIS ROMERO FRAGA Muchas gracias. --------------- Mensaje original --------------- De: Contact Center [contactcenter@"},{"caseId":"500UZ00000vnzUZYAY","caseNumber":"00068295","subject":"RE: Recordatorio: elige cómo gestionar el pago de tu Tenencia/Refrendo 2027 | CARRIER ENTERPRISE MEXICO, S. de R.L. DE C.V.","status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X123","account":"","suppliedEmail":"vanessa.velez@tipmexico.com","createdDate":"2026-12-09T21:24:21.000+0000","closedDate":"2026-12-11T06:54:26.000+0000","totalEmails":1,"internalEmailsCount":1,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo recibido de área interna sin aviso/resolución al cliente","lastEmailDate":"2026-12-09T21:24:14.000+0000","lastEmailFrom":"vanessa.velez@tipmexico.com","lastEmailTo":"angelica.trevino@carrierenterprise.com; cinthya.herrera@tipmexico.com; contactcenter@tipmexico.com","lastEmailCc":"coordinacion.kam@tipmexico.com; jorge.zamarripa@carrierenterprise.com","lastEmailSnippet":"Hola, buen día. Espero que se encuentren muy bien. @angelica.<mailto:angelica.trevino@carrierenterprise.com>, como lo platicamos, de este lado estaremos gestionando todo lo relacionado con las tenencias 2027. @Cinthya<mailto:cinthya.herrera@tipmexico.com> te confirmo que la respu"},{"caseId":"500UZ00000vo3zbYAA","caseNumber":"00068315","subject":"RE: Recordatorio: elige cómo gestionar el pago de tu Tenencia/Refrendo 2027 | BRUKER MEXICANA, S.A. DE C.V.","status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X122","account":"BRUKER MEXICANA, S.A. DE C.V.","suppliedEmail":"oscar.torres_tadeo@bruker.com","createdDate":"2026-12-09T22:50:16.000+0000","closedDate":"2026-12-11T06:55:54.000+0000","totalEmails":9,"internalEmailsCount":2,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo recibido de área interna sin aviso/resolución al cliente","lastEmailDate":"2026-12-10T22:46:33.000+0000","lastEmailFrom":"valeria.mondragon@tipmexico.com","lastEmailTo":"contactcenter@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola, buen día equipo. Les informo que la respuesta del cliente ya fue debidamente registrada en nuestro sistema. Agradezco su apoyo y quedo atenta a cualquier comentario o seguimiento que se requiera. Saludos cordiales, [A red and white logo Description automatically generated] "},{"caseId":"500UZ00000vnXrfYAE","caseNumber":"00068232","subject":null,"status":"Cerrado","area":"ATC - INTERNO","tema":"X36","account":"Publico General","suppliedEmail":"lauragarciagonzalez584@gmail.com","createdDate":"2026-12-09T18:07:27.000+0000","closedDate":"2026-12-11T19:25:19.000+0000","totalEmails":6,"internalEmailsCount":5,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-10T21:17:54.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"luis.careaga@tipmexico.com","lastEmailCc":"man_careaga@hotmail.com","lastEmailSnippet":"Buenas tardes, Te confirmamos que tu solicitud de cambio de cuenta domiciliada ya fue atendida correctamente y el ajuste quedó aplicado conforme a lo solicitado. A partir de este momento, los cargos se realizarán con la información actualizada. Con esto, damos por cerrado el caso"},{"caseId":"500UZ00000v1Y3dYAE","caseNumber":"00065284","subject":"Auto en RENTIN DE RBA EDITORES MEXICO","status":"Cerrado","area":"ATC - INTERNO","tema":"X36","account":"RBA EDITORES MEXICO, S. de R.L. DE C.V.","suppliedEmail":"adolfo-rodriguez@rbamexico.com.mx","createdDate":"2026-11-10T19:24:41.000+0000","closedDate":"2026-12-11T22:40:32.000+0000","totalEmails":18,"internalEmailsCount":16,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-01T20:33:29.000+0000","lastEmailFrom":"luis.garcia@tipmexico.com","lastEmailTo":"alejandrina.sanchez@tipmexico.com; mantenimiento.vehicular@tipmexico.com","lastEmailCc":"marisol.monroy@tipmexico.com; yadira.salayes@tipmexico.com; laura.mercado@tipmexico.com; martin.mallares@tipmexico.com","lastEmailSnippet":"Hola equipo, Buen día. Respecto al caso de RBA Editores México relacionado con la regularización de la verificación vehicular de la unidad A380676, placas X84-BPG, quisiera consultar si cuentan con alguna actualización o comentario adicional sobre el seguimiento realizado. De no "},{"caseId":"500UZ00000vFOXRYA4","caseNumber":"00065863","subject":"Re: Confirmacion pagos CARSA","status":"Cerrado","area":"ATENCIÓN A CLIENTES","tema":"X3","account":"","suppliedEmail":"miroslava.parra@tipmexico.com","createdDate":"2026-11-18T16:18:40.000+0000","closedDate":"2026-12-11T22:41:48.000+0000","totalEmails":16,"internalEmailsCount":14,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-02T22:10:29.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"lizbeth.ramirez@tipmexico.com","lastEmailCc":"sergio.serrano@execon.mx; guillermo.llantada@tipmexico.com; karen.lechuga@tipmexico.com; virginia.salazar@tipmexico.com; jorge.guerra@tipmexico.com; miroslava.parra@tipmexico.com; rocio.esparza@execon.mx; arturo.binzha@tipmexico.com","lastEmailSnippet":"Estimados, buenas tardes. De acuerdo con las validaciones realizadas por las áreas de Cobranza y Tenencias, se confirmó que los pagos fueron aplicados correctamente, la cuenta se encuentra al corriente y la solicitud para que TIP gestione el pago del refrendo fue recibida y regis"},{"caseId":"500UZ00000vHibnYAC","caseNumber":"00066076","subject":null,"status":"Cancelado","area":"ATC - INTERNO","tema":"X46","account":"MARIA ELENA ECHEVARRIA BRINGAS","suppliedEmail":"echeva21@hotmail.com","createdDate":"2026-11-19T16:54:29.000+0000","closedDate":"2026-12-11T22:42:13.000+0000","totalEmails":2,"internalEmailsCount":1,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-11-19T17:01:44.000+0000","lastEmailFrom":"luis.garcia@tipmexico.com","lastEmailTo":"alejandrina.sanchez@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola Ale, Me ayudas a validar este caso por fa. Saludos. --------------- Mensaje original --------------- De: Luis Garcia [luis.garcia@tipmexico.com] Enviado: 19/11/2026 11:00 AM Para: echeva21@hotmail.com Asunto: Queja [ thread::BV82Pm6-fwmzHBeikVNtNT8:: ] Buenas tardes Elena Es"},{"caseId":"500UZ00000vTjyeYAC","caseNumber":"00066984","subject":null,"status":"Cancelado","area":"TERMINACIONES","tema":"X10","account":"MARIA ALEJANDRA BUSTOS FLEIZ","suppliedEmail":"alejandrabustosfleiz@gmail.com","createdDate":"2026-11-26T20:42:37.000+0000","closedDate":"2026-12-11T22:46:40.000+0000","totalEmails":4,"internalEmailsCount":3,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-11-30T17:37:09.000+0000","lastEmailFrom":"luis.garcia@tipmexico.com","lastEmailTo":"linda.gomez@tipmexico.com","lastEmailCc":"legal.postcontratos@tipmexico.com; frida.gomez@tipmexico.com; carlos.palafox@tipmexico.com; alejandrina.sanchez@tipmexico.com","lastEmailSnippet":"Buenos días equipo, Esperando se encuentres bien, me mantengo al pendiente de la información compartida con la cliente y brindarle seguimiento al ticket. Agradezco de su apoyo, Saludos. --------------- Mensaje original --------------- De: Linda Patricia Gomez Alonso [linda.gomez@"},{"caseId":"500UZ00000vYPZRYA4","caseNumber":"00067270","subject":null,"status":"Cerrado","area":"ATENCIÓN A CLIENTES","tema":"X3","account":"Publico General","suppliedEmail":"ybenitez@toyotamonterrey.com.mx","createdDate":"2026-11-30T16:29:33.000+0000","closedDate":"2026-12-11T22:54:46.000+0000","totalEmails":6,"internalEmailsCount":5,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-04T18:56:57.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"mauricio.vega@tipmexico.com","lastEmailCc":"facturas@tipmexico.com; victoria.solis@tipmexico.com","lastEmailSnippet":"Buenas tardes equipo, Esperando se encuentren bien, derivado la solicitud del cliente y seguimiento al caso. ¿Me podrían apoyar a confirmar si se ha realizado la cancelación del complemento de manera correcta? Agradezco de su apoyo, Saludos --------------- Mensaje original ------"},{"caseId":"500UZ00000vpLssYAE","caseNumber":"00068380","subject":"Arrendamiento","status":"Cerrado","area":"ATC - EXTERNO","tema":"X22","account":"","suppliedEmail":"yenny.gonzalez@merik.com","createdDate":"2026-12-10T19:41:27.000+0000","closedDate":"2026-12-11T23:25:48.000+0000","totalEmails":11,"internalEmailsCount":1,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-11T23:25:37.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"kenneth.vilchis@merik.com","lastEmailCc":"yenny.gonzalez@merik.com; supervisor.cc@tipmexico.com","lastEmailSnippet":"Buen día, Kenneth: Agradecemos tu confirmación. Nos complace saber que el inconveniente relacionado con la visualización de las unidades arrendadas en la plataforma ha quedado solucionado. Esperamos que la atención brindada haya sido de utilidad. Con base en tu confirmación, proc"},{"caseId":"500UZ00000vpMorYAE","caseNumber":"00068364","subject":null,"status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X122","account":"","suppliedEmail":"liz.dav.uaz@gmail.com","createdDate":"2026-12-10T17:47:15.000+0000","closedDate":"2026-12-14T17:21:43.000+0000","totalEmails":6,"internalEmailsCount":2,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo recibido de área interna sin aviso/resolución al cliente","lastEmailDate":"2026-12-14T15:28:40.000+0000","lastEmailFrom":"valeria.mondragon@tipmexico.com","lastEmailTo":"contactcenter@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola, equipo. ¡Buen día! Les comento que la respuesta del cliente ya quedó debidamente registrada en nuestro sistema. Muchas gracias por su apoyo. ¡Saludos! [A red and white logo Description automatically generated] Valeria Mondragon Analista de Atencion a Clientes. T: 55 5093 72"},{"caseId":"500UZ00000vk4W1YAI","caseNumber":"00067912","subject":"RE: Polizas de seguro de ONGUARDIAS Y ESTRATEGIAS, S.A. DE C.V.","status":"Cerrado","area":"SEGUROS","tema":"X4","account":"","suppliedEmail":"karen.lechuga@tipmexico.com","createdDate":"2026-12-07T19:43:13.000+0000","closedDate":"2026-12-14T23:03:52.000+0000","totalEmails":10,"internalEmailsCount":10,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-14T23:03:44.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"auxiliar.inventarios@onpmexico.com","lastEmailCc":"karen.lechuga@tipmexico.com; ricardo.cruz@tipmexico.com; atencion.seguros@tipmexico.com; gisell.trujillo@tipmexico.com; laura.mercado@tipmexico.com; alexis.acosta@tipmexico.com; alejandrina.sanchez@tipmexico.com; ruben.rodriguez@tipmexico.com; supervisor.cc@tipmexico.com","lastEmailSnippet":"Buenas tardes, Fernando: Agradecemos su confirmación y nos complace saber que la información proporcionada fue de utilidad. Derivado de que las pólizas de seguro vigentes ya fueron compartidas, procederemos con el cierre de su caso. Si requieres apoyo nuevamente, con gusto podrem"},{"caseId":"500UZ00000vrK32YAE","caseNumber":"00068497","subject":null,"status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X123","account":"MICROANALISIS DE OCCIDENTE, S.C.","suppliedEmail":"atencion.clientes@microanalisisdeoccidente.com","createdDate":"2026-12-11T21:53:05.000+0000","closedDate":"2026-12-14T23:55:19.000+0000","totalEmails":3,"internalEmailsCount":2,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo recibido de área interna sin aviso/resolución al cliente","lastEmailDate":"2026-12-14T20:49:21.000+0000","lastEmailFrom":"valeria.mondragon@tipmexico.com","lastEmailTo":"contactcenter@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola, buen día, equipo. Espero que se encuentren muy bien. Les confirmo que la respuesta del cliente ya quedó debidamente registrada en nuestro sistema. ¡Muchas gracias! Saludos cordiales. [A red and white logo Description automatically generated] Valeria Mondragon Analista de At"},{"caseId":"500UZ00000vu61wYAA","caseNumber":"00068530","subject":"Re: Recordatorio: elige cómo gestionar el pago de tu Tenencia/Refrendo 2027 | CESAR ALBERTO MORENO CERVANTES","status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X123","account":"CESAR ALBERTO MORENO CERVANTES","suppliedEmail":"morcer83@hotmail.com","createdDate":"2026-12-14T12:17:38.000+0000","closedDate":"2026-12-15T14:50:55.000+0000","totalEmails":4,"internalEmailsCount":2,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo recibido de área interna sin aviso/resolución al cliente","lastEmailDate":"2026-12-14T21:10:50.000+0000","lastEmailFrom":"valeria.mondragon@tipmexico.com","lastEmailTo":"contactcenter@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola, buen día, equipo. Espero que se encuentren muy bien. Les confirmo que la respuesta del cliente ya quedó debidamente registrada en nuestro sistema. ¡Muchas gracias! Saludos cordiales. [A red and white logo Description automatically generated] Valeria Mondragon Analista de At"},{"caseId":"500UZ00000vusGwYAI","caseNumber":"00068597","subject":null,"status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X122","account":"DRAMA MAYA, S.A. DE C.V.","suppliedEmail":"betosana2@hotmail.com","createdDate":"2026-12-14T18:13:19.000+0000","closedDate":"2026-12-15T15:21:00.000+0000","totalEmails":5,"internalEmailsCount":2,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo recibido de área interna sin aviso/resolución al cliente","lastEmailDate":"2026-12-14T22:50:58.000+0000","lastEmailFrom":"valeria.mondragon@tipmexico.com","lastEmailTo":"contactcenter@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola, buena tarde, equipo. Espero que se encuentren muy bien. Les confirmo que la respuesta del cliente ya quedó debidamente registrada y confirmada en nuestro sistema. Agradezco mucho su atención y apoyo. ¡Saludos cordiales! [A red and white logo Description automatically genera"},{"caseId":"500UZ00000vuzoGYAQ","caseNumber":"00068615","subject":"SOLICITUD URGENTE: Unidad BYD King B382236 sin respuesta en agencia (OT-261203-391) - Solicitud de auto sustituto o bonificación","status":"Cancelado","area":"MANTENIMIENTO","tema":"X56","account":"","suppliedEmail":"arthurocampos@gmail.com","createdDate":"2026-12-14T19:04:53.000+0000","closedDate":"2026-12-15T20:53:50.000+0000","totalEmails":1,"internalEmailsCount":1,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo fue del cliente (sin respuesta tras gestión interna)","lastEmailDate":"2026-12-14T19:04:21.000+0000","lastEmailFrom":"arthurocampos@gmail.com","lastEmailTo":"yazmin.lugo@tipmexico.com; mantenimiento.vehicular@tipmexico.com; jorge.ortiz@tipmexico.com; mantenimientovehiculos@tipmexico.com; esther.chavez@tipmexico.com; contactcenter@tipmexico.com; entregasbitcar@bitcar.mx; ken.charles@tipmexico.com; martin.mallares@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Estimado equipo de BitCar / TIP México, Por medio de la presente envío esta solicitud con carácter de URGENTE respecto a mi unidad BYD King 2025 (Número Económico: B382236, Placas: 96F282, VIN: LC0C76C40S0015505, Cliente #44113986), la cual ingresó a la agencia BYD Constituyentes"},{"caseId":"500UZ00000vpRWsYAM","caseNumber":"00068392","subject":"Seguro adriana duarte cliente #44272342","status":"Cerrado","area":"ATENCIÓN A CLIENTES","tema":"X3","account":"","suppliedEmail":"adrianaduarte00@gmail.com","createdDate":"2026-12-10T20:45:15.000+0000","closedDate":"2026-12-15T21:20:03.000+0000","totalEmails":15,"internalEmailsCount":9,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-15T21:19:15.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"adrianaduarte00@gmail.com","lastEmailCc":"facturacion@tipmexico.com; cristopher.zamora@tipmexico.com; ricardo.cruz@tipmexico.com; atencion.seguros@tipmexico.com","lastEmailSnippet":"Buenas tardes, Adriana: En seguimiento a su solicitud de aclaración sobre el cargo de $246.44 más IVA, le informamos que hemos realizado las validaciones correspondientes con nuestra área de Seguros. Derivado de esta revisión, confirmamos que el cargo corresponde al Seguro Person"},{"caseId":"500UZ00000vwntxYAA","caseNumber":"00068808","subject":null,"status":"Cerrado","area":"COBRANZA","tema":"X2","account":"LILIANA TIRADO NAVARRO","suppliedEmail":"assermanteq@gmail.com","createdDate":"2026-12-15T19:33:04.000+0000","closedDate":"2026-12-15T22:10:06.000+0000","totalEmails":5,"internalEmailsCount":4,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-15T22:09:14.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"jacqueline.reyes@tipmexico.com","lastEmailCc":"hugo.zuppa@tipmexico.com","lastEmailSnippet":"Buenas tardes Jacqueline, Le informamos que su solicitud ha sido atendida de manera satisfactoria referente al cobro domiciliado de tu ultima factura. Esperamos que la atención brindada haya sido de utilidad. Con base en lo revisado, daremos por concluido el caso, quedando atento"},{"caseId":"500UZ00000vv2ieYAA","caseNumber":"00068628","subject":null,"status":"Cerrado","area":"MANTENIMIENTO","tema":"X6","account":"NATURA DISTRIBUIDORA DE MEXICO, S.A. DE C.V.","suppliedEmail":"claudia.torres.romero@natura.net","createdDate":"2026-12-14T19:54:31.000+0000","closedDate":"2026-12-17T00:19:39.000+0000","totalEmails":1,"internalEmailsCount":1,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-14T19:59:09.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"martin.mallares@tipmexico.com; citas1@tipmexico.com; citas2@tipmexico.com; omar.cardenas@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Buenas tardes equipo de citas, Esperando se encuentren bien, solicito de su apoyo para la asignación de cita para el ticket: 86113. El cliente tuvo una falla mecánica el día sábado 12/12/2026 y llevo la unidad a la agencia. Por lo que solicito de su apoyo a la gestion del servici"},{"caseId":"500UZ00000vv2JlYAI","caseNumber":"00068637","subject":null,"status":"Cerrado","area":"MANTENIMIENTO","tema":"X6","account":"INDUSTRIAL RUBBER, S.A. DE C.V.","suppliedEmail":"ajuarez@industrialrubber.mx","createdDate":"2026-12-14T20:29:59.000+0000","closedDate":"2026-12-17T00:23:24.000+0000","totalEmails":2,"internalEmailsCount":2,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-14T20:35:34.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"citas1@tipmexico.com; citas2@tipmexico.com; martin.mallares@tipmexico.com; omar.cardenas@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Buenas tardes equipo de citas, Solicito de su apoyo para la asignación de cita y analista de mantenimiento de este ticket: 86117. El cliente llevo la unidad sin haber generado ticket con anticipación por lo que requiere la atención para el pago del servicio con la agencia. Datos "},{"caseId":"500UZ00000vwCTaYAM","caseNumber":"00068692","subject":null,"status":"Cerrado","area":"MANTENIMIENTO","tema":"X6","account":"KRONES MEX, S.A. DE C.V.","suppliedEmail":"juan.jimenez@krones.mx","createdDate":"2026-12-15T16:02:42.000+0000","closedDate":"2026-12-17T00:39:28.000+0000","totalEmails":1,"internalEmailsCount":1,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-15T16:09:54.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"martin.mallares@tipmexico.com; citas1@tipmexico.com; citas2@tipmexico.com; omar.cardenas@tipmexico.com","lastEmailCc":"","lastEmailSnippet":"Hola equipo, Solicito de su apoyo para la asignación de un analista con este ticket: 86183, ya que la unidad ya se encuentra en agencia. Sin embargo, es un tome correctivo por sobrecalentamiento de la unidad. NISSAN KICKS EXCLUSIVE E-POWER 24 2024 MNTFP5CPXR6010615 A385506 Agrade"},{"caseId":"500UZ00000vwDc5YAE","caseNumber":"00068679","subject":null,"status":"Cerrado","area":"MANTENIMIENTO","tema":"X56","account":"FORMEL D MEXICO, S. DE R.L. DE C.V.","suppliedEmail":"elena.morales@formeld.com","createdDate":"2026-12-15T14:44:02.000+0000","closedDate":"2026-12-17T02:31:07.000+0000","totalEmails":3,"internalEmailsCount":3,"commentsCount":0,"esTenencia":false,"categoria":"Operativo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-15T18:32:59.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"jorge.gonzalez@tipmexico.com","lastEmailCc":"yadira.salayes@tipmexico.com","lastEmailSnippet":"Buena tarde Jorge, En seguimiento a la cita, ¿La unidad ya salió de agencia o el día de hoy le están generando el servicio? Esto con la finalidad de evitar que la cliente exprese que no se le ha brindado el seguimiento y poder comunicarme con ella, por favor. Quedo al pendiente a"},{"caseId":"500UZ00000vpz3vYAA","caseNumber":"00068419","subject":"RE: Recordatorio: elige cómo gestionar el pago de tu Tenencia/Refrendo 2027 | INGENIO CONSTANCIA, S.A. DE C.V.","status":"Cerrado","area":"TRÁMITES GESTORIAS","tema":"X123","account":"","suppliedEmail":"gloriar@bsm.com.mx","createdDate":"2026-12-10T23:40:10.000+0000","closedDate":"2026-12-17T05:55:55.000+0000","totalEmails":5,"internalEmailsCount":5,"commentsCount":0,"esTenencia":true,"categoria":"Tenencias / Refrendo","motivo":"Último correo enviado a área interna sin respuesta antes del cierre","lastEmailDate":"2026-12-17T05:55:40.000+0000","lastEmailFrom":"contactcenter@tipmexico.com","lastEmailTo":"mabeli.macias@tipmexico.com","lastEmailCc":"karen.flores@tipmexico.com; coordinacion.kam@tipmexico.com; cinthya.herrera@tipmexico.com","lastEmailSnippet":"Hola Mabeli, buen día. Al revisar la razón social INGENIO CONSTANCIA, a la que se envió este recordatorio, identificamos que aún no se ha registrado una respuesta en el portal. Si ya cuentan con la decisión del cliente, les agradeceremos que la registren en el portal para evitar "}]};
+    const SF_INST = 'https://tipmexico.my.salesforce.com';
+
+    function fmtCdmx(iso) {
+      if (!iso) return '—';
+      try {
+        return new Intl.DateTimeFormat('es-MX', {
+          timeZone: 'America/Mexico_City',
+          year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit', hour12: false
+        }).format(new Date(iso));
+      } catch { return iso; }
+    }
+
+    function el(tag, cls, text) {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text !== undefined && text !== null) n.textContent = text;
+      return n;
+    }
+
+    document.getElementById('metaSubtitle').textContent =
+      'Corte en vivo: ' + fmtCdmx(DATA.summary.fetchedAt) +
+      ' CDMX · Ventana: últimos 14 días · Casos abiertos totales en org: ' + DATA.summary.liveOpenCases;
+
+    // Tabs
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.section-view').forEach(s => s.classList.toggle('active', s.id === 'tab-' + tabId));
+    }
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+    // Modal seguro
+    const modal = document.getElementById('detailModal');
+    function closeModal() { modal.classList.remove('open'); }
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+    document.getElementById('modalCloseFootBtn').addEventListener('click', closeModal);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+    function addDetailBox(grid, label, value) {
+      const box = el('div', 'detail-box');
+      box.appendChild(el('div', 'detail-label', label));
+      box.appendChild(el('div', 'detail-val', value || '—'));
+      grid.appendChild(box);
+    }
+
+    function openRep1Modal(r) {
+      document.getElementById('modalTitle').textContent = 'Caso ' + r.caseNumber + ' · Copia a cliente con internas';
+      document.getElementById('modalSubtitle').textContent = r.origenCopia + ' · ' + fmtCdmx(r.messageDate) + ' CDMX';
+      document.getElementById('modalSfLink').href = SF_INST + '/' + r.caseId;
+
+      const body = document.getElementById('modalBody');
+      body.textContent = '';
+
+      const grid = el('div', 'detail-grid');
+      addDetailBox(grid, 'Origen de la copia', r.origenCopia);
+      addDetailBox(grid, 'Área TA / Estado', (r.area || 'Sin área') + ' · ' + r.status);
+      addDetailBox(grid, 'Cuenta / Solicitante', (r.account || 'Sin cuenta') + ' (' + (r.suppliedEmail || '—') + ')');
+      addDetailBox(grid, 'Asunto del correo', r.emailSubject || r.caseSubject);
+      body.appendChild(grid);
+
+      const recips = el('div', 'detail-grid');
+      addDetailBox(recips, 'Internos (@tipmexico.com)', r.internals.join(', '));
+      addDetailBox(recips, 'Cliente externo en To', r.externalsInTo.join(', ') || 'Ninguno');
+      addDetailBox(recips, 'Cliente externo en CC', r.externalsInCc.join(', ') || 'Ninguno');
+      body.appendChild(recips);
+
+      body.appendChild(el('div', 'detail-label', 'Extracto del correo enviado'));
+      body.appendChild(el('div', 'mail-body-box', r.snippet || '(Sin texto disponible)'));
+      modal.classList.add('open');
+    }
+
+    function openRep2Modal(r) {
+      document.getElementById('modalTitle').textContent = 'Caso ' + r.caseNumber + ' · ' + r.categoria;
+      document.getElementById('modalSubtitle').textContent = r.status + ' · Cierre: ' + fmtCdmx(r.closedDate) + ' CDMX';
+      document.getElementById('modalSfLink').href = SF_INST + '/' + r.caseId;
+
+      const body = document.getElementById('modalBody');
+      body.textContent = '';
+
+      const grid = el('div', 'detail-grid');
+      addDetailBox(grid, 'Motivo detectado', r.motivo);
+      addDetailBox(grid, 'Área TA / Tema', (r.area || 'Sin área') + ' · ' + (r.tema || '—'));
+      addDetailBox(grid, 'Cuenta / Solicitante', (r.account || 'Sin cuenta') + ' (' + (r.suppliedEmail || '—') + ')');
+      addDetailBox(grid, 'Actividad registrada', r.totalEmails + ' correos (' + r.internalEmailsCount + ' internos) · ' + r.commentsCount + ' comentarios');
+      body.appendChild(grid);
+
+      const lastGrid = el('div', 'detail-grid');
+      addDetailBox(lastGrid, 'Último correo (fecha)', fmtCdmx(r.lastEmailDate));
+      addDetailBox(lastGrid, 'De', r.lastEmailFrom || '—');
+      addDetailBox(lastGrid, 'Para / CC', (r.lastEmailTo || '—') + (r.lastEmailCc ? ' | CC: ' + r.lastEmailCc : ''));
+      body.appendChild(lastGrid);
+
+      body.appendChild(el('div', 'detail-label', 'Asunto y último extracto antes del cierre'));
+      body.appendChild(el('div', 'mail-body-box', 'Asunto: ' + (r.subject || '(Sin asunto)') + '\n\n' + (r.lastEmailSnippet || '(Sin texto)')));
+      modal.classList.add('open');
+    }
+
+    // KPIs
+    const kpis = [
+      { label: 'Copia agregada por Luis (internas)', val: DATA.summary.rep1LuisAgrego, meta: DATA.summary.rep1LuisAgregoCases + ' casos · +' + DATA.summary.rep1Heredado + ' Reply All heredados', cls: 'naranja' },
+      { label: 'Cierres anticipados operativos', val: DATA.summary.rep2Operativos, meta: 'Sin Tenencias · críticos para coaching', cls: 'amarillo' },
+      { label: 'Cierres Tenencias / Refrendo', val: DATA.summary.rep2Tenencias, meta: 'Categoría separada (sin afectación)', cls: '' },
+      { label: 'Cerrados vs. Cancelados (total ' + DATA.summary.rep2TotalCases + ')', val: (DATA.summary.rep2ByStatus.Cerrado || 0) + '/' + (DATA.summary.rep2ByStatus.Cancelado || 0), meta: 'De ' + DATA.summary.closedCasesCount + ' cerrados · ' + DATA.summary.excludedHandledByInternal + ' excluidos (atendió TIP)', cls: 'oscuro' }
+    ];
+    const kpiGrid = document.getElementById('kpiGrid');
+    kpis.forEach(k => {
+      const card = el('div', 'kpi-card ' + k.cls);
+      card.appendChild(el('div', 'kpi-label', k.label));
+      card.appendChild(el('div', 'kpi-val font-momo', String(k.val)));
+      card.appendChild(el('div', 'kpi-meta', k.meta));
+      kpiGrid.appendChild(card);
+    });
+
+    // Desglose
+    const bm = document.getElementById('breakdownMotivos');
+    Object.entries(DATA.summary.rep2OperativosByMotivo || {}).forEach(([k, v]) => {
+      const row = el('div', 'stat-row');
+      row.appendChild(el('span', '', k + ' (Operativos)'));
+      row.appendChild(el('strong', '', v + ' casos'));
+      bm.appendChild(row);
+    });
+    const rowTen = el('div', 'stat-row');
+    rowTen.appendChild(el('span', '', 'Tenencias / Refrendo (categoría separada)'));
+    rowTen.appendChild(el('strong', '', DATA.summary.rep2Tenencias + ' casos'));
+    bm.appendChild(rowTen);
+
+    const kf = document.getElementById('keyFindings');
+    [
+      'Universo analizado de Luis Garcia: ' + DATA.summary.recentCasesCount + ' casos recientes y ' + DATA.summary.closedCasesCount + ' cerrados/cancelados (últimos 14 días).',
+      'Reporte 1: de 35 correos mixtos, solo ' + DATA.summary.rep1LuisAgrego + ' fueron agregados por Luis; los otros ' + DATA.summary.rep1Heredado + ' venían heredados de Reply All.',
+      'Reporte 2: ' + DATA.summary.rep2Operativos + ' cierres operativos críticos (7 sin respuesta al cliente, 28 esperando área interna y 20 sin aviso final) + ' + DATA.summary.rep2Tenencias + ' de Tenencias.'
+    ].forEach(txt => {
+      const p = el('div', 'stat-row');
+      p.appendChild(el('span', '', txt));
+      kf.appendChild(p);
+    });
+
+    // Tab Acciones (Miriam)
+    const actionsGrid = document.getElementById('actionsGrid');
+    const luisAddedList = DATA.rep1.filter(r => r.origenCopia === 'Iniciado / agregado por Luis');
+    const opSinCliente = DATA.rep2.filter(r => !r.esTenencia && r.motivo.includes('del cliente'));
+    const opSinInterna = DATA.rep2.filter(r => !r.esTenencia && r.motivo.includes('sin respuesta antes'));
+    const opSinAviso = DATA.rep2.filter(r => !r.esTenencia && r.motivo.includes('sin aviso'));
+
+    function addActionCard(cls, badgeTxt, badgeCls, title, desc, items, onChipClick) {
+      const card = el('div', 'action-card ' + cls);
+      card.appendChild(el('span', 'badge ' + badgeCls, badgeTxt));
+      card.appendChild(el('div', 'action-title', title));
+      card.appendChild(el('div', 'action-desc', desc));
+      const chips = el('div', 'chip-list');
+      items.slice(0, 15).forEach(it => {
+        const chip = el('button', 'case-chip', it.caseNumber);
+        chip.addEventListener('click', () => onChipClick(it));
+        chips.appendChild(chip);
+      });
+      if (items.length > 15) chips.appendChild(el('span', 'badge badge-gray', '+' + (items.length - 15) + ' más en tabla'));
+      card.appendChild(chips);
+      actionsGrid.appendChild(card);
+    }
+
+    addActionCard(
+      '', 'Prioridad 1 · Coaching inmediato', 'badge-red',
+      '1. Dejar de incluir al cliente al escalar a internas (' + luisAddedList.length + ' casos)',
+      'Acción para Miriam: revisar estos ' + luisAddedList.length + ' folios donde Luis agregó directamente al cliente junto con @tipmexico.com. Reforzar regla: abrir correo aparte para áreas internas y quitar al cliente si viene heredado de Reply All.',
+      luisAddedList, openRep1Modal
+    );
+
+    addActionCard(
+      '', 'Prioridad 1 · Reapertura / seguimiento', 'badge-red',
+      '2. Clientes que respondieron y quedaron sin atención (' + opSinCliente.length + ' operativos)',
+      'Acción para Miriam: validar si requieren reapertura hoy. Incluye 00067609 y 00067582 (cliente respondió después del cierre en el mismo hilo) y 00068615 (cancelado con 2 duplicados sin respuesta).',
+      opSinCliente, openRep2Modal
+    );
+
+    addActionCard(
+      'amarillo', 'Prioridad 2 · Control de cierres', 'badge-amber',
+      '3. Casos cerrados esperando respuesta de área interna (' + opSinInterna.length + ' operativos)',
+      'Acción para Miriam: auditar por qué se cerró antes de recibir respuesta de @tipmexico.com. Exigir estatus "Escalado" hasta tener resolución.',
+      opSinInterna, openRep2Modal
+    );
+
+    addActionCard(
+      'celeste', 'Prioridad 3 · Cierre formal', 'badge-blue',
+      '4. Área interna respondió, pero faltó aviso al cliente (' + opSinAviso.length + ' operativos)',
+      'Acción para Miriam: recordar que la respuesta interna no cierra el ticket; siempre enviar correo de resolución al cliente antes de pasar a Cerrado.',
+      opSinAviso, openRep2Modal
+    );
+
+    document.getElementById('copyFeedbackBtn').addEventListener('click', () => {
+      const txt = [
+        'Checklist 1-a-1 Luis Gerardo (últimos 14 días):',
+        '1. Copias con internas: ' + luisAddedList.length + ' casos donde agregaste cliente + @tipmexico.com (' + luisAddedList.map(x => x.caseNumber).join(', ') + '). Regla: correo interno siempre separado.',
+        '2. Cierres sin respuesta al cliente (' + opSinCliente.length + '): ' + opSinCliente.map(x => x.caseNumber).join(', ') + '.',
+        '3. Cierres esperando área interna (' + opSinInterna.length + '): no cerrar hasta recibir respuesta.',
+        '4. Cierres sin aviso final al cliente (' + opSinAviso.length + '): confirmar resolución al cliente antes de cerrar.'
+      ].join('\n');
+      navigator.clipboard.writeText(txt).then(() => {
+        const b = document.getElementById('copyFeedbackBtn');
+        b.textContent = 'Guion copiado';
+        setTimeout(() => { b.textContent = 'Copiar guion 1-a-1'; }, 2000);
+      });
+    });
+
+    // Render Reporte 1 (compacto)
+    function renderRep1() {
+      const q = document.getElementById('searchRep1').value.toLowerCase();
+      const orig = document.getElementById('filterRep1Origin').value;
+      const pos = document.getElementById('filterRep1Pos').value;
+      const tbody = document.getElementById('tbodyRep1');
+      tbody.textContent = '';
+
+      const rows = DATA.rep1.filter(r => {
+        if (orig && r.origenCopia !== orig) return false;
+        if (pos === 'cc' && r.externalsInCc.length === 0) return false;
+        if (pos === 'to' && r.externalsInTo.length === 0) return false;
+        if (!q) return true;
+        return [r.caseNumber, r.origenCopia, r.emailSubject, r.caseSubject, r.area, r.internals.join(' '), r.externalsInTo.join(' '), r.externalsInCc.join(' ')]
+          .join(' ').toLowerCase().includes(q);
+      });
+
+      rows.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.addEventListener('click', () => openRep1Modal(r));
+
+        const tdCase = document.createElement('td');
+        tdCase.appendChild(el('span', 'case-link', r.caseNumber));
+        tr.appendChild(tdCase);
+
+        const tdOrig = document.createElement('td');
+        const isLuis = r.origenCopia === 'Iniciado / agregado por Luis';
+        tdOrig.appendChild(el('span', 'badge ' + (isLuis ? 'badge-red' : 'badge-gray'), isLuis ? 'Agregado por Luis' : 'Heredado (Reply All)'));
+        tr.appendChild(tdOrig);
+
+        tr.appendChild(el('td', '', fmtCdmx(r.messageDate)));
+        tr.appendChild(el('td', 'truncate-cell', r.emailSubject || r.caseSubject || '—'));
+        tr.appendChild(el('td', 'truncate-cell', r.internals.length + ' int · ' + (r.externalsInTo.length + r.externalsInCc.length) + ' ext (' + (r.externalsInCc.length ? 'CC' : 'To') + ')'));
+
+        const tdBtn = document.createElement('td');
+        const btn = el('button', 'btn-detail', 'Ver detalle');
+        btn.addEventListener('click', e => { e.stopPropagation(); openRep1Modal(r); });
+        tdBtn.appendChild(btn);
+        tr.appendChild(tdBtn);
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Render Reporte 2 (compacto)
+    function renderRep2() {
+      const q = document.getElementById('searchRep2').value.toLowerCase();
+      const cat = document.getElementById('filterRep2Cat').value;
+      const st = document.getElementById('filterRep2Status').value;
+      const mot = document.getElementById('filterRep2Motivo').value;
+      const tbody = document.getElementById('tbodyRep2');
+      tbody.textContent = '';
+
+      const rows = DATA.rep2.filter(r => {
+        if (cat && r.categoria !== cat) return false;
+        if (st && r.status !== st) return false;
+        if (mot && r.motivo !== mot) return false;
+        if (!q) return true;
+        return [r.caseNumber, r.categoria, r.subject, r.area, r.account, r.suppliedEmail, r.motivo]
+          .join(' ').toLowerCase().includes(q);
+      });
+
+      rows.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.addEventListener('click', () => openRep2Modal(r));
+
+        const tdCase = document.createElement('td');
+        tdCase.appendChild(el('span', 'case-link', r.caseNumber));
+        tr.appendChild(tdCase);
+
+        const tdCat = document.createElement('td');
+        tdCat.appendChild(el('span', 'badge ' + (r.esTenencia ? 'badge-blue' : 'badge-red'), r.categoria));
+        tr.appendChild(tdCat);
+
+        const tdSt = document.createElement('td');
+        tdSt.appendChild(el('span', 'badge ' + (r.status === 'Cancelado' ? 'badge-gray' : 'badge-amber'), r.status));
+        tr.appendChild(tdSt);
+
+        tr.appendChild(el('td', '', fmtCdmx(r.closedDate)));
+        tr.appendChild(el('td', 'truncate-cell', r.motivo));
+
+        const tdBtn = document.createElement('td');
+        const btn = el('button', 'btn-detail', 'Ver detalle');
+        btn.addEventListener('click', e => { e.stopPropagation(); openRep2Modal(r); });
+        tdBtn.appendChild(btn);
+        tr.appendChild(tdBtn);
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function downloadCsv(filename, headers, rows) {
+      const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const csv = [headers.map(esc).join(','), ...rows.map(r => r.map(esc).join(','))].join('\r\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+
+    document.getElementById('exportRep1').addEventListener('click', () => {
+      downloadCsv('luis-garcia-clientes-en-copia.csv',
+        ['Caso', 'OrigenCopia', 'Fecha', 'Asunto', 'Internos', 'Externos To', 'Externos CC', 'Extracto'],
+        DATA.rep1.map(r => [r.caseNumber, r.origenCopia, fmtCdmx(r.messageDate), r.emailSubject, r.internals.join('; '), r.externalsInTo.join('; '), r.externalsInCc.join('; '), r.snippet])
+      );
+    });
+
+    document.getElementById('exportRep2').addEventListener('click', () => {
+      downloadCsv('luis-garcia-cierres-sin-resolucion.csv',
+        ['Caso', 'Categoria', 'Estado', 'AreaTA', 'Cierre', 'Motivo', 'UltimoCorreoFecha', 'UltimoDe', 'UltimoPara', 'Extracto'],
+        DATA.rep2.map(r => [r.caseNumber, r.categoria, r.status, r.area, fmtCdmx(r.closedDate), r.motivo, fmtCdmx(r.lastEmailDate), r.lastEmailFrom, r.lastEmailTo, r.lastEmailSnippet])
+      );
+    });
+
+    ['searchRep1', 'filterRep1Origin', 'filterRep1Pos'].forEach(id => document.getElementById(id).addEventListener('input', renderRep1));
+    ['searchRep2', 'filterRep2Cat', 'filterRep2Status', 'filterRep2Motivo'].forEach(id => document.getElementById(id).addEventListener('input', renderRep2));
+
+    renderRep1();
+    renderRep2();
+  </script>
+</body>
+</html>
