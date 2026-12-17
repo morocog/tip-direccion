@@ -326,8 +326,8 @@
       <nav class="nav-tabs">
         <button class="tab-btn active" data-tab="resumen">Resumen</button>
         <button class="tab-btn" data-tab="focos">Focos de acción</button>
-        <button class="tab-btn" data-tab="rep1">1. Copias a clientes</button>
-        <button class="tab-btn" data-tab="rep2">2. Cierres sin resolución</button>
+        <button class="tab-btn" data-tab="rep1">Copias a clientes</button>
+        <button class="tab-btn" data-tab="rep2">Cierres sin resolución</button>
       </nav>
     </div>
   </header>
@@ -357,13 +357,13 @@
             <thead>
               <tr>
                 <th>Agente</th>
-                <th>Cerrados</th>
-                <th>Copia agregada (R1)</th>
-                <th>Reply All (R1)</th>
-                <th>Cierres operativos (R2)</th>
-                <th>% Omisión</th>
-                <th>Tenencias (R2)</th>
-                <th>Excluidos (TIP)</th>
+                <th>Cerrados (14 días)</th>
+                <th>Copia agregada</th>
+                <th>Reply All heredado</th>
+                <th>Op. sin resolución</th>
+                <th>% Sin resolución</th>
+                <th>Tenencias / Refrendo</th>
+                <th>Excluidos (atendió TIP)</th>
                 <th>Delegar</th>
               </tr>
             </thead>
@@ -390,8 +390,8 @@
       <div class="panel">
         <div class="panel-header">
           <div>
-            <h2 class="panel-title">Reporte 1 · Clientes en copia al escribir a áreas internas</h2>
-            <div class="brand-sub" style="color:var(--texto-sec)">Haz clic en cualquier fila para abrir el modal visual y copiar datos en 1 clic.</div>
+            <h2 class="panel-title">Copias a clientes al escribir a áreas internas</h2>
+            <div class="brand-sub" style="color:var(--texto-sec)">Haz clic en cualquier fila para abrir el detalle del correo y copiar datos en 1 clic.</div>
           </div>
           <button class="btn-export" id="exportRep1">Exportar CSV</button>
         </div>
@@ -403,9 +403,9 @@
             <option value="Heredado de correo previo (Reply All)">Solo heredado (Reply All)</option>
           </select>
           <select class="filter-select" id="filterRep1Pos">
-            <option value="">Cliente en To o CC</option>
-            <option value="cc">Solo en CC</option>
-            <option value="to">Solo en To</option>
+            <option value="">Cliente en Para (To) o CC</option>
+            <option value="cc">Solo en Copia (CC)</option>
+            <option value="to">Solo en Para (To)</option>
           </select>
         </div>
         <div class="table-wrap">
@@ -431,7 +431,7 @@
       <div class="panel">
         <div class="panel-header">
           <div>
-            <h2 class="panel-title">Reporte 2 · Casos cerrados o cancelados sin resolución</h2>
+            <h2 class="panel-title">Casos cerrados o cancelados sin resolución</h2>
             <div class="brand-sub" style="color:var(--texto-sec)">Haz clic en cualquier fila para ver la línea de tiempo y copiar datos en 1 clic.</div>
           </div>
           <button class="btn-export" id="exportRep2">Exportar CSV</button>
@@ -541,15 +541,28 @@
 
     function copyField(label, value) {
       if (!value || value === '-' || value === 'Ninguno') return;
-      navigator.clipboard.writeText(value).then(() => {
-        showToast('Copiado ' + label + ': ' + (value.length > 42 ? value.slice(0, 42) + '...' : value));
-      });
+      const done = () => showToast('Copiado ' + label + ': ' + (value.length > 42 ? value.slice(0, 42) + '...' : value));
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(done).catch(() => fallbackCopy(value, done));
+      } else {
+        fallbackCopy(value, done);
+      }
+    }
+    function fallbackCopy(text, onOk) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); onOk(); } catch {}
+      document.body.removeChild(ta);
     }
 
     function updateSubtitle() {
       document.getElementById('metaSubtitle').textContent =
         'Corte: ' + fmtCdmx(PAYLOAD.meta.fetchedAt) +
-        ' CDMX · Ventana activa: últimos ' + windowDays + ' días · Casos abiertos org: ' + PAYLOAD.meta.liveOpenCases;
+        ' CDMX · Ventana activa: últimos ' + windowDays + ' días · Casos abiertos en Salesforce: ' + PAYLOAD.meta.liveOpenCases;
     }
 
     const agentSelect = document.getElementById('agentSelector');
@@ -588,9 +601,9 @@
     }
 
     function openRep1Modal(r) {
-      document.getElementById('modalTitle').textContent = 'Caso ' + r.caseNumber + ' · ' + r.ownerName;
-      document.getElementById('modalSubtitle').textContent = r.origenCopia + ' · ' + fmtCdmx(r.messageDate) + ' CDMX';
-      document.getElementById('modalSfLink').href = SF_INST + '/' + r.caseId;
+      document.getElementById('modalTitle').textContent = 'Caso ' + (r.caseNumber || '-') + ' · ' + (r.ownerName || '');
+      document.getElementById('modalSubtitle').textContent = (r.origenCopia || '') + ' · ' + fmtCdmx(r.messageDate) + ' CDMX';
+      document.getElementById('modalSfLink').href = r.caseId ? (SF_INST + '/' + r.caseId) : SF_INST;
 
       const body = document.getElementById('modalBody');
       body.textContent = '';
@@ -598,7 +611,7 @@
       const isAg = r.origenCopia === 'Iniciado / agregado por agente';
       const grid = el('div', 'detail-grid');
       addCopyBox(grid, 'Folio del caso', r.caseNumber, 'celeste', 'folio');
-      addCopyBox(grid, 'Origen / Área TA', r.origenCopia + ' · ' + (r.area || 'Sin área'), isAg ? 'naranja' : 'amarillo', null);
+      addCopyBox(grid, 'Origen / Área asignada', (r.origenCopia || '-') + ' · ' + (r.area || 'Sin área'), isAg ? 'naranja' : 'amarillo', 'origen y área');
       addCopyBox(grid, 'Cliente / Cuenta', (r.account || 'Sin cuenta') + ' (' + (r.suppliedEmail || '-') + ')', '', 'correo solicitante');
       body.appendChild(grid);
 
@@ -607,10 +620,13 @@
       addCopyBox(subjGrid, 'Asunto del correo', subjClean, 'amarillo', 'asunto del correo');
       body.appendChild(subjGrid);
 
+      const internals = r.internals || [];
+      const extTo = r.externalsInTo || [];
+      const extCc = r.externalsInCc || [];
       const recips = el('div', 'detail-grid');
-      addCopyBox(recips, 'Internos (@tipmexico.com)', r.internals.join(', '), 'celeste', 'correos internos');
-      addCopyBox(recips, 'Cliente externo en To', r.externalsInTo.join(', ') || 'Ninguno', 'naranja', 'cliente en To');
-      addCopyBox(recips, 'Cliente externo en CC', r.externalsInCc.join(', ') || 'Ninguno', 'naranja', 'cliente en CC');
+      addCopyBox(recips, 'Internos (@tipmexico.com)', internals.join(', '), 'celeste', 'correos internos');
+      addCopyBox(recips, 'Cliente externo en Para (To)', extTo.join(', ') || 'Ninguno', 'naranja', 'cliente en Para');
+      addCopyBox(recips, 'Cliente externo en Copia (CC)', extCc.join(', ') || 'Ninguno', 'naranja', 'cliente en CC');
       body.appendChild(recips);
 
       const lbl = el('div', 'detail-head-row');
@@ -625,9 +641,9 @@
     }
 
     function openRep2Modal(r) {
-      document.getElementById('modalTitle').textContent = 'Caso ' + r.caseNumber + ' · ' + r.ownerName;
-      document.getElementById('modalSubtitle').textContent = r.categoria + ' · ' + r.status + ' · Cierre: ' + fmtCdmx(r.closedDate) + ' CDMX';
-      document.getElementById('modalSfLink').href = SF_INST + '/' + r.caseId;
+      document.getElementById('modalTitle').textContent = 'Caso ' + (r.caseNumber || '-') + ' · ' + (r.ownerName || '');
+      document.getElementById('modalSubtitle').textContent = (r.categoria || '') + ' · ' + (r.status || '') + ' · Cierre: ' + fmtCdmx(r.closedDate) + ' CDMX';
+      document.getElementById('modalSfLink').href = r.caseId ? (SF_INST + '/' + r.caseId) : SF_INST;
 
       const body = document.getElementById('modalBody');
       body.textContent = '';
@@ -636,16 +652,16 @@
       const tl = el('div', 'timeline-bar');
       tl.appendChild(el('span', 'tl-step done', '1. Apertura (' + fmtCdmx(r.createdDate).slice(0, 10) + ')'));
       tl.appendChild(el('span', '', '→'));
-      tl.appendChild(el('span', 'tl-step done', '2. Gestión interna (' + r.internalEmailsCount + ' correos)'));
+      tl.appendChild(el('span', 'tl-step done', '2. Gestión interna (' + (r.internalEmailsCount || 0) + ' correos)'));
       tl.appendChild(el('span', '', '→'));
       tl.appendChild(el('span', 'tl-step warn', '3. ' + shortMotivo(r.motivo).label));
       tl.appendChild(el('span', '', '→'));
-      tl.appendChild(el('span', 'tl-step warn', '4. ' + r.status + ' (' + fmtCdmx(r.closedDate).slice(0, 10) + ')'));
+      tl.appendChild(el('span', 'tl-step warn', '4. ' + (r.status || 'Cerrado') + ' (' + fmtCdmx(r.closedDate).slice(0, 10) + ')'));
       body.appendChild(tl);
 
       const grid = el('div', 'detail-grid');
       addCopyBox(grid, 'Folio del caso', r.caseNumber, 'celeste', 'folio');
-      addCopyBox(grid, 'Área TA / Tema', (r.area || 'Sin área') + ' · ' + (r.tema || '-'), 'amarillo', null);
+      addCopyBox(grid, 'Área / Tema', (r.area || 'Sin área') + ' · ' + (r.tema || '-'), 'amarillo', 'área y tema');
       addCopyBox(grid, 'Cuenta / Solicitante', (r.account || 'Sin cuenta') + ' · ' + (r.suppliedEmail || '-'), 'naranja', 'correo solicitante');
       body.appendChild(grid);
 
@@ -667,14 +683,16 @@
     }
 
     function shortMotivo(m) {
-      if (m.includes('sin respuesta antes')) return { label: 'Esperando interna', cls: 'badge-red' };
-      if (m.includes('del cliente')) return { label: 'Cliente sin respuesta', cls: 'badge-red' };
+      const txt = String(m || '');
+      if (txt.includes('sin respuesta antes')) return { label: 'Esperando interna', cls: 'badge-red' };
+      if (txt.includes('del cliente')) return { label: 'Cliente sin respuesta', cls: 'badge-red' };
       return { label: 'Faltó aviso al cliente', cls: 'badge-blue' };
     }
 
     function motivoInterlocutor(r) {
-      if (r.motivo.includes('sin respuesta antes')) return 'Para: ' + (r.lastEmailTo || 'interna');
-      if (r.motivo.includes('del cliente')) return 'De: ' + (r.lastEmailFrom || 'cliente');
+      const txt = String((r && r.motivo) || '');
+      if (txt.includes('sin respuesta antes')) return 'Para: ' + (r.lastEmailTo || 'interna');
+      if (txt.includes('del cliente')) return 'De: ' + (r.lastEmailFrom || 'cliente');
       return 'Respondió: ' + (r.lastEmailFrom || 'interna');
     }
 
@@ -709,10 +727,12 @@
         agentSelect.value = selectedAgent;
       }
       if (tabId === 'rep1') {
+        document.getElementById('searchRep1').value = '';
         document.getElementById('filterRep1Origin').value = (opts && opts.origin) || '';
         document.getElementById('filterRep1Pos').value = '';
       }
       if (tabId === 'rep2') {
+        document.getElementById('searchRep2').value = '';
         document.getElementById('filterRep2Cat').value = (opts && opts.cat) || '';
         document.getElementById('filterRep2Status').value = (opts && opts.status) || '';
         document.getElementById('filterRep2Motivo').value = (opts && opts.motivo) || '';
@@ -737,10 +757,10 @@
       const kpiGrid = document.getElementById('kpiGrid');
       kpiGrid.textContent = '';
       [
-        { label: 'Copia agregada por agente (R1)', val: addedList.length, meta: addedCases + ' casos · +' + inheritedCount + ' Reply All heredados', cls: 'naranja', onClick: () => jumpTo('rep1', { origin: 'Iniciado / agregado por agente' }) },
-        { label: 'Cierres anticipados operativos', val: ops.length, meta: 'Sin Tenencias · clic para auditar', cls: 'amarillo', onClick: () => jumpTo('rep2', { cat: 'Operativo' }) },
-        { label: 'Cierres Tenencias / Refrendo', val: ten.length, meta: 'Categoría separada · clic para ver', cls: '', onClick: () => jumpTo('rep2', { cat: 'Tenencias / Refrendo' }) },
-        { label: 'Cerrados vs. Cancelados (' + r2.length + ')', val: cerrados + '/' + cancelados, meta: 'De ' + closedCount + ' cerrados (14d) · ' + excludedCount + ' excluidos', cls: 'oscuro', onClick: () => jumpTo('rep2', {}) }
+        { label: 'Copias agregadas a clientes', val: addedList.length, meta: addedCases + ' casos · +' + inheritedCount + ' Reply All heredados', cls: 'naranja', onClick: () => jumpTo('rep1', { origin: 'Iniciado / agregado por agente' }) },
+        { label: 'Cierres operativos sin resolución', val: ops.length, meta: 'Sin Tenencias · clic para auditar', cls: 'amarillo', onClick: () => jumpTo('rep2', { cat: 'Operativo' }) },
+        { label: 'Cierres de Tenencias / Refrendo', val: ten.length, meta: 'Categoría separada · clic para ver', cls: '', onClick: () => jumpTo('rep2', { cat: 'Tenencias / Refrendo' }) },
+        { label: 'Hallazgos de cierre (Cerr. / Canc.)', val: cerrados + '/' + cancelados, meta: r2.length + ' hallazgos · ' + closedCount + ' cerrados (corte 14 días)', cls: 'oscuro', onClick: () => jumpTo('rep2', {}) }
       ].forEach(k => {
         const card = el('div', 'kpi-card ' + k.cls);
         const top = el('div', 'kpi-top');
@@ -756,9 +776,9 @@
       // Desglose clicable
       const bm = document.getElementById('breakdownMotivos');
       bm.textContent = '';
-      const opSinCliente = ops.filter(r => r.motivo.includes('del cliente'));
-      const opSinInterna = ops.filter(r => r.motivo.includes('sin respuesta antes'));
-      const opSinAviso = ops.filter(r => r.motivo.includes('sin aviso'));
+      const opSinCliente = ops.filter(r => String(r.motivo || '').includes('del cliente'));
+      const opSinInterna = ops.filter(r => String(r.motivo || '').includes('sin respuesta antes'));
+      const opSinAviso = ops.filter(r => String(r.motivo || '').includes('sin aviso'));
       [
         ['Esperando respuesta de área interna (Operativos)', opSinInterna.length, { cat: 'Operativo', motivo: 'Último correo enviado a área interna sin respuesta antes del cierre' }],
         ['Cliente sin respuesta tras gestión interna (Operativos)', opSinCliente.length, { cat: 'Operativo', motivo: 'Último correo fue del cliente (sin respuesta tras gestión interna)' }],
@@ -776,9 +796,9 @@
       kf.textContent = '';
       const scopeLabel = selectedAgent === 'ALL' ? 'los 6 agentes de Telat' : selectedAgent;
       [
-        'Alcance (' + scopeLabel + ', últimos ' + windowDays + 'd): ' + addedList.length + ' copias agregadas por agente y ' + ops.length + ' cierres operativos sin resolución.',
-        'Foco de mayor impacto en R2: ' + opSinInterna.length + ' casos cerrados esperando respuesta de área interna y ' + opSinCliente.length + ' con último correo del cliente.',
-        'Control de calidad: ' + excludedCount + ' casos adicionales (14d) ya fueron excluidos porque otra área de TIP respondió directo al cliente.'
+        'Alcance (' + scopeLabel + ', últimos ' + windowDays + ' días): ' + addedList.length + ' copias agregadas por agente y ' + ops.length + ' cierres operativos sin resolución.',
+        'Foco de mayor impacto en cierres: ' + opSinInterna.length + ' casos cerrados esperando respuesta de área interna y ' + opSinCliente.length + ' con último correo del cliente.',
+        'Control de calidad: ' + excludedCount + ' casos adicionales (corte 14 días) ya fueron excluidos porque otra área de TIP respondió directo al cliente.'
       ].forEach(txt => {
         const p = el('div', 'stat-row');
         p.appendChild(el('span', '', txt));
@@ -843,11 +863,23 @@
         const btnDel = el('button', 'btn-mini', 'Copiar paquete');
         btnDel.addEventListener('click', e => {
           e.stopPropagation();
-          const agAddedList = sc.r1.filter(r => r.origenCopia === 'Iniciado / agregado por agente').map(x => x.caseNumber);
-          const agOpsList = sc.r2.filter(r => !r.esTenencia).map(x => x.caseNumber);
-          const msg = name + ' (' + windowDays + 'd) -> Copias agregadas (' + agAddedList.length + '): ' + (agAddedList.join(', ') || 'ninguna') +
-            ' | Cierres operativos sin resolución (' + agOpsList.length + '): ' + (agOpsList.slice(0, 10).join(', ') || 'ninguno') + (agOpsList.length > 10 ? '...' : '');
-          copyField('paquete de ' + name, msg);
+          const uniqueFolios = arr => [...new Set(arr.map(x => x.caseNumber).filter(Boolean))];
+          const agAddedList = uniqueFolios(sc.r1.filter(r => r.origenCopia === 'Iniciado / agregado por agente'));
+          const agOpsAll = sc.r2.filter(r => !r.esTenencia);
+          const agCli = uniqueFolios(agOpsAll.filter(r => String(r.motivo || '').includes('del cliente')));
+          const agInt = uniqueFolios(agOpsAll.filter(r => String(r.motivo || '').includes('sin respuesta antes')));
+          const agAvi = uniqueFolios(agOpsAll.filter(r => String(r.motivo || '').includes('sin aviso')));
+
+          const lines = [
+            'Auditoría Salesforce · ' + name + ' (últimos ' + windowDays + ' días)',
+            'Resumen: ' + (st.closedCases || 0) + ' cerrados (corte 14 días) | ' + aOps + ' op. sin resolución (' + pct + '%) | ' + aTen + ' Tenencias / Refrendo | ' + (st.excludedHandledByInternal || 0) + ' excluidos (atendió TIP)',
+            'Copias agregadas a clientes (' + agAddedList.length + '): ' + (agAddedList.join(', ') || 'ninguna'),
+            'Cierres operativos sin resolución (' + agOpsAll.length + '):',
+            '  - Cliente sin respuesta (' + agCli.length + '): ' + (agCli.join(', ') || 'ninguno'),
+            '  - Esperando área interna (' + agInt.length + '): ' + (agInt.join(', ') || 'ninguno'),
+            '  - Faltó aviso al cliente (' + agAvi.length + '): ' + (agAvi.join(', ') || 'ninguno')
+          ];
+          copyField('paquete de ' + name, lines.join('\n'));
         });
         tdDel.appendChild(btnDel);
         tr.appendChild(tdDel);
@@ -855,9 +887,9 @@
         tbodyAg.appendChild(tr);
       });
 
-      // Focos de acción (100% agnóstico)
+      // Focos de acción (100% agnóstico, sin nombres propios)
       document.getElementById('accionesTitle').textContent =
-        'Focos de acción · ' + (selectedAgent === 'ALL' ? 'Todos los agentes' : selectedAgent) + ' (' + windowDays + ' días)';
+        'Focos de acción · Operación Telat (' + windowDays + ' días)';
 
       const actionsGrid = document.getElementById('actionsGrid');
       actionsGrid.textContent = '';
@@ -869,8 +901,7 @@
         card.appendChild(el('div', 'action-desc', desc));
         const chips = el('div', 'chip-list');
         items.slice(0, 18).forEach(it => {
-          const label = selectedAgent === 'ALL' ? it.caseNumber + ' (' + it.ownerName.split(' ')[0] + ')' : it.caseNumber;
-          const chip = el('button', 'case-chip', label);
+          const chip = el('button', 'case-chip', it.caseNumber || '-');
           chip.addEventListener('click', () => onChipClick(it));
           chips.appendChild(chip);
         });
@@ -881,67 +912,93 @@
       }
 
       addActionCard('', 'Prioridad 1 · Coaching inmediato', 'badge-red',
-        '1. No incluir al cliente al escalar a internas (' + addedList.length + ')',
+        'No incluir al cliente al escalar a internas (' + addedList.length + ')',
         'Folios donde el asesor agregó directamente al cliente junto con @tipmexico.com. Regla: correo interno siempre separado; si viene en Reply All, remover al cliente.',
         addedList, openRep1Modal);
 
       addActionCard('', 'Prioridad 1 · Reapertura / seguimiento', 'badge-red',
-        '2. Cliente sin respuesta tras gestión interna (' + opSinCliente.length + ')',
+        'Cliente sin respuesta tras gestión interna (' + opSinCliente.length + ')',
         'Casos operativos cerrados cuyo último mensaje fue del cliente sin réplica posterior.',
         opSinCliente, openRep2Modal);
 
       addActionCard('amarillo', 'Prioridad 2 · Control de cierres', 'badge-amber',
-        '3. Esperando respuesta de área interna (' + opSinInterna.length + ')',
+        'Esperando respuesta de área interna (' + opSinInterna.length + ')',
         'Casos cerrados cuyo último correo fue saliente hacia @tipmexico.com sin respuesta previa.',
         opSinInterna, openRep2Modal);
 
       addActionCard('celeste', 'Prioridad 3 · Cierre formal', 'badge-blue',
-        '4. Faltó aviso al cliente tras respuesta interna (' + opSinAviso.length + ')',
+        'Faltó aviso al cliente tras respuesta interna (' + opSinAviso.length + ')',
         'Excluye casos atendidos directamente por TIP. Aquí el área interna respondió solo a Contact Center y se cerró sin notificar al cliente.',
         opSinAviso, openRep2Modal);
 
       document.getElementById('copyFeedbackBtn').onclick = () => {
-        const who = selectedAgent === 'ALL' ? 'Operación Telat (6 agentes)' : selectedAgent;
+        const uniqueFolios = arr => [...new Set(arr.map(x => x.caseNumber).filter(Boolean))];
+        const fAdded = uniqueFolios(addedList);
+        const fCli = uniqueFolios(opSinCliente);
+        const fInt = uniqueFolios(opSinInterna);
+        const fAvi = uniqueFolios(opSinAviso);
         const txt = [
-          'Focos de acción · ' + who + ' (' + windowDays + ' días):',
-          '1. Copias con internas agregadas por asesor: ' + addedList.length + ' (' + addedList.slice(0, 15).map(x => x.caseNumber).join(', ') + (addedList.length > 15 ? '...' : '') + ').',
-          '2. Cliente sin respuesta: ' + opSinCliente.length + ' (' + opSinCliente.slice(0, 15).map(x => x.caseNumber).join(', ') + ').',
-          '3. Esperando respuesta de área interna: ' + opSinInterna.length + '.',
-          '4. Faltó aviso final al cliente: ' + opSinAviso.length + '.'
+          'Focos de acción · Operación Telat (últimos ' + windowDays + ' días):',
+          '1. Copias agregadas por asesor (' + addedList.length + '): ' + (fAdded.join(', ') || 'ninguna'),
+          '2. Cliente sin respuesta (' + opSinCliente.length + '): ' + (fCli.join(', ') || 'ninguno'),
+          '3. Esperando respuesta de área interna (' + opSinInterna.length + '): ' + (fInt.join(', ') || 'ninguno'),
+          '4. Faltó aviso final al cliente (' + opSinAviso.length + '): ' + (fAvi.join(', ') || 'ninguno')
         ].join('\n');
         copyField('resumen de casos', txt);
       };
     }
 
-    function renderRep1() {
+    function getFilteredRep1() {
       const { r1 } = getScopedData();
       const q = document.getElementById('searchRep1').value.toLowerCase();
       const orig = document.getElementById('filterRep1Origin').value;
       const pos = document.getElementById('filterRep1Pos').value;
+      return r1.filter(r => {
+        const internals = r.internals || [];
+        const extTo = r.externalsInTo || [];
+        const extCc = r.externalsInCc || [];
+        if (orig && r.origenCopia !== orig) return false;
+        if (pos === 'cc' && extCc.length === 0) return false;
+        if (pos === 'to' && extTo.length === 0) return false;
+        if (!q) return true;
+        return [r.caseNumber, r.ownerName, r.origenCopia, r.emailSubject, r.caseSubject, r.area, r.account, r.suppliedEmail, r.snippet, internals.join(' '), extTo.join(' '), extCc.join(' ')]
+          .join(' ').toLowerCase().includes(q);
+      });
+    }
+
+    function renderRep1() {
+      const rows = getFilteredRep1();
       const tbody = document.getElementById('tbodyRep1');
       tbody.textContent = '';
 
-      const rows = r1.filter(r => {
-        if (orig && r.origenCopia !== orig) return false;
-        if (pos === 'cc' && r.externalsInCc.length === 0) return false;
-        if (pos === 'to' && r.externalsInTo.length === 0) return false;
-        if (!q) return true;
-        return [r.caseNumber, r.ownerName, r.origenCopia, r.emailSubject, r.caseSubject, r.area, r.internals.join(' '), r.externalsInTo.join(' '), r.externalsInCc.join(' ')]
-          .join(' ').toLowerCase().includes(q);
-      });
+      if (rows.length === 0) {
+        const tr = document.createElement('tr');
+        const td = el('td', '', 'No hay casos con los filtros actuales.');
+        td.colSpan = 7;
+        td.style.textAlign = 'center';
+        td.style.color = 'var(--texto-sec)';
+        td.style.padding = '20px';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
 
       rows.forEach(r => {
+        const internals = r.internals || [];
+        const extTo = r.externalsInTo || [];
+        const extCc = r.externalsInCc || [];
+        const posLabel = (extTo.length && extCc.length) ? 'Para y CC' : (extCc.length ? 'CC' : 'Para');
         const tr = document.createElement('tr');
         tr.addEventListener('click', () => openRep1Modal(r));
-        tr.appendChild(el('td', 'case-link', r.caseNumber));
-        tr.appendChild(el('td', '', r.ownerName));
+        tr.appendChild(el('td', 'case-link', r.caseNumber || '-'));
+        tr.appendChild(el('td', '', r.ownerName || '-'));
         const tdOrig = document.createElement('td');
         const isAg = r.origenCopia === 'Iniciado / agregado por agente';
         tdOrig.appendChild(el('span', 'badge ' + (isAg ? 'badge-red' : 'badge-gray'), isAg ? 'Agregado por agente' : 'Heredado (Reply All)'));
         tr.appendChild(tdOrig);
         tr.appendChild(el('td', '', fmtCdmx(r.messageDate)));
         tr.appendChild(el('td', 'truncate-cell', cleanSubject(r.emailSubject || r.caseSubject)));
-        tr.appendChild(el('td', 'truncate-cell', r.internals.length + ' int · ' + (r.externalsInTo.length + r.externalsInCc.length) + ' ext (' + (r.externalsInCc.length ? 'CC' : 'To') + ')'));
+        tr.appendChild(el('td', 'truncate-cell', internals.length + ' internos · ' + (extTo.length + extCc.length) + ' externos (en ' + posLabel + ')'));
         const tdBtn = document.createElement('td');
         const btn = el('button', 'btn-detail', 'Ver detalle');
         btn.addEventListener('click', e => { e.stopPropagation(); openRep1Modal(r); });
@@ -951,16 +1008,13 @@
       });
     }
 
-    function renderRep2() {
+    function getFilteredRep2() {
       const { r2 } = getScopedData();
       const q = document.getElementById('searchRep2').value.toLowerCase();
       const cat = document.getElementById('filterRep2Cat').value;
       const st = document.getElementById('filterRep2Status').value;
       const mot = document.getElementById('filterRep2Motivo').value;
-      const tbody = document.getElementById('tbodyRep2');
-      tbody.textContent = '';
-
-      const rows = r2.filter(r => {
+      return r2.filter(r => {
         if (cat && r.categoria !== cat) return false;
         if (st && r.status !== st) return false;
         if (mot && r.motivo !== mot) return false;
@@ -968,17 +1022,35 @@
         return [r.caseNumber, r.ownerName, r.categoria, r.subject, r.area, r.account, r.suppliedEmail, r.motivo, r.lastEmailTo, r.lastEmailFrom]
           .join(' ').toLowerCase().includes(q);
       });
+    }
+
+    function renderRep2() {
+      const rows = getFilteredRep2();
+      const tbody = document.getElementById('tbodyRep2');
+      tbody.textContent = '';
+
+      if (rows.length === 0) {
+        const tr = document.createElement('tr');
+        const td = el('td', '', 'No hay casos con los filtros actuales.');
+        td.colSpan = 7;
+        td.style.textAlign = 'center';
+        td.style.color = 'var(--texto-sec)';
+        td.style.padding = '20px';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
 
       rows.forEach(r => {
         const tr = document.createElement('tr');
         tr.addEventListener('click', () => openRep2Modal(r));
-        tr.appendChild(el('td', 'case-link', r.caseNumber));
-        tr.appendChild(el('td', '', r.ownerName));
+        tr.appendChild(el('td', 'case-link', r.caseNumber || '-'));
+        tr.appendChild(el('td', '', r.ownerName || '-'));
         const tdCat = document.createElement('td');
-        tdCat.appendChild(el('span', 'badge ' + (r.esTenencia ? 'badge-blue' : 'badge-red'), r.categoria));
+        tdCat.appendChild(el('span', 'badge ' + (r.esTenencia ? 'badge-blue' : 'badge-red'), r.categoria || '-'));
         tr.appendChild(tdCat);
         const tdSt = document.createElement('td');
-        tdSt.appendChild(el('span', 'badge ' + (r.status === 'Cancelado' ? 'badge-gray' : 'badge-amber'), r.status));
+        tdSt.appendChild(el('span', 'badge ' + (r.status === 'Cancelado' ? 'badge-gray' : 'badge-amber'), r.status || '-'));
         tr.appendChild(tdSt);
         tr.appendChild(el('td', '', fmtCdmx(r.closedDate)));
 
@@ -1004,28 +1076,34 @@
     }
 
     function downloadCsv(filename, headers, rows) {
-      const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const esc = v => {
+        let s = String(v ?? '');
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+        return '"' + s.replace(/"/g, '""') + '"';
+      };
       const csv = [headers.map(esc).join(','), ...rows.map(r => r.map(esc).join(','))].join('\r\n');
       const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = url;
       a.download = filename;
       a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     document.getElementById('exportRep1').addEventListener('click', () => {
-      const { r1 } = getScopedData();
+      const rows = getFilteredRep1();
       downloadCsv('auditoria-sf-copias-' + windowDays + 'd.csv',
-        ['Caso', 'Agente', 'OrigenCopia', 'Fecha', 'Asunto', 'Internos', 'Externos To', 'Externos CC', 'Extracto'],
-        r1.map(r => [r.caseNumber, r.ownerName, r.origenCopia, fmtCdmx(r.messageDate), cleanSubject(r.emailSubject), r.internals.join('; '), r.externalsInTo.join('; '), r.externalsInCc.join('; '), r.snippet])
+        ['Caso', 'Agente', 'OrigenCopia', 'Fecha', 'Asunto', 'Internos', 'Externos Para', 'Externos CC', 'Extracto'],
+        rows.map(r => [r.caseNumber, r.ownerName, r.origenCopia, fmtCdmx(r.messageDate), cleanSubject(r.emailSubject || r.caseSubject), (r.internals || []).join('; '), (r.externalsInTo || []).join('; '), (r.externalsInCc || []).join('; '), r.snippet])
       );
     });
 
     document.getElementById('exportRep2').addEventListener('click', () => {
-      const { r2 } = getScopedData();
+      const rows = getFilteredRep2();
       downloadCsv('auditoria-sf-cierres-' + windowDays + 'd.csv',
-        ['Caso', 'Agente', 'Categoria', 'Estado', 'AreaTA', 'Cierre', 'Motivo', 'UltimoCorreoFecha', 'UltimoDe', 'UltimoPara', 'Extracto'],
-        r2.map(r => [r.caseNumber, r.ownerName, r.categoria, r.status, r.area, fmtCdmx(r.closedDate), shortMotivo(r.motivo).label, fmtCdmx(r.lastEmailDate), r.lastEmailFrom, r.lastEmailTo, r.lastEmailSnippet])
+        ['Caso', 'Agente', 'Categoria', 'Estado', 'AreaAsignada', 'Cierre', 'Motivo', 'UltimoCorreoFecha', 'UltimoDe', 'UltimoPara', 'Extracto'],
+        rows.map(r => [r.caseNumber, r.ownerName, r.categoria, r.status, r.area, fmtCdmx(r.closedDate), shortMotivo(r.motivo).label, fmtCdmx(r.lastEmailDate), r.lastEmailFrom, r.lastEmailTo, r.lastEmailSnippet])
       );
     });
 
