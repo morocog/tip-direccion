@@ -1,0 +1,129 @@
+﻿id,inicio,extension,agente,numero,resultado,resultado_texto,timbrado_seg,conversacion_seg,tipo_destino,tipo_texto,tiene_grabacion
+891,2026-12-14 16:59:12,2004,Jorge Michel Cano Bazaldua,5539032215,CONTESTADA,Contestada,9,89,NACIONAL,Nacional,true
+890,2026-12-14 16:56:05,2004,Jorge Michel Cano Bazaldua,5539032215,NO_CONTESTO,No contestó,38,0,NACIONAL,Nacional,true
+889,2026-12-14 16:55:27,2004,Jorge Michel Cano Bazaldua,5539032215,NO_CONTESTO,No contestó,33,0,NACIONAL,Nacional,true
+888,2026-12-14 16:52:55,2006,Jose Luis Pablo Andres,9933189885,CONTESTADA,Contestada,11,0,NACIONAL,Nacional,true
+887,2026-12-14 16:23:06,2002,Paula Gonzalez Silva,5535664940,NO_CONTESTO,No contestó,56,0,NACIONAL,Nacional,true
+886,2026-12-14 16:22:03,2002,Paula Gonzalez Silva,5535664940,NO_CONTESTO,No contestó,56,0,NACIONAL,Nacional,true
+885,2026-12-14 15:14:26,2007,Roxana Melina Licona Corona,9982408151,CONTESTADA,Contestada,6,294,NACIONAL,Nacional,true
+884,2026-12-14 15:13:57,2007,Roxana Melina Licona Corona,9982408151,CONTESTADA,Contestada,22,3,NACIONAL,Nacional,true
+883,2026-12-14 15:09:41,2002,Paula Gonzalez Silva,8117987274,OCUPADO,Ocupado,8,0,NACIONAL,Nacional,true
+882,2026-12-14 15:04:29,2002,Paula Gonzalez Silva,5651135659,CONTESTADA,Contestada,15,60,NACIONAL,Nacional,true
+880,2026-12-14 14:44:37,2006,Jose Luis Pablo Andres,5651085041,CONTESTADA,Contestada,17,203,NACIONAL,Nacional,true
+881,2026-12-14 14:41:42,2007,Roxana Melina Licona Corona,5540841033,CONTESTADA,Contestada,8,1167,NACIONAL,Nacional,true
+878,2026-12-14 14:41:14,2007,Roxana Melina Licona Corona,5519295365,CONTESTADA,Contestada,6,8,NACIONAL,Nacional,true
+877,2026-12-14 14:40:49,2007,Roxana Melina Licona Corona,5519295365,CONTESTADA,Contestada,8,12,NACIONAL,Nacional,true
+879,2026-12-14 14:34:03,2006,Jose Luis Pablo Andres,5532773478,CONTESTADA,Contestada,20,507,NACIONAL,Nacional,true
+876,2026-12-14 14:33:16,2006,Jose Luis Pablo Andres,5532773478,CONTESTADA,Contestada,4,25,NACIONAL,Nacional,true
+875,2026-12-14 14:13:06,2007,Roxana Melina Licona Corona,4773560609,NO_CONTESTO,No contestó,8,0,NACIONAL,Nacional,true
+874,2026-12-14 13:52:00,2004,Jorge Michel Cano Bazaldua,7791204667,CONTESTADA,Contestada,13,0,NACIONAL,Nacional,true
+873,2026-12-14 13:51:41,2004,Jorge Michel Cano Bazaldua,7791204667,NO_CONTESTO,No contestó,13,0,NACIONAL,Nacional,true
+872,2026-12-14 13:34:43,2006,Jose Luis Pablo Andres,5539559512,CONTESTADA,Contestada,5,12,NACIONAL,Nacional,true
+871,2026-12-14 13:33:33,2006,Jose Luis Pablo Andres,5539559512,CONTESTADA,Contestada,6,10,NACIONAL,Nacional,true
+870,2026-12-14 13:24:46,2004,Jorge Michel Cano Bazaldua,9611755784,CONTESTADA,Contestada,6,133,NACIONAL,Nacional,true
+869,2026-12-14 11:10:51,2004,Jorge Michel Cano Bazaldua,5651085041,CONTESTADA,Contestada,13,698,NACIONAL,Nacional,true
+868,2026-12-14 10:27:50,2004,Jorge Michel Cano Bazaldua,8119169903,CONTESTADA,Contestada,9,58,NACIONAL,Nacional,true
+867,2026-12-14 10:27:16,2004,Jorge Michel Cano Bazaldua,8119169903,CONTESTADA,Contestada,16,6,NACIONAL,Nacional,true
+866,2026-12-14 10:10:53,2003,Paola Morales Soli,5541436266,NO_CONTESTO,No contestó,5,0,NACIONAL,Nacional,true
+865,2026-12-14 10:09:33,2003,Paola Morales Soli,5541436266,NO_CONTESTO,No contestó,10,0,NACIONAL,Nacional,true
+920,2026-12-15 17:48:33,2007,Roxana Melina Licona Corona,5599098735,CONTESTADA,Contestada,29,259,NACIONAL,Nacional,true
+919,2026-12-15 17:29:46,2007,Roxana Melina Licona Corona,3335785028,CONTESTADA,Contestada,9,34,NACIONAL,Nacional,true
+918,2026-12-15 17:29:22,2006,Jose Luis Pablo Andres,5651135036,NO_CONTESTO,No contestó,39,0,NACIONAL,Nacional,true
+917,2026-12-15 17:29:21,2007,Roxana Melina Licona Corona,3335785028,NO_CONTESTO,No contestó,3,0,NACIONAL,Nacional,true
+916,2026-12-15 17:28:00,2006,Jose Luis Pablo Andres,5651135036,NO_CONTESTO,No contestó,41,0,NACIONAL,Nacional,true
+915,2026-12-15 15:52:03,2002,Paula Gonzalez Silva,4777229038,CONTESTADA,Contestada,15,62,NACIONAL,Nacional,true
+914,2026-12-15 15:25:54,2002,Paula Gonzalez Silva,5543592934,OCUPADO,Ocupado,8,0,NACIONAL,Nacional,true
+913,2026-12-15 15:23:37,2004,Jorge Michel Cano Bazaldua,9841157114,CONTESTADA,Contestada,10,44,NACIONAL,Nacional,true
+912,2026-12-15 15:22:55,2004,Jorge Michel Cano Bazaldua,9841157114,NO_CONTESTO,No contestó,31,0,NACIONAL,Nacional,true
+911,2026-12-15 15:18:19,2003,Paola Morales Soli,4422798284,CONTESTADA,Contestada,32,5,NACIONAL,Nacional,true
+910,2026-12-15 14:57:26,2003,Paola Morales Soli,8119150962,NO_CONTESTO,No contestó,17,0,NACIONAL,Nacional,true
+909,2026-12-15 14:56:54,2003,Paola Morales Soli,8119150962,CONTESTADA,Contestada,24,3,NACIONAL,Nacional,true
+908,2026-12-15 14:32:31,2007,Roxana Melina Licona Corona,9933858172,NO_CONTESTO,No contestó,8,0,NACIONAL,Nacional,true
+907,2026-12-15 14:32:16,2007,Roxana Melina Licona Corona,9933858172,CONTESTADA,Contestada,11,2,NACIONAL,Nacional,true
+906,2026-12-15 14:32:05,2007,Roxana Melina Licona Corona,9933858172,NO_CONTESTO,No contestó,8,0,NACIONAL,Nacional,true
+905,2026-12-15 14:13:28,2004,Jorge Michel Cano Bazaldua,7791204667,CONTESTADA,Contestada,11,166,NACIONAL,Nacional,true
+904,2026-12-15 14:01:23,3099,Prueba N2A,5591959812,CONTESTADA,Contestada,6,12,NACIONAL,Nacional,true
+903,2026-12-15 14:00:42,3098,Prueba N2A 2,5542271502,CONTESTADA,Contestada,8,21,NACIONAL,Nacional,true
+902,2026-12-15 12:36:43,2006,Jose Luis Pablo Andres,7731957843,FALLIDA,Fallida,10,0,NACIONAL,Nacional,true
+901,2026-12-15 12:36:09,2006,Jose Luis Pablo Andres,7731957843,FALLIDA,Fallida,9,0,NACIONAL,Nacional,true
+900,2026-12-15 12:35:50,2006,Jose Luis Pablo Andres,7731957843,FALLIDA,Fallida,9,0,NACIONAL,Nacional,true
+899,2026-12-15 12:06:06,2002,Paula Gonzalez Silva,5591946703,CONTESTADA,Contestada,6,3,NACIONAL,Nacional,true
+898,2026-12-15 12:05:44,2002,Paula Gonzalez Silva,5591946703,CONTESTADA,Contestada,13,3,NACIONAL,Nacional,true
+897,2026-12-15 11:17:52,2003,Paola Morales Soli,8119822400,NO_CONTESTO,No contestó,11,0,NACIONAL,Nacional,true
+896,2026-12-15 11:17:37,2003,Paola Morales Soli,8119822400,NO_CONTESTO,No contestó,11,0,NACIONAL,Nacional,true
+895,2026-12-15 11:12:08,2007,Roxana Melina Licona Corona,6565656565,NO_CONTESTO,No contestó,9,0,NACIONAL,Nacional,true
+894,2026-12-15 10:55:17,2004,Jorge Michel Cano Bazaldua,7791204667,CONTESTADA,Contestada,9,411,NACIONAL,Nacional,true
+893,2026-12-15 10:54:53,2004,Jorge Michel Cano Bazaldua,7791204667,NO_CONTESTO,No contestó,14,0,NACIONAL,Nacional,true
+892,2026-12-15 09:39:02,2003,Paola Morales Soli,9717280832,CONTESTADA,Contestada,32,27,NACIONAL,Nacional,true
+945,2026-12-16 16:47:23,2006,Jose Luis Pablo Andres,2223365282,CONTESTADA,Contestada,15,81,NACIONAL,Nacional,true
+944,2026-12-16 16:35:02,2002,Paula Gonzalez Silva,4773560609,NO_CONTESTO,No contestó,8,0,NACIONAL,Nacional,true
+943,2026-12-16 16:34:54,2002,Paula Gonzalez Silva,4773560609,NO_CONTESTO,No contestó,5,0,NACIONAL,Nacional,true
+942,2026-12-16 15:22:08,2006,Jose Luis Pablo Andres,5565035043,CONTESTADA,Contestada,10,236,NACIONAL,Nacional,true
+941,2026-12-16 14:17:40,2004,Jorge Michel Cano Bazaldua,8441035090,NO_CONTESTO,No contestó,18,0,NACIONAL,Nacional,true
+940,2026-12-16 14:17:02,2004,Jorge Michel Cano Bazaldua,8441035090,CONTESTADA,Contestada,25,3,NACIONAL,Nacional,true
+939,2026-12-16 14:14:32,2007,Roxana Melina Licona Corona,5579196375,CONTESTADA,Contestada,15,11,NACIONAL,Nacional,true
+938,2026-12-16 14:12:11,2007,Roxana Melina Licona Corona,5579667711,NO_CONTESTO,No contestó,7,0,NACIONAL,Nacional,true
+937,2026-12-16 14:08:23,2007,Roxana Melina Licona Corona,5579667711,CONTESTADA,Contestada,2,6,NACIONAL,Nacional,true
+936,2026-12-16 14:06:23,2007,Roxana Melina Licona Corona,5579667711,CONTESTADA,Contestada,2,2,NACIONAL,Nacional,true
+935,2026-12-16 14:06:11,2007,Roxana Melina Licona Corona,5579667711,CONTESTADA,Contestada,2,2,NACIONAL,Nacional,true
+934,2026-12-16 14:05:36,2007,Roxana Melina Licona Corona,5579667711,CONTESTADA,Contestada,3,3,NACIONAL,Nacional,true
+933,2026-12-16 14:04:31,2007,Roxana Melina Licona Corona,5579667711,CONTESTADA,Contestada,2,8,NACIONAL,Nacional,true
+932,2026-12-16 13:56:11,2006,Jose Luis Pablo Andres,8122577571,CONTESTADA,Contestada,9,70,NACIONAL,Nacional,true
+931,2026-12-16 13:23:34,2007,Roxana Melina Licona Corona,4777171448,NO_CONTESTO,No contestó,61,0,NACIONAL,Nacional,true
+930,2026-12-16 13:22:32,2007,Roxana Melina Licona Corona,4777171448,NO_CONTESTO,No contestó,43,0,NACIONAL,Nacional,true
+929,2026-12-16 13:10:02,2007,Roxana Melina Licona Corona,5543231995,CONTESTADA,Contestada,46,34,NACIONAL,Nacional,true
+928,2026-12-16 13:09:37,2007,Roxana Melina Licona Corona,5543231995,NO_CONTESTO,No contestó,10,0,NACIONAL,Nacional,true
+927,2026-12-16 13:01:02,2007,Roxana Melina Licona Corona,8443813660,CONTESTADA,Contestada,22,225,NACIONAL,Nacional,true
+926,2026-12-16 13:00:30,2007,Roxana Melina Licona Corona,8443813660,NO_CONTESTO,No contestó,24,0,NACIONAL,Nacional,true
+925,2026-12-16 12:57:29,2006,Jose Luis Pablo Andres,8111661536,CONTESTADA,Contestada,13,62,NACIONAL,Nacional,true
+924,2026-12-16 12:44:37,2003,Paola Morales Soli,5536660715,CONTESTADA,Contestada,9,214,NACIONAL,Nacional,true
+923,2026-12-16 12:28:47,2004,Jorge Michel Cano Bazaldua,2288565144,CONTESTADA,Contestada,7,482,NACIONAL,Nacional,true
+922,2026-12-16 09:34:27,2003,Paola Morales Soli,5530338011,NO_CONTESTO,No contestó,9,0,NACIONAL,Nacional,true
+961,2026-12-17 16:48:39,2002,Paula Gonzalez Silva,4791801206,CONTESTADA,Contestada,21,3,NACIONAL,Nacional,true
+960,2026-12-17 15:41:42,2006,Jose Luis Pablo Andres,5543601312,CONTESTADA,Contestada,3,4,NACIONAL,Nacional,true
+959,2026-12-17 15:00:58,2004,Jorge Michel Cano Bazaldua,6621897083,CONTESTADA,Contestada,4,3,NACIONAL,Nacional,true
+958,2026-12-17 14:02:00,2007,Roxana Melina Licona Corona,8331704519,CONTESTADA,Contestada,21,238,NACIONAL,Nacional,true
+957,2026-12-17 13:45:56,2004,Jorge Michel Cano Bazaldua,6621897083,OCUPADO,Ocupado,4,0,NACIONAL,Nacional,true
+956,2026-12-17 13:30:34,2003,Paola Morales Soli,5514822424,NO_CONTESTO,No contestó,32,0,NACIONAL,Nacional,true
+955,2026-12-17 12:53:05,2002,Paula Gonzalez Silva,9993607485,CONTESTADA,Contestada,20,50,NACIONAL,Nacional,true
+954,2026-12-17 12:45:45,2007,Roxana Melina Licona Corona,3316684917,CONTESTADA,Contestada,4,73,NACIONAL,Nacional,true
+953,2026-12-17 12:45:17,2007,Roxana Melina Licona Corona,3316684917,NO_CONTESTO,No contestó,10,0,NACIONAL,Nacional,true
+952,2026-12-17 12:29:30,2005,Luis Gerardo Garcia Castillo,8116994787,CONTESTADA,Contestada,8,508,NACIONAL,Nacional,true
+951,2026-12-17 12:27:23,2006,Jose Luis Pablo Andres,5543601312,CONTESTADA,Contestada,2,9,NACIONAL,Nacional,true
+950,2026-12-17 12:26:46,2006,Jose Luis Pablo Andres,5543601312,CONTESTADA,Contestada,5,11,NACIONAL,Nacional,true
+949,2026-12-17 12:14:16,2007,Roxana Melina Licona Corona,8443813660,CONTESTADA,Contestada,12,145,NACIONAL,Nacional,true
+948,2026-12-17 11:43:35,2006,Jose Luis Pablo Andres,5579031394,CONTESTADA,Contestada,12,95,NACIONAL,Nacional,true
+947,2026-12-17 10:49:11,2003,Paola Morales Soli,8123936380,CONTESTADA,Contestada,6,157,NACIONAL,Nacional,true
+946,2026-12-17 09:49:53,2004,Jorge Michel Cano Bazaldua,5548778559,CONTESTADA,Contestada,12,76,NACIONAL,Nacional,true
+993,2026-12-18 17:28:09,2002,Paula Gonzalez Silva,2723815109,NO_CONTESTO,No contestó,9,0,NACIONAL,Nacional,true
+992,2026-12-18 17:26:31,2002,Paula Gonzalez Silva,2723815109,NO_CONTESTO,No contestó,10,0,NACIONAL,Nacional,true
+991,2026-12-18 16:25:29,2004,Jorge Michel Cano Bazaldua,5566686001,NO_CONTESTO,No contestó,6,0,NACIONAL,Nacional,true
+990,2026-12-18 16:25:17,2004,Jorge Michel Cano Bazaldua,5566686001,NO_CONTESTO,No contestó,6,0,NACIONAL,Nacional,true
+989,2026-12-18 16:01:39,2004,Jorge Michel Cano Bazaldua,5541353890,CONTESTADA,Contestada,5,399,NACIONAL,Nacional,true
+988,2026-12-18 16:00:27,2004,Jorge Michel Cano Bazaldua,5541353890,CONTESTADA,Contestada,22,3,NACIONAL,Nacional,true
+987,2026-12-18 15:41:13,2003,Paola Morales Soli,2288120994,CONTESTADA,Contestada,8,183,NACIONAL,Nacional,true
+986,2026-12-18 15:23:10,2004,Jorge Michel Cano Bazaldua,5566686001,NO_CONTESTO,No contestó,6,0,NACIONAL,Nacional,true
+985,2026-12-18 15:20:19,2003,Paola Morales Soli,5541436266,CONTESTADA,Contestada,11,1,NACIONAL,Nacional,true
+984,2026-12-18 15:18:57,2003,Paola Morales Soli,5541436266,NO_CONTESTO,No contestó,10,0,NACIONAL,Nacional,true
+983,2026-12-18 15:18:40,2003,Paola Morales Soli,5541436266,NO_CONTESTO,No contestó,8,0,NACIONAL,Nacional,true
+982,2026-12-18 14:21:05,2007,Roxana Melina Licona Corona,4427191749,CONTESTADA,Contestada,17,215,NACIONAL,Nacional,true
+981,2026-12-18 14:03:49,2004,Jorge Michel Cano Bazaldua,5566686001,NO_CONTESTO,No contestó,8,0,NACIONAL,Nacional,true
+980,2026-12-18 14:03:37,2004,Jorge Michel Cano Bazaldua,5566686001,NO_CONTESTO,No contestó,7,0,NACIONAL,Nacional,true
+978,2026-12-18 13:34:25,2003,Paola Morales Soli,7979774038,CONTESTADA,Contestada,17,67,NACIONAL,Nacional,true
+979,2026-12-18 13:28:55,2004,Jorge Michel Cano Bazaldua,5571128789,CONTESTADA,Contestada,12,450,NACIONAL,Nacional,true
+977,2026-12-18 13:03:58,2003,Paola Morales Soli,5536660715,CONTESTADA,Contestada,5,103,NACIONAL,Nacional,true
+976,2026-12-18 12:31:44,2006,Jose Luis Pablo Andres,3331462321,CONTESTADA,Contestada,13,745,NACIONAL,Nacional,true
+975,2026-12-18 11:57:30,2004,Jorge Michel Cano Bazaldua,5516072055,NO_CONTESTO,No contestó,5,0,NACIONAL,Nacional,true
+974,2026-12-18 11:57:16,2004,Jorge Michel Cano Bazaldua,5516072055,NO_CONTESTO,No contestó,6,0,NACIONAL,Nacional,true
+973,2026-12-18 10:46:56,2007,Roxana Melina Licona Corona,5540109983,CONTESTADA,Contestada,11,50,NACIONAL,Nacional,true
+972,2026-12-18 10:44:36,2007,Roxana Melina Licona Corona,5540109983,NO_CONTESTO,No contestó,16,0,NACIONAL,Nacional,true
+971,2026-12-18 10:43:01,2007,Roxana Melina Licona Corona,5540109983,OCUPADO,Ocupado,12,0,NACIONAL,Nacional,true
+970,2026-12-18 10:35:38,2007,Roxana Melina Licona Corona,5564161599,CONTESTADA,Contestada,17,138,NACIONAL,Nacional,true
+969,2026-12-18 10:33:21,2007,Roxana Melina Licona Corona,5564161599,CONTESTADA,Contestada,21,6,NACIONAL,Nacional,true
+968,2026-12-18 10:18:49,2005,Luis Gerardo Garcia Castillo,8115882384,CONTESTADA,Contestada,12,9,NACIONAL,Nacional,true
+967,2026-12-18 10:18:12,2005,Luis Gerardo Garcia Castillo,5536527755,CONTESTADA,Contestada,23,13,NACIONAL,Nacional,true
+966,2026-12-18 10:11:51,2005,Luis Gerardo Garcia Castillo,9983660811,CONTESTADA,Contestada,15,281,NACIONAL,Nacional,true
+965,2026-12-18 10:10:50,2005,Luis Gerardo Garcia Castillo,5534999990,CONTESTADA,Contestada,14,42,NACIONAL,Nacional,true
+964,2026-12-18 10:10:10,2005,Luis Gerardo Garcia Castillo,8119237817,NO_CONTESTO,No contestó,34,0,NACIONAL,Nacional,true
+963,2026-12-18 10:07:22,2007,Roxana Melina Licona Corona,5564161599,CONTESTADA,Contestada,17,2,NACIONAL,Nacional,true
+962,2026-12-18 10:06:53,2007,Roxana Melina Licona Corona,5564161599,CONTESTADA,Contestada,20,2,NACIONAL,Nacional,true
