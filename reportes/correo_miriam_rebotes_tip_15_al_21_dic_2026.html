@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auditoría de rebotes de correo TIP México (15 al 21 de diciembre de 2026)</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+      background-color: #F6F4F0;
+      margin: 0;
+      padding: 24px;
+      color: #0F172A;
+    }
+    .wrapper { max-width: 780px; margin: 0 auto; }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-copy {
+      background-color: #14295C;
+      color: #FFFFFF;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-copy:hover { background-color: #1E3A8A; }
+    .meta-box {
+      background-color: #FFFFFF;
+      border: 1px solid #E2DFD7;
+      border-left: 4px solid #EB5B27;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: #14295C;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="toolbar">
+    <div>
+      <div style="font-size:15px;font-weight:700;color:#14295C;">Vista previa: correo accionable para Miriam</div>
+      <div style="font-size:12px;color:#475569;">Formato Carta Ejecutiva Sobria con estilos inline listos para Gmail u Outlook</div>
+    </div>
+    <button class="btn-copy" onclick="copyEmail()">Copiar correo con formato</button>
+  </div>
+
+  <div class="meta-box">
+    <div><strong>Para:</strong> mtotomocht@telat-group.com</div>
+    <div><strong>Asunto:</strong> Revisión de rebotes de correo en Salesforce (15 al 21 dic) y seguimiento en piso</div>
+  </div>
+
+  <div id="emailContent">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:720px;margin:0 auto;background-color:#FFFFFF;border:1px solid #E2DFD7;border-top:5px solid #14295C;border-radius:8px;overflow:hidden;font-family:'Segoe UI',Arial,Helvetica,sans-serif;color:#0F172A;">
+      <!-- Cabecera -->
+      <tr>
+        <td style="padding:22px 28px 14px 28px;border-bottom:2px solid #EB5B27;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+            <tr>
+              <td style="vertical-align:middle;">
+                <div style="font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#EB5B27;">Operación TIP México | Auditoría de correos</div>
+                <div style="font-size:20px;font-weight:700;color:#14295C;margin-top:3px;">Rebotes en Salesforce y omisiones de seguimiento</div>
+                <div style="font-size:13px;color:#475569;margin-top:2px;">Corte del 15 al 21 de diciembre de 2026 (hora CDMX)</div>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+
+      <!-- Cuerpo -->
+      <tr>
+        <td style="padding:22px 28px;font-size:14px;line-height:1.6;color:#1E293B;">
+          <p style="margin:0 0 12px 0;">Hola Miriam, buen día.</p>
+
+          <p style="margin:0 0 16px 0;">
+            A raíz del caso de referencia reportado por QA sobre omisiones en correos rebotados (00069294 de Luis García), revisé todo el piso en Salesforce de los últimos 7 días (15 al 21 de diciembre). Te dejo el detalle completo para corregir los casos abiertos hoy mismo y alinear al equipo.
+          </p>
+
+          <!-- Indicadores -->
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;margin:0 0 18px 0;">
+            <tr>
+              <td width="24%" style="background-color:#F8FAFC;border:1px solid #E2E8F0;border-top:3px solid #14295C;padding:10px 12px;vertical-align:top;">
+                <div style="font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;">Correos revisados</div>
+                <div style="font-size:22px;font-weight:700;color:#14295C;margin:2px 0;">2,027</div>
+                <div style="font-size:11px;color:#64748B;">Últimos 7 días en SF</div>
+              </td>
+              <td width="1%"></td>
+              <td width="24%" style="background-color:#F8FAFC;border:1px solid #E2E8F0;border-top:3px solid #EB5B27;padding:10px 12px;vertical-align:top;">
+                <div style="font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;">Rebotes del piso</div>
+                <div style="font-size:22px;font-weight:700;color:#0F172A;margin:2px 0;">27</div>
+                <div style="font-size:11px;color:#64748B;">En 23 casos únicos</div>
+              </td>
+              <td width="1%"></td>
+              <td width="24%" style="background-color:#FEF2F2;border:1px solid #FECACA;border-top:3px solid #DC2626;padding:10px 12px;vertical-align:top;">
+                <div style="font-size:11px;font-weight:700;color:#991B1B;text-transform:uppercase;">Typos en piso</div>
+                <div style="font-size:22px;font-weight:700;color:#991B1B;margin:2px 0;">12</div>
+                <div style="font-size:11px;color:#7F1D1D;">Solo 3 corregidos</div>
+              </td>
+              <td width="1%"></td>
+              <td width="24%" style="background-color:#F8FAFC;border:1px solid #E2E8F0;border-top:3px solid #64748B;padding:10px 12px;vertical-align:top;">
+                <div style="font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;">Tenencia 2027</div>
+                <div style="font-size:22px;font-weight:700;color:#334155;margin:2px 0;">14 + 2</div>
+                <div style="font-size:11px;color:#64748B;">Automáticos / nocturnos</div>
+              </td>
+            </tr>
+          </table>
+
+          <!-- Caso de referencia -->
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;margin:0 0 18px 0;background-color:#FFF7ED;border:1px solid #FED7AA;border-left:4px solid #EB5B27;">
+            <tr>
+              <td style="padding:12px 14px;font-size:13px;line-height:1.55;color:#431407;">
+                <strong>Caso de referencia 00069294 (Luis García):</strong> Confirmado en Salesforce. Luis lo envió a <code>emilion@ceragon.com</code> cuando el correo capturado era <code>emiliom@ceragon.com</code>, y Supervisor CC ya lo corrigió y reenvió hoy a las 12:37.<br>
+                Al ampliar la revisión a todo el piso, detectamos <strong>11 incidencias adicionales con error de dedo</strong> (entre ellas 2 de <strong>Jorge Cano</strong> sin reenvío más un CC mal escrito en 00068528).
+              </td>
+            </tr>
+          </table>
+
+          <!-- Tabla 1 -->
+          <div style="font-size:14px;font-weight:700;color:#14295C;margin:18px 0 8px 0;">1. Correos mal escritos en el piso (12 incidencias)</div>
+          <p style="margin:0 0 10px 0;font-size:13px;color:#475569;">Solo 3 casos se corrigieron y reenviaron. Los otros 9 quedaron cerrados, escalados o pendientes sin corrección.</p>
+
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;margin:0 0 20px 0;font-size:12px;">
+            <thead>
+              <tr style="background-color:#14295C;color:#FFFFFF;">
+                <th align="left" style="padding:8px;border:1px solid #14295C;">Agente</th>
+                <th align="left" style="padding:8px;border:1px solid #14295C;">Caso</th>
+                <th align="left" style="padding:8px;border:1px solid #14295C;">Fecha</th>
+                <th align="left" style="padding:8px;border:1px solid #14295C;">Correo con error</th>
+                <th align="left" style="padding:8px;border:1px solid #14295C;">Detalle</th>
+                <th align="left" style="padding:8px;border:1px solid #14295C;">Reenvío</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background-color:#FFFFFF;">
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Luis García</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;"><strong>00069294</strong></td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">21/12 09:51</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">emilion@ceragon.com</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Debía ser emiliom (m por n)</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;color:#166534;"><strong>Sí</strong> (Sup. CC)</td>
+              </tr>
+              <tr style="background-color:#F8FAFC;">
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Luis García</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;"><strong>00068974</strong></td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">17/12 10:18</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">isidro.sunigaal@gmail.com</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">suniga en lugar de zuniga</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;color:#166534;"><strong>Sí</strong> (Luis, 18/12)</td>
+              </tr>
+              <tr style="background-color:#FFFFFF;">
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Luis García</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;"><strong>00068826</strong></td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">16/12 14:40</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">fbrofft@lakepidepharma.com.mx</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Dominio no resuelve (posible typo)</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;color:#991B1B;"><strong>No</strong> (Cerrado)</td>
+              </tr>
+              <tr style="background-color:#F8FAFC;">
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Jorge Cano</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;"><strong>00068955</strong></td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">17/12 09:30</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">gerardocantu@msn.con</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">.con en lugar de .com</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;color:#991B1B;"><strong>No</strong> (Cerrado)</td>
+              </tr>
+              <tr style="background-color:#FFFFFF;">
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Jorge Cano</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;"><strong>00068993</strong></td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">18/12 11:29</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">etznab07@prodigi.net.mx</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">prodigi en lugar de prodigy</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;color:#991B1B;"><strong>No</strong> (Escalado)</td>
+              </tr>
+              <tr style="background-color:#F8FAFC;">
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Jorge Cano (CC)</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;"><strong>00068528</strong></td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">15/12 10:23</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">operacines.tenencia@tipmexico.com</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Falta la o en operaciones (CC)</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;color:#991B1B;"><strong>No</strong></td>
+              </tr>
+              <tr style="background-color:#FFFFFF;">
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Paola Morales</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;"><strong>00068728</strong></td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">16/12 12:05</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">admin / ladmin@sancarlostuor.com.mx</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">tuor en lugar de tour</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;color:#991B1B;"><strong>No</strong> (Cerrado)</td>
+              </tr>
+              <tr style="background-color:#F8FAFC;">
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Paola Morales</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;"><strong>00067847</strong></td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">15/12 16:00</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">guztavo.toletano@fooddeliverybrands.com</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Posible gustavo.toledano (2 intentos)</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;color:#991B1B;"><strong>No</strong> (Escalado)</td>
+              </tr>
+              <tr style="background-color:#FFFFFF;">
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Paola Morales</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;"><strong>00068820</strong></td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">15/12 14:39</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">angeles.bonill@arceralifesciences.com</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Posible truncado (bonilla)</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;color:#991B1B;"><strong>No</strong> (Cerrado)</td>
+              </tr>
+              <tr style="background-color:#F8FAFC;">
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">José Luis Pablo</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;"><strong>00068726</strong></td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">18/12 15:04</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">aistentedircomercial@grupovanguardia.com</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">aistente en lugar de asistente</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;color:#991B1B;"><strong>No</strong> (Escalado)</td>
+              </tr>
+              <tr style="background-color:#FFFFFF;">
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">José Luis Pablo</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;"><strong>00066801</strong></td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">21/12 11:43</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">mdubuc.ew-gl.com@leasing.tipmexico.com</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Formato roto (concatenado en Para)</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;color:#991B1B;"><strong>No</strong> (Pendiente)</td>
+              </tr>
+              <tr style="background-color:#F8FAFC;">
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Paula González</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;"><strong>00068543</strong></td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">15/12 09:22</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">apenaloza@linconlelectric.com.mx</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">linconl en lugar de lincoln</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;color:#166534;"><strong>Sí</strong> (Paula, 21/12)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Tabla 2 -->
+          <div style="font-size:14px;font-weight:700;color:#14295C;margin:18px 0 8px 0;">2. Otros rebotes del piso (cuentas internas, adjuntos y dominios)</div>
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;margin:0 0 18px 0;font-size:12px;">
+            <thead>
+              <tr style="background-color:#334155;color:#FFFFFF;">
+                <th align="left" style="padding:8px;border:1px solid #334155;">Causa</th>
+                <th align="left" style="padding:8px;border:1px solid #334155;">Agente / Caso</th>
+                <th align="left" style="padding:8px;border:1px solid #334155;">Correo afectado</th>
+                <th align="left" style="padding:8px;border:1px solid #334155;">Estatus / motivo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background-color:#FFFFFF;">
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Cuenta interna rechazada</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Paula (00068926) y Laura/Paola (00067669)</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">monserrat.ortega@tipmexico.com</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">550 5.4.1 Access denied (posible baja)</td>
+              </tr>
+              <tr style="background-color:#F8FAFC;">
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Grupo interno restringido</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Roxana (00068779) y José Luis (00069063)</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">notificaciones@ / archivo.tip@tipmexico.com</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">550 5.7.193 / 5.7.133 (bloquea envíos)</td>
+              </tr>
+              <tr style="background-color:#FFFFFF;">
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Adjunto bloqueado</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Jorge (00068572)</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">mguerrero@pangeamade.com</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">554 rejecting banned file attachment</td>
+              </tr>
+              <tr style="background-color:#F8FAFC;">
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Buzón externo inexistente</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Paula (00067243, 00069213), Paola (00069139), José Luis (00064366, 00066801)</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">fdin8@yahoo.com, renataoxxoplus@gmail.com, victorace@gmail.com, acrodriguez@medix.com.mx, lgarcia@ew-gl.com</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Solo 00069139 se reenvió a correo alterno</td>
+              </tr>
+              <tr style="background-color:#FFFFFF;">
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Dominio sin servidor</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">Jorge (00068528 x2), Luis (00068376), José Luis (00067567)</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">yippyperera.onmicrosoft.com, mvf.com, chihuachina.com</td>
+                <td style="padding:7px 8px;border:1px solid #E2E8F0;">451 / 421 sin suscripción o sin servidor</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Nota Tenencias -->
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;margin:0 0 18px 0;background-color:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid #64748B;">
+            <tr>
+              <td style="padding:10px 14px;font-size:12px;line-height:1.5;color:#334155;">
+                <strong>Nota sobre Tenencia/Refrendo 2027 (no atribuible a agentes):</strong> Hubo 14 rebotes de correos automáticos (más 2 nocturnos el 17/12: casos 00069102 y 00069106, ambos cancelados) originados desde base de datos de clientes, incluyendo un typo de origen en <code>recursoshumaos@manueldelgado.mx</code> (00069095).
+              </td>
+            </tr>
+          </table>
+
+          <!-- Plan de accion -->
+          <div style="font-size:14px;font-weight:700;color:#14295C;margin:18px 0 8px 0;">Acciones requeridas</div>
+          <ol style="margin:0 0 16px 0;padding-left:20px;font-size:13px;line-height:1.65;color:#1E293B;">
+            <li style="margin-bottom:6px;"><strong>Corregir y reenviar las 9 incidencias con typo pendientes</strong> (hoy antes de las 17:00 hrs): Jorge (00068955, 00068993 y CC de 00068528), Paola (00068728, 00067847 y 00068820), José Luis (00068726 y 00066801) y Luis (00068826). Validar el correo real con el cliente por llamada o registro previo antes de reenviar.</li>
+            <li style="margin-bottom:6px;"><strong>Retroalimentación directa en piso (hoy y mañana):</strong> Reforzar con todo el equipo la regla de revisar el hilo inmediatamente después de enviar y no cerrar ni escalar un caso con un <em>Undeliverable</em> sin corregir.</li>
+            <li style="margin-bottom:6px;"><strong>Confirmar con Jorge el caso del adjunto bloqueado (00068572):</strong> Enviar el archivo en formato permitido o liga segura a <code>mguerrero@pangeamade.com</code>.</li>
+            <li style="margin-bottom:6px;"><strong>Validar cuentas internas de TIP (antes del martes 22/12):</strong> Confirmar con Laura o TI de TIP si <code>monserrat.ortega@tipmexico.com</code> sigue activa y cuál es el canal correcto para <code>notificaciones@tipmexico.com</code> y <code>archivo.tip@tipmexico.com</code> para evitar rebotes repetidos.</li>
+          </ol>
+
+          <p style="margin:0 0 14px 0;">Quedo al pendiente cuando tengas los estatus actualizados o si necesitas apoyo para revisar algún caso puntual en Salesforce.</p>
+
+          <p style="margin:0;color:#0F172A;">Saludos,<br><strong>Ricardo García</strong></p>
+        </td>
+      </tr>
+
+      <!-- Pie -->
+      <tr>
+        <td style="padding:12px 28px;background-color:#F8FAFC;border-top:1px solid #E2E8F0;font-size:11px;color:#64748B;">
+          Fuente: Salesforce (<code>EmailMessage</code> / <code>Case</code>) | Corte: 15 al 21 de diciembre de 2026 | Telat Group
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<div class="toast" id="toast">Correo copiado con formato</div>
+
+<script>
+function copyEmail() {
+  const el = document.getElementById('emailContent');
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  try {
+    document.execCommand('copy');
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2200);
+  } finally {
+    sel.removeAllRanges();
+  }
+}
+</script>
+</body>
+</html>
