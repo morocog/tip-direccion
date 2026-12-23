@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#222221">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Verificador de líneas · TIP México | Telat Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Momo Trust';
+      src: local('Impact'), local('Arial Black');
+      font-weight: 800;
+      font-display: swap;
+    }
+
+    :root {
+      --telat-celeste: #3284C6;
+      --telat-celeste-dark: #256AA3;
+      --telat-celeste-soft: rgba(50, 132, 198, 0.11);
+      --telat-naranja: #EB5B27;
+      --telat-naranja-soft: rgba(235, 91, 39, 0.12);
+      --telat-amarillo: #FECA66;
+      --telat-oscuro: #222221;
+      --telat-oscuro-2: #2D2D2B;
+      --telat-claro: #FBFBFD;
+      --surface: #FFFFFF;
+      --surface-muted: #F2F4F8;
+      --border: #E2E7EF;
+      --text-main: #222221;
+      --text-muted: #5F6878;
+      --ok: #15803D;
+      --ok-bg: rgba(21, 128, 61, 0.10);
+      --ok-border: rgba(21, 128, 61, 0.35);
+      --warn: #B45309;
+      --warn-bg: rgba(254, 202, 102, 0.28);
+      --warn-border: rgba(180, 83, 9, 0.35);
+      --err: #B91C1C;
+      --err-bg: rgba(235, 91, 39, 0.12);
+      --err-border: rgba(235, 91, 39, 0.45);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+      --shadow-card: 0 2px 10px rgba(34, 34, 33, 0.05);
+      --shadow-bar: 0 -6px 24px rgba(34, 34, 33, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #EBF0F6;
+      color: var(--text-main);
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+      min-height: 100%;
+    }
+
+    .font-subheadings, button, .btn, .badge, .status-btn {
+      font-family: 'DM Sans', 'Montserrat', system-ui, sans-serif;
+    }
+
+    /* Solo para cifras aisladas de 2 a 4 caracteres */
+    .font-momo {
+      font-family: 'Momo Trust', Impact, 'Arial Black', sans-serif;
+      font-weight: normal !important;
+      letter-spacing: -0.01em;
+    }
+
+    /* Contenedor tipo teléfono en escritorio, ancho completo en móvil */
+    .app-shell {
+      max-width: 460px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--telat-claro);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 40px rgba(34, 34, 33, 0.10);
+    }
+
+    @media (min-width: 520px) {
+      body {
+        padding: 18px 12px 28px;
+      }
+      .app-shell {
+        min-height: calc(100vh - 46px);
+        border-radius: 26px;
+        overflow: hidden;
+        border: 1px solid rgba(34, 34, 33, 0.08);
+      }
+    }
+
+    /* Encabezado corporativo Telat */
+    .top-bar {
+      background: linear-gradient(135deg, var(--telat-oscuro) 0%, #2C3440 100%);
+      color: #FFFFFF;
+      padding: 14px 16px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 3px solid var(--telat-celeste);
+    }
+
+    .top-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo-pill {
+      background-color: #FFFFFF;
+      border-radius: 999px;
+      padding: 5px 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .logo-pill img {
+      height: 24px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-titles h1 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-titles p {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: rgba(251, 251, 253, 0.78);
+      line-height: 1.2;
+    }
+
+    .env-chip {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background-color: rgba(254, 202, 102, 0.18);
+      color: var(--telat-amarillo);
+      border: 1px solid rgba(254, 202, 102, 0.42);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Barra de resumen / KPIs */
+    .summary-strip {
+      padding: 14px 16px 10px;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .kpi-card {
+      background-color: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .kpi-card.is-ok {
+      background-color: var(--ok-bg);
+      border-color: rgba(21, 128, 61, 0.22);
+    }
+
+    .kpi-card.is-err {
+      background-color: var(--telat-naranja-soft);
+      border-color: rgba(235, 91, 39, 0.24);
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      line-height: 1.1;
+      color: var(--telat-oscuro);
+    }
+
+    .kpi-card.is-ok .kpi-value {
+      color: var(--ok);
+    }
+
+    .kpi-card.is-err .kpi-value {
+      color: var(--telat-naranja);
+    }
+
+    .kpi-label {
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background-color: #E5EBF2;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--telat-celeste) 0%, var(--telat-amarillo) 100%);
+      transition: width 0.3s ease;
+    }
+
+    .quick-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--telat-celeste);
+      color: #FFFFFF;
+      flex: 1;
+      box-shadow: 0 3px 10px rgba(50, 132, 198, 0.28);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--telat-celeste-dark);
+    }
+
+    .btn-accent {
+      background-color: var(--telat-naranja);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(235, 91, 39, 0.24);
+    }
+
+    .btn-ghost {
+      background-color: var(--surface-muted);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-whatsapp {
+      background-color: #16A34A;
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(22, 163, 74, 0.24);
+    }
+
+    .btn-sm {
+      padding: 8px 11px;
+      font-size: 12px;
+    }
+
+    /* Lista de 9 líneas */
+    .main-content {
+      padding: 12px 14px 108px;
+      flex: 1;
+    }
+
+    .section-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 2px 2px 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .line-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .line-card {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .line-card.is-current {
+      border-color: var(--telat-celeste);
+      box-shadow: 0 4px 16px rgba(50, 132, 198, 0.18);
+    }
+
+    .line-card.status-ok {
+      border-color: var(--ok-border);
+      background-color: #FAFEFB;
+    }
+
+    .line-card.status-sin_audio {
+      border-color: var(--warn-border);
+      background-color: #FFFDF5;
+    }
+
+    .line-card.status-falla {
+      border-color: var(--err-border);
+      background-color: #FFF9F6;
+    }
+
+    .line-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .line-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .line-index {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--surface-muted);
+      color: var(--telat-oscuro);
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .line-card.status-ok .line-index {
+      background-color: var(--ok);
+      color: #FFFFFF;
+      border-color: var(--ok);
+    }
+
+    .line-card.status-sin_audio .line-index {
+      background-color: #D97706;
+      color: #FFFFFF;
+      border-color: #D97706;
+    }
+
+    .line-card.status-falla .line-index {
+      background-color: var(--telat-naranja);
+      color: #FFFFFF;
+      border-color: var(--telat-naranja);
+    }
+
+    .line-text {
+      min-width: 0;
+    }
+
+    .line-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .line-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--telat-oscuro);
+      margin: 0;
+    }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-propia {
+      background-color: var(--telat-celeste-soft);
+      color: var(--telat-celeste-dark);
+    }
+
+    .badge-alianza {
+      background-color: #EEF1F6;
+      color: #4A5568;
+    }
+
+    .badge-dialed {
+      background-color: rgba(254, 202, 102, 0.35);
+      color: #78350F;
+    }
+
+    .line-phone {
+      margin: 2px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--telat-celeste-dark);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dial-btn {
+      background-color: var(--telat-oscuro);
+      color: #FFFFFF;
+      border-radius: 999px;
+      padding: 9px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .dial-btn:hover {
+      background-color: var(--telat-celeste);
+    }
+
+    .dial-btn:active {
+      transform: scale(0.96);
+    }
+
+    .line-card.is-current .dial-btn {
+      background-color: var(--telat-celeste);
+    }
+
+    .status-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .status-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background-color: var(--surface-muted);
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .status-btn.active-ok {
+      background-color: var(--ok);
+      color: #FFFFFF;
+      border-color: var(--ok);
+    }
+
+    .status-btn.active-sin_audio {
+      background-color: #D97706;
+      color: #FFFFFF;
+      border-color: #D97706;
+    }
+
+    .status-btn.active-falla {
+      background-color: var(--telat-naranja);
+      color: #FFFFFF;
+      border-color: var(--telat-naranja);
+    }
+
+    .note-box {
+      margin-top: 8px;
+      display: none;
+    }
+
+    .note-box.visible {
+      display: block;
+    }
+
+    .note-input {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: #FFFFFF;
+      color: var(--text-main);
+    }
+
+    .note-input:focus {
+      outline: 2px solid rgba(50, 132, 198, 0.35);
+      border-color: var(--telat-celeste);
+    }
+
+    /* Barra inferior fija */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      box-shadow: var(--shadow-bar);
+      z-index: 40;
+    }
+
+    @media (min-width: 520px) {
+      .bottom-bar {
+        position: sticky;
+        left: auto;
+        transform: none;
+      }
+    }
+
+    /* Modal de vista previa del reporte */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(34, 34, 33, 0.62);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background-color: #FFFFFF;
+      width: 100%;
+      max-width: 430px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+    }
+
+    .modal-header {
+      background-color: var(--telat-oscuro);
+      color: #FFFFFF;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--telat-celeste);
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .modal-close:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+    }
+
+    .report-preview {
+      background-color: #F4F7FA;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--telat-oscuro);
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 320px;
+      overflow-y: auto;
+      margin: 0;
+    }
+
+    .modal-footer {
+      padding: 12px 16px 14px;
+      display: flex;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      background-color: var(--telat-claro);
+    }
+
+    .modal-footer .btn {
+      flex: 1;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background-color: var(--telat-oscuro);
+      color: #FFFFFF;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 120;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Nota informativa compacta */
+    .tip-banner {
+      background-color: var(--telat-celeste-soft);
+      border: 1px solid rgba(50, 132, 198, 0.25);
+      border-radius: var(--radius-md);
+      padding: 9px 11px;
+      margin-bottom: 12px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: #1F4E79;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Encabezado oficial Telat -->
+    <header class="top-bar">
+      <div class="top-bar-row">
+        <div class="brand-group">
+          <div class="logo-pill">
+            <img
+              src="https://telat.mx/assets/img/logo.png"
+              alt="Telat Group"
+              class="h-8 w-auto"
+              onerror="this.parentElement.style.display='none';"
+            >
+          </div>
+          <div class="brand-titles">
+            <h1>Verificador de líneas TIP México</h1>
+            <p id="header-timestamp">Red pública móvil · 9 líneas</p>
+          </div>
+        </div>
+        <span class="env-chip font-subheadings">S24 · Móvil</span>
+      </div>
+    </header>
+
+    <!-- Resumen operativo -->
+    <section class="summary-strip" aria-label="Resumen de verificación">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-value font-momo" id="kpi-checked">0/9</span>
+          <span class="kpi-label">Revisadas</span>
+        </div>
+        <div class="kpi-card is-ok">
+          <span class="kpi-value font-momo" id="kpi-ok">0</span>
+          <span class="kpi-label">Operativas</span>
+        </div>
+        <div class="kpi-card is-err">
+          <span class="kpi-value font-momo" id="kpi-issues">0</span>
+          <span class="kpi-label">Con incidencia</span>
+        </div>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="quick-actions">
+        <button type="button" class="btn btn-primary" id="btn-next-line">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.63 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.84.3 1.72.51 2.62.63A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span id="btn-next-label">Marcar siguiente (1 de 9)</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-reset" title="Reiniciar verificación">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          Reiniciar
+        </button>
+      </div>
+    </section>
+
+    <!-- Lista de las 9 líneas canónicas -->
+    <main class="main-content">
+      <div class="tip-banner">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-top:1px;" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 16v-4"/>
+          <path d="M12 8h.01"/>
+        </svg>
+        <span>Toca <strong>Marcar</strong> para abrir el marcador del celular, escucha el saludo de bienvenida, cuelga y califica el resultado aquí. Tu avance se guarda automáticamente.</span>
+      </div>
+
+      <div class="section-meta">
+        <span>9 líneas públicas directas a 10 dígitos</span>
+        <span id="progress-label">0% completado</span>
+      </div>
+
+      <div class="line-list" id="line-list"></div>
+    </main>
+
+    <!-- Barra inferior fija -->
+    <footer class="bottom-bar" aria-label="Acciones de reporte">
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-preview">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+        Ver reporte
+      </button>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-copy">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        Copiar
+      </button>
+      <button type="button" class="btn btn-whatsapp btn-sm" id="btn-whatsapp">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        WhatsApp
+      </button>
+    </footer>
+  </div>
+
+  <!-- Modal vista previa del reporte -->
+  <div class="modal-backdrop" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title">Vista previa del reporte para WhatsApp</h2>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <pre class="report-preview" id="report-preview-text"></pre>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary btn-sm" id="modal-copy">Copiar texto</button>
+        <button type="button" class="btn btn-whatsapp btn-sm" id="modal-whatsapp">Abrir WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'telat_tip_verificador_lineas_v1';
+
+      var LINES = [
+        { id: 'tip_general', name: 'TIP General', display: '800 908 6700', tel: '8009086700', type: 'Propia' },
+        { id: 'tip_bitcar',  name: 'Bitcar',      display: '800 999 2136', tel: '8009992136', type: 'Propia' },
+        { id: 'tip_ofs',     name: 'OFS',         display: '55 5093 7300', tel: '5550937300', type: 'Propia' },
+        { id: 'tip_jac',     name: 'JAC',         display: '800 649 0751', tel: '8006490751', type: 'Alianza' },
+        { id: 'tip_kia',     name: 'KIA',         display: '800 999 1151', tel: '8009991151', type: 'Alianza' },
+        { id: 'tip_mg',      name: 'MG',          display: '800 999 2057', tel: '8009992057', type: 'Alianza' },
+        { id: 'tip_gco',     name: 'GCO',         display: '800 967 0527', tel: '8009670527', type: 'Alianza' },
+        { id: 'tip_chirey',  name: 'Chirey',      display: '800 649 0084', tel: '8006490084', type: 'Alianza' },
+        { id: 'tip_carnot',  name: 'Carnot',      display: '800 122 7668', tel: '8001227668', type: 'Alianza' }
+      ];
+
+      function defaultState() {
+        var statuses = {};
+        var notes = {};
+        var dialed = {};
+        for (var i = 0; i < LINES.length; i++) {
+          statuses[LINES[i].id] = '';
+          notes[LINES[i].id] = '';
+          dialed[LINES[i].id] = false;
+        }
+        return { statuses: statuses, notes: notes, dialed: dialed, startedAt: new Date().toISOString() };
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          var parsed = JSON.parse(raw);
+          var base = defaultState();
+          if (parsed && typeof parsed === 'object') {
+            for (var i = 0; i < LINES.length; i++) {
+              var id = LINES[i].id;
+              if (parsed.statuses && typeof parsed.statuses[id] === 'string') {
+                base.statuses[id] = parsed.statuses[id];
+              }
+              if (parsed.notes && typeof parsed.notes[id] === 'string') {
+                base.notes[id] = parsed.notes[id];
+              }
+              if (parsed.dialed && typeof parsed.dialed[id] === 'boolean') {
+                base.dialed[id] = parsed.dialed[id];
+              }
+            }
+            if (typeof parsed.startedAt === 'string') {
+              base.startedAt = parsed.startedAt;
+            }
+          }
+          return base;
+        } catch (err) {
+          return defaultState();
+        }
+      }
+
+      var state = loadState();
+      var toastTimer = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignorar si el navegador bloquea localStorage
+        }
+      }
+
+      function formatNowCDMX(dateObj) {
+        var d = dateObj || new Date();
+        var pad = function (n) { return String(n).padStart(2, '0'); };
+        return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() +
+          ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('visible');
+        }, 2200);
+      }
+
+      function createSvgPhone() {
+        var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'icon');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2.2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', 'M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.63 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.84.3 1.72.51 2.62.63A2 2 0 0 1 22 16.92z');
+        svg.appendChild(path);
+        return svg;
+      }
+
+      function getNextPendingIndex() {
+        for (var i = 0; i < LINES.length; i++) {
+          if (!state.statuses[LINES[i].id]) return i;
+        }
+        return -1;
+      }
+
+      function buildReportText() {
+        var stamp = formatNowCDMX(new Date());
+        var linesOut = [
+          '📞 Verificación matutina de líneas de atención - TIP México',
+          'Fecha y hora: ' + stamp + ' hrs',
+          'Origen: Red pública móvil (10 dígitos)',
+          ''
+        ];
+
+        var okCount = 0;
+        var issueCount = 0;
+        var pendingCount = 0;
+
+        for (var i = 0; i < LINES.length; i++) {
+          var line = LINES[i];
+          var st = state.statuses[line.id];
+          var note = (state.notes[line.id] || '').trim();
+          var suffix = note ? ' (' + note + ')' : '';
+
+          if (st === 'ok') {
+            okCount++;
+            linesOut.push('✅ ' + line.name + ' (' + line.display + '): Conectada y con audio de bienvenida OK' + suffix);
+          } else if (st === 'sin_audio') {
+            issueCount++;
+            linesOut.push('⚠️ ' + line.name + ' (' + line.display + '): Conectó sin audio de bienvenida' + suffix);
+          } else if (st === 'falla') {
+            issueCount++;
+            linesOut.push('❌ ' + line.name + ' (' + line.display + '): Sin conexión / falla' + suffix);
+          } else {
+            pendingCount++;
+            linesOut.push('⏳ ' + line.name + ' (' + line.display + '): Pendiente de verificar');
+          }
+        }
+
+        linesOut.push('');
+        if (pendingCount === 0 && issueCount === 0) {
+          linesOut.push('Resultado: ' + okCount + ' de 9 líneas operativas con enrutamiento y audio correcto.');
+        } else {
+          linesOut.push('Resultado: ' + okCount + ' OK | ' + issueCount + ' con incidencia | ' + pendingCount + ' pendientes.');
+        }
+
+        return linesOut.join('\n');
+      }
+
+      function updateSummary() {
+        var checked = 0;
+        var ok = 0;
+        var issues = 0;
+
+        for (var i = 0; i < LINES.length; i++) {
+          var st = state.statuses[LINES[i].id];
+          if (st) checked++;
+          if (st === 'ok') ok++;
+          if (st === 'sin_audio' || st === 'falla') issues++;
+        }
+
+        var pct = Math.round((checked / LINES.length) * 100);
+        document.getElementById('kpi-checked').textContent = checked + '/' + LINES.length;
+        document.getElementById('kpi-ok').textContent = String(ok);
+        document.getElementById('kpi-issues').textContent = String(issues);
+        document.getElementById('progress-fill').style.width = pct + '%';
+        document.getElementById('progress-bar').setAttribute('aria-valuenow', String(checked));
+        document.getElementById('progress-label').textContent = pct + '% completado';
+
+        var nextIdx = getNextPendingIndex();
+        var nextBtn = document.getElementById('btn-next-line');
+        var nextLabel = document.getElementById('btn-next-label');
+        if (nextIdx === -1) {
+          nextLabel.textContent = 'Verificación completa (9/9)';
+          nextBtn.classList.remove('btn-primary');
+          nextBtn.classList.add('btn-accent');
+        } else {
+          nextLabel.textContent = 'Marcar siguiente: ' + LINES[nextIdx].name + ' (' + (nextIdx + 1) + ' de 9)';
+          nextBtn.classList.add('btn-primary');
+          nextBtn.classList.remove('btn-accent');
+        }
+      }
+
+      function renderLines() {
+        var listEl = document.getElementById('line-list');
+        while (listEl.firstChild) {
+          listEl.removeChild(listEl.firstChild);
+        }
+
+        var currentIdx = getNextPendingIndex();
+
+        for (var i = 0; i < LINES.length; i++) {
+          (function (line, idx) {
+            var st = state.statuses[line.id];
+            var isDialed = !!state.dialed[line.id];
+
+            var card = document.createElement('article');
+            card.className = 'line-card';
+            card.id = 'card-' + line.id;
+            if (idx === currentIdx) card.classList.add('is-current');
+            if (st) card.classList.add('status-' + st);
+
+            var head = document.createElement('div');
+            head.className = 'line-head';
+
+            var info = document.createElement('div');
+            info.className = 'line-info';
+
+            var numBadge = document.createElement('div');
+            numBadge.className = 'line-index font-momo';
+            numBadge.textContent = String(idx + 1);
+
+            var textWrap = document.createElement('div');
+            textWrap.className = 'line-text';
+
+            var nameRow = document.createElement('div');
+            nameRow.className = 'line-name-row';
+
+            var title = document.createElement('h3');
+            title.className = 'line-name';
+            title.textContent = line.name;
+
+            var typeBadge = document.createElement('span');
+            typeBadge.className = 'badge ' + (line.type === 'Propia' ? 'badge-propia' : 'badge-alianza');
+            typeBadge.textContent = line.type;
+
+            nameRow.appendChild(title);
+            nameRow.appendChild(typeBadge);
+
+            if (isDialed && !st) {
+              var dialedBadge = document.createElement('span');
+              dialedBadge.className = 'badge badge-dialed';
+              dialedBadge.textContent = 'Marcada';
+              nameRow.appendChild(dialedBadge);
+            }
+
+            var phoneEl = document.createElement('p');
+            phoneEl.className = 'line-phone';
+            phoneEl.textContent = line.display;
+
+            textWrap.appendChild(nameRow);
+            textWrap.appendChild(phoneEl);
+            info.appendChild(numBadge);
+            info.appendChild(textWrap);
+
+            var dialLink = document.createElement('a');
+            dialLink.className = 'dial-btn font-subheadings';
+            dialLink.href = 'tel:' + line.tel;
+            dialLink.appendChild(createSvgPhone());
+            var dialText = document.createElement('span');
+            dialText.textContent = 'Marcar';
+            dialLink.appendChild(dialText);
+            dialLink.addEventListener('click', function () {
+              state.dialed[line.id] = true;
+              saveState();
+              setTimeout(renderAll, 120);
+            });
+
+            head.appendChild(info);
+            head.appendChild(dialLink);
+
+            var statusRow = document.createElement('div');
+            statusRow.className = 'status-row';
+
+            var options = [
+              { key: 'ok', label: '✓ Audio OK' },
+              { key: 'sin_audio', label: '! Sin audio' },
+              { key: 'falla', label: '✕ Falla' }
+            ];
+
+            for (var j = 0; j < options.length; j++) {
+              (function (opt) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'status-btn';
+                if (st === opt.key) {
+                  btn.classList.add('active-' + opt.key);
+                }
+                btn.textContent = opt.label;
+                btn.setAttribute('aria-pressed', st === opt.key ? 'true' : 'false');
+                btn.addEventListener('click', function () {
+                  state.statuses[line.id] = (state.statuses[line.id] === opt.key) ? '' : opt.key;
+                  saveState();
+                  renderAll();
+                });
+                statusRow.appendChild(btn);
+              })(options[j]);
+            }
+
+            var noteBox = document.createElement('div');
+            noteBox.className = 'note-box' + ((st === 'sin_audio' || st === 'falla' || state.notes[line.id]) ? ' visible' : '');
+
+            var noteInput = document.createElement('input');
+            noteInput.type = 'text';
+            noteInput.className = 'note-input';
+            noteInput.placeholder = 'Nota breve (ej. ocupado, corta al timbrar, audio cortado)...';
+            noteInput.value = state.notes[line.id] || '';
+            noteInput.addEventListener('input', function () {
+              state.notes[line.id] = noteInput.value;
+              saveState();
+            });
+            noteBox.appendChild(noteInput);
+
+            card.appendChild(head);
+            card.appendChild(statusRow);
+            card.appendChild(noteBox);
+            listEl.appendChild(card);
+          })(LINES[i], i);
+        }
+      }
+
+      function renderAll() {
+        document.getElementById('header-timestamp').textContent = 'Red pública móvil · ' + formatNowCDMX(new Date()) + ' hrs';
+        renderLines();
+        updateSummary();
+      }
+
+      function copyReport() {
+        var text = buildReportText();
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Reporte copiado al portapapeles');
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Reporte copiado al portapapeles');
+        } catch (err) {
+          showToast('Abre "Ver reporte" para copiar manualmente');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function openWhatsApp() {
+        var text = buildReportText();
+        var url = 'https://wa.me/?text=' + encodeURIComponent(text);
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+
+      var modal = document.getElementById('report-modal');
+      function openModal() {
+        document.getElementById('report-preview-text').textContent = buildReportText();
+        modal.classList.add('open');
+      }
+      function closeModal() {
+        modal.classList.remove('open');
+      }
+
+      document.getElementById('btn-next-line').addEventListener('click', function () {
+        var idx = getNextPendingIndex();
+        if (idx === -1) {
+          openModal();
+          return;
+        }
+        var line = LINES[idx];
+        state.dialed[line.id] = true;
+        saveState();
+        renderAll();
+        var cardEl = document.getElementById('card-' + line.id);
+        if (cardEl) {
+          cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        window.location.href = 'tel:' + line.tel;
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', function () {
+        var confirmed = window.confirm('¿Reiniciar el estado de las 9 líneas para una nueva verificación?');
+        if (!confirmed) return;
+        state = defaultState();
+        saveState();
+        renderAll();
+        showToast('Verificación reiniciada');
+      });
+
+      document.getElementById('btn-preview').addEventListener('click', openModal);
+      document.getElementById('btn-copy').addEventListener('click', copyReport);
+      document.getElementById('btn-whatsapp').addEventListener('click', openWhatsApp);
+      document.getElementById('modal-close').addEventListener('click', closeModal);
+      document.getElementById('modal-copy').addEventListener('click', copyReport);
+      document.getElementById('modal-whatsapp').addEventListener('click', openWhatsApp);
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('open')) {
+          closeModal();
+        }
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
